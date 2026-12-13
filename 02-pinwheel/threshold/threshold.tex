@@ -1,0 +1,389 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{143650}
+\definecolor{accent}{HTML}{006A64}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+pdftitle={A density transition in pinwheel scheduling}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}COMBINATORICS\quad /\quad SCHEDULING}
+\fancyhead[R]{\small\sffamily\color{ink}12 DECEMBER 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Pinwheel scheduling\quad\textperiodcentered\quad Research draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\hd}[1]{\par\vspace{4pt}{\large\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\subh}[1]{{\bfseries\color{accent}#1.}}
+\newcommand{\PS}{\textsf{PSPACE}}
+\newcommand{\NP}{\textsf{NP}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\astar}{\alpha^*}
+\newcommand{\done}{\hfill$\square$}
+\linespread{1.04}
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+{\LARGE\bfseries\color{ink}A density transition in pinwheel scheduling\par}
+\vspace{4pt}
+For integer periods $1\le a_1\le\cdots\le a_n$ a schedule performs at
+most one task per day on $\mathbb Z$ and performs task $i$ in every
+$a_i$ consecutive days. Put $\rho=\sum_i1/a_i$ and
+\[
+ \gamma=\frac7{12}+\sum_{i\ge0}\frac1{8\cdot2^i-1}
+        =0.856695152415\ldots.
+\]
+All complexity statements concern feasibility. The density limit is
+a promise on the inputs. An algorithm need not compare a rational number
+with the infinite series.
+
+\subh{Theorem 1} Under the three density guarantees below, feasibility for
+$\rho\le\gamma$ is decidable by sorting and a single scan. For every fixed
+$c>\gamma$, unrestricted pinwheel scheduling reduces to instances of density
+at most $c$ by a polynomial-time many-one reduction. This second statement
+is unconditional and preserves unary encoding.
+
+\subh{Theorem 2} Under the same guarantees, for every fixed $c<\gamma$
+every feasible instance with $\rho\le c$ has a periodic schedule of
+length $O_c(n)$. At $\gamma$ the worst-case minimum cycle length
+is $\Theta(2^n)$. The lower bound is unconditional.
+
+\hd{External premises and scope}
+We use these previously reported sufficient conditions for integer periods.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Minimum period & Density at most & Source\\
+\midrule
+1 & $5/6$ & Kawamura \cite{K}\\
+4 & $17/20$ & Fujiwara, Gutowski, Ouchi and Wolff \cite{F}\\
+5 & $13/15$ & Arisan, Theorem 1.3, reported in \cite{W}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The third premise is explicitly an external input. Wu and Peng report it
+for integer periods without a bound on the number of distinct values.
+Their own theorem on real periods has an additional restriction. We
+have not checked Arisan's original verification archive.
+
+The proof has two parts. A finite calculation, supplied in
+\texttt{verify\_threshold.py}, covers all but a short list of cases.
+A family starting with $(3,4)$ requires a separate argument at arbitrarily
+large scales. Those scales explain both the reduction and the change in
+cycle length.
+
+\newpage
+\hd{1\quad Free positions and the reduction}
+After placing a prefix of the tasks, call every other day free. In
+necessity arguments the free sequence is bi-infinite whenever a further
+task recurs. A task of period less than the minimum span of $m$
+successive gaps must occur at least once per $m-1$ free positions.
+
+\subh{The free positions of $(3,4)$} A period-three task cannot leave
+three consecutive days free. The distances in its free sequence are
+therefore positive and no two consecutive ones equal one. Insert a
+period-four task. The positions left free after inserting it are at
+least two days apart. Indeed two adjacent free days would force this
+task to bridge at least $2+1+2=5$ days.
+
+Moreover, two positions left free exactly two days apart must be
+consecutive in the earlier free sequence. Otherwise the period-three
+task was absent on three consecutive days. Their flanking occurrences
+of the period-four task must be one day before the first and one day
+after the second, since $1+2+1=4$. Thus the five consecutive days
+around such a pair, starting one day before the pair, have the form
+\[
+                  2\quad *\quad 1\quad *\quad 2.
+\]
+This precludes two consecutive gaps of length two, since they would
+require three free positions at distances $2,2$ with the common
+position flanked by the period-four task and the period-three task
+on the same day. It also precludes gaps $2,3,2$, because the two inner
+flanking occurrences of task 2 would be adjacent, with the free
+positions on either side. There would be four days without task 1.
+Hence two gaps total at least five and three total at least eight.
+For every $m\ge1$, grouping in threes and treating the remainder
+gives the lower bound $\lfloor8m/3\rfloor$. The cyclic word
+\texttt{12*1*21*} has gap pattern $2,3,3$ and attains these minima.
+
+\subh{Doubling} Write $h_i=8\cdot 2^i/3$. After $(3,4)$ we may place
+one task $p_i$ at each successive level $i=0,\ldots,j-1$ when
+\[
+               \lceil2h_i\rceil\le p_i<3h_i.
+\]
+At level $j$ every $m$ free gaps span at least $\lfloor m h_j\rfloor$.
+Indeed $p_i$ must occur at least once every two positions, doubling
+the index separation in the free sequence. Conversely, leaving every
+even-indexed position free realizes, up to translation,
+$t_k=\lfloor k h_j\rfloor$. The starting word above has this form for
+$j=0$, and every skipped pair costs at most $\lceil 2h_i\rceil$ days.
+
+\subh{Reduction} Choose fixed $j\ge1$ with $1/h_j<c-\gamma$.
+For input density at most one take the displayed prefix with
+$p_i=3h_i-1$, and append periods $\lceil h_j a\rceil$ for the input
+periods $a$. Its density is below $\gamma+1/h_j$. The balanced
+positions $t_k$ realize any input schedule. Conversely, $a+1$ free
+gaps span at least $\lfloor h_j(a+1)\rfloor>\lceil h_j a\rceil$, so
+reading the appended tasks on the free positions recovers an input
+schedule. Input density above one is impossible by counting and maps
+to a fixed impossible $(2,3,M)$ with $5/6+1/M<c$. All multipliers and
+the number of added tasks are fixed. This proves the reduction.\done
+
+\newpage
+\hd{2\quad The decision rule}
+The following algorithm takes sorted inputs under the density promise.
+Every rejection concerns a \emph{proper} prefix, which leaves at least
+one additional task. The obstructing prefix itself is feasible.
+
+\subh{Fixed tests} Reject if any of the following is a proper prefix.
+\[
+\begin{gathered}
+(2,3),\quad(2,5,7),\quad(3,4,4),\quad(4,5,5,5),\quad(4,5,5,9,11),\\
+(4,5,5,9,18,25),\quad (4,5,5,9,19,24),\quad (4,5,5,9,19,25).
+\end{gathered}
+\]
+If the input begins with neither $(3,4,6)$ nor $(3,4,7)$, accept.
+The level-zero calculation of Section 4 proves sufficiency.
+
+\subh{Scan} Starting with $j=0$ after $(3,4)$, consume successive
+periods in the doubling ranges of Section 1, incrementing $j$ after
+each. We now have $j\ge1$. Accept if no tasks remain. Otherwise put
+$h=h_j$, let $d$ be the first remaining period and use these rules.
+\begin{enumerate}
+\item If $d<\lfloor2h\rfloor$, reject exactly when another task follows it.
+\item If $d=\lfloor2h\rfloor$, write $h=a+r/3$ with $r\in\{1,2\}$.
+Reject exactly when $r=1$, the next period $e$ exists and is below
+$6h$, and another task follows $e$.
+\item Otherwise $d\ge3h$. Replace each remaining period $D$ temporarily
+by $q=\lfloor D/h\rfloor$. Call it \emph{soft} if
+$D=\lfloor(q+1)h\rfloor$.
+Reject exactly when $(3,3,5)$ or $(3,4,4)$ is a proper prefix of
+the temporary list and none of the three corresponding periods is soft.
+\end{enumerate}
+Only integer comparisons are required, since $3h=8\cdot2^j$.
+Section 3 proves the first two rules. Sections 4 and 5 prove the third.
+
+\subh{Necessity of the fixed tests} Period two leaves gaps at least
+two. Period three must take them all. Period five must take one in
+every two, and period seven then takes all remaining positions.
+The $(3,4,4)$ case follows from the five-day two-gap bound of Section 1.
+
+For $(4,5,5)$, the checker verifies that windows of lengths $2,6,10$
+contain at most $1,2,3$ free days respectively. It forms all $4\cdot5^2$
+age states, with the visited age reset to zero and others incremented.
+It deletes states lacking an incoming or outgoing edge until stable.
+This retains all bi-infinite walks. Maximizing the number of free steps
+by dynamic programming proves the bounds. Thus two gaps span at least
+6 and three at least 10. Period 5 takes everything. Period 9 at least
+doubles index spacing, giving bounds 12 for two gaps and 20 for three.
+Period 11 takes everything. Period 18 or 19 doubles spacing again,
+after which two gaps span at least $10+10+6=26$. Direct cyclic words
+for the eight prefixes alone are checked by the program.
+
+\newpage
+\hd{3\quad Residual density and the two small-period cases}
+At the end of the scan, use normalized costs $h/D$ for the remaining
+periods $D$. Their total is at most
+\[
+ H_j=h_j\sum_{i\ge j}\frac1{3h_i-1}
+     =\frac13\sum_{k\ge0}\frac1{2^k-1/(3h_j)}.
+\]
+Indeed every period already consumed costs at least $1/(3h_i-1)$
+in original density, in addition to $7/12$ for $(3,4)$. The sequence
+$H_j$ decreases. Strict upper bounds for $H_1,H_2,H_3$ are
+$B_1=0.696025$, $B_2=0.680939$, $B_3=0.673706$ respectively.
+The checker bounds each series tail after 40 terms by twice the
+corresponding geometric tail.
+
+\subh{Rule 1} Since $d\ge h/B_1>\lceil h\rceil$, the first task
+can fill all the free positions in the balanced construction. If
+$d<\lfloor2h\rfloor$ it must take every position in any construction.
+
+\subh{Rule 2} Take $d=\lfloor2h\rfloor$ and $h=a+r/3$.
+The remaining normalized cost after paying for $d$ is less than
+$0.174$. For $j=1,2$ substitute the two explicit values in
+$B_j-h/\lfloor2h\rfloor$, and for $j\ge3$ use $B_3-1/2$.
+Consequently any next task has $e>h/0.174$.
+
+Use $t_i=\lfloor ih\rfloor$. The task $d$ can leave the indices
+$1\pmod3$ free, since $t_2-t_0=\lfloor2h\rfloor$. These positions
+are regularly spaced by $3h$. If $e\ge6h$, project the whole remaining
+list to periods $\lfloor D/(3h)\rfloor$. Their density is at most
+$4.5\cdot0.174<5/6$, since $x/\lfloor x\rfloor\le3/2$ for $x\ge2$.
+The projected schedule fits.
+
+Suppose $e<6h$. For $r=1$, the positions left by $d$ in any schedule
+are at least three free indices apart. Consecutive omissions would
+require a gap of at least $3h$. Two omitted indices two apart would
+each require a flanking pair of gaps totaling at most $d=2a$. Together
+the four gaps would total at most $4a<\lfloor4h\rfloor$. This proves
+the spacing assertion, so $e$ must take all remaining positions.
+The regular construction above works for $e$ alone.
+
+For $r=2$, omit indices $1,3,6\pmod9$ when placing $d$. Each
+omission costs exactly $2a+1=d$. Put task $e$ at $1,6\pmod9$. Its
+maximum gap is $5a+4\le e$, since $e>h/0.174$ and $h\ge32/3$ here.
+The remaining positions have spacing $9h$. Any further tasks have
+total normalized cost below $0.174-1/6<0.008$. Projecting to periods
+$\lfloor D/(9h)\rfloor$ therefore gives positive periods and density
+at most $18\cdot0.008<5/6$. This proves Rule 2.
+
+\newpage
+\hd{4\quad Finite certificates for ordinary and weighted periods}
+At level zero consider the original periods $q=D$, with cost $w(q)=1/q$
+and budget $B=B_0'=0.856695153>\gamma$. The fixed tests and the two
+prefixes that start the scan are handled separately. Minimum period at
+least five is immediate by the third external density guarantee.
+
+For Rule 3 use $q=\lfloor D/h\rfloor\ge3$. If the projected list is
+feasible, the balanced construction realizes it since every $q$ gaps
+total at most $\lceil qh\rceil\le D$. At levels $j=1,2$ use costs
+and budgets
+\[
+ w(q)=\frac{h}{\lceil(q+1)h\rceil-1},\qquad B=B_j.
+\]
+For all $j\ge3$ use $w(q)=1/(q+1)$ and $B=B_3$. In each case
+$1/(q+1)\le w(q)\le h/D$. The projected list thus has cost strictly
+below its budget. For minimum $q\ge5$ the ordinary density is at most
+$6B/5<13/15$. We show that all other projected lists work, except
+possibly lists beginning $(3,3,5)$, $(3,4,4)$ or, at level one only,
+$(3,4,7,9)$.
+
+\subh{Certificate method} Use a repeated word of length $b$ with $u$
+stars and other symbols serving the first $k$ tasks. Sort the symbols
+by maximum cyclic gap to match sorted deadlines. Write $f(q)$ for
+the minimum star count in any $q$ consecutive positions. The remaining
+tasks can be put into the stars if the instance with periods $f(q)$
+is feasible. Every $q$-window then contains enough consecutive stars.
+
+Given a fixed prefix $P=(p_1,\ldots,p_m)$ and lower bound $L$ for
+all subsequent periods, let $s=B-\sum w(p_i)$ and $z=0$ at level
+zero, $z=1$ otherwise. The projected density in stars is at most
+\[
+ \sum_{i=k+1}^m\frac1{f(p_i)}
+ + s\max\left\{\frac bu,\max_{L\le q<L+b}\frac{q+z}{f(q)}\right\}.
+\]
+Indeed $w(q)\ge1/(q+z)$, and increasing $q$ by $b$ adds $u$ to $f(q)$,
+moving the ratio toward $b/u$. Require positive projected periods and
+test the three external guarantees using the minimum of $f(L)$ and all
+specified tail values.
+
+\subh{Exhaustion} Start at each unhandled minimum. At each node,
+begin with the smallest $L\ge p_m$ satisfying $w(L)\le s$. Try the
+words. On failure recurse with $L$ appended, then increment $L$.
+A successful word covers every larger choice and also the prefix alone.
+Special prefixes are set aside as stated above. Failure of the search
+limits raises an error. Running \texttt{python3 verify\_threshold.py}
+checks 209 words and visits $1268,41,13,12$ nodes respectively at the
+four levels, including $10,3,2,2$ special nodes. All arithmetic is exact.
+
+\newpage
+\hd{5\quad Exceptional projected prefixes}
+Call a projected period $q$ hard if it is not soft as defined in Rule 3.
+For a hard period $D<\lfloor(q+1)h\rfloor$, every schedule has at most
+$q$ free-index steps between visits by Section 1. If all three entries of
+$(3,3,5)$ or $(3,4,4)$ are hard, they leave no holiday. In the first
+case two period-three tasks leave at most one in each three positions,
+so period five takes the rest. The second case uses Section 1 again.
+Either prefix alone works by repeating $123$ on the balanced positions.
+
+For $(3,4,7,9)$ the level is one. The first period must be soft,
+since otherwise the cost would be at least
+\[
+ \frac{16}{3}\left(\frac1{20}+\frac1{26}+\frac1{42}+\frac1{53}\right)
+ > B_1 .
+\]
+For all exceptional lists with a soft period the next table supplies
+a schedule on the balanced positions. The index of the first character
+is zero. If equal projected periods occur, relabel to make the indicated
+one soft. A projected 5 can never be soft because $6h$ is integral.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Projected prefix & Soft label & $r$ & Word\\
+\midrule
+$(3,3,5)$ & 2 & 1 & \texttt{12312*132}\\
+ & 2 & 2 & \texttt{2312*1321}\\
+$(3,4,4)$ & 3 & 1 & \texttt{212312*13}\\
+ & 3 & 2 & \texttt{12312*132}\\
+ & 1 & 1 or 2 & \texttt{12313213*213}\\
+$(3,4,7,9)$ & 1 & 1 & \texttt{12314213421*}\\
+\bottomrule
+\end{tabular}
+\end{center}
+All gaps are at most the projected periods except for possible
+$(q+1)$-step gaps of the soft label. These span exactly
+$\lfloor(q+1)h\rfloor$ days in the indicated phase.
+The checker verifies this with $t_i=ia+\lfloor ir/3\rfloor$ and
+the fact that every word length is divisible by three.
+
+For any exceptional prefix $P$, the remaining normalized cost is at most
+$B-\sum_{p\in P} w(p)$. Substitution gives upper bounds of
+$0.031801$, $0.024456$, $0.023707$ in levels one, two and three
+respectively. All are below $0.032$. The star spacing is $bh$ with
+$b\le12$. Thus every further period $D$ is larger than $bh$, and
+projection to $\lfloor D/(bh)\rfloor$ gives density at most
+$24\cdot0.032<5/6$. This proves the decision rule and Theorem 1.\done
+
+\newpage
+\hd{6\quad Cycle length at and below the endpoint}
+\subh{A uniform slack lemma} Take any of the three external guarantees
+$(m,T)$ on minimum period and density. If $\rho\le T-\epsilon$ with
+fixed $\epsilon>0$, a cycle of length $O_\epsilon(n)$ suffices.
+Choose an integer $R\ge5$ with $3/R<\epsilon$. Cap every period at
+$Rn$, adding at most $1/R$ to the density. Keep periods below $R^2$.
+For every other period $p$, choose the largest $s$ with $R^2 2^s\le p$,
+and replace $p$ by $\lambda2^s$, where
+$\lambda=R\lfloor p/(R2^s)\rfloor$. The ratio of old to new is less
+than $1+1/R$, so density increases by at most another $1/R$.
+
+For each of the $R$ possible $\lambda$ values replace that group by
+$\lceil\sum 2^{-s}\rceil$ tasks of period $\lambda$. This adds at most
+$R/R^2=1/R$ and preserves the minimum requirement. The bounded instance
+is feasible, with at most $2R^2$ periods each at most $2R^2$. A repeated
+age state gives a cycle of bounded length. Distribute the weights
+$2^{-s}$ into unit capacities in decreasing order, which works because
+all remaining capacities are multiples of the next weight. In each
+capacity assign a disjoint residue class modulo $2^s$ to each weight,
+again in decreasing order. Earlier classes are unions of classes at
+the current modulus. Using these classes of visit indices gives gaps
+at most $\lambda2^s$. Repeating the bounded cycle $\max 2^s\le Rn$
+times resets all indices, proving the lemma.
+
+\subh{Application} All certificate budgets strictly exceed the actual
+bounds, uniformly even for $j\ge3$ because $H_j\le H_3<B_3$.
+In each successful calendar test the true residual budget can therefore
+be reduced by a fixed positive constant in the density estimate of
+Section 4. There are finitely many tests. The remaining constructions
+likewise have strict fixed slack wherever a density guarantee is used.
+The lemma provides linear cycles for those subinstances.
+
+A calendar of length $b$ filled from a cycle of length $l$ has period
+at most $bl$. The balanced positions at level $j$ repeat after $3h_j$
+days, with all consumed assignments, so inserting an $l$-cycle takes
+at most $3h_jl$ days per period. Consequently lengths are
+$O(2^j(n-j+1))=O(2^n)$, including a bounded number of special labels.
+For fixed $c<\gamma$, the consumed prefix alone costs at least
+$7/12+\sum_{i<j}1/(3h_i-1)$, forcing bounded $j$ and hence linear length.
+
+Conversely, use $(3,4)$ followed by $p_i=3h_i-1$ for $0\le i<j$.
+The construction of Section 1 works and the density is below $\gamma$.
+The last task occurs only on positions separated by at least
+$\lfloor h_{j-1}\rfloor$. Any cycle has at least this length,
+which is $\Omega(2^n)$ for $n=j+2$. This proves Theorem 2.\done
+
+\begingroup\small
+\renewcommand{\refname}{\large\color{ink}References}
+\begin{thebibliography}{9}\raggedright
+\setlength{\itemsep}{1pt}
+\bibitem{K} A. Kawamura. \emph{Proof of the density threshold conjecture for pinwheel scheduling}.
+\href{https://arxiv.org/abs/2606.27104}{PNAS 123 (2026), e2530214123}.
+\bibitem{F} H. Fujiwara, G. Gutowski, K. Ouchi and A. Wolff.
+\emph{A Simple Computer-Assisted Proof of the 5/6-Bound for Real-Period Pinwheel Scheduling}.
+\href{https://arxiv.org/abs/2611.10624}{arXiv:2611.10624}, 2026.
+\bibitem{W} P. Wu and Q. Peng. \emph{A sharp density threshold for pinwheel scheduling with four real period values}.
+\href{https://hexagonmath.org/pdf/2612.00093v2}{Hexagon 2612.00093v2}, 2026, pp. 1, 4.
+\end{thebibliography}
+\endgroup
+\end{document}

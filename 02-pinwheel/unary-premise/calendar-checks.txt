@@ -1,0 +1,6 @@
+Five-cycle test checked over 2310 suffix phases.
+Timer permutation and pair choices checked for M = 4 through 9.
+M=4, w=1, W=140, tests=290, pairs=8, jobs=204 digits, maximum period=215 digits.
+M=5, w=3, W=335, tests=689, pairs=13, jobs=219 digits, maximum period=230 digits.
+M=8, w=2, W=408, tests=846, pairs=20, jobs=222 digits, maximum period=234 digits.
+All symbolic rate and period checks passed.

@@ -1,0 +1,6 @@
+Instances: 466
+Checked for two full periods: 307
+Consecutive slots checked: 197912
+Largest number of balanced group assignments: 46
+Largest guaranteed period: 2582923503028624501858367738679152558513058241779271211965117568872985372460746909354498827535241181616947200
+All checks passed

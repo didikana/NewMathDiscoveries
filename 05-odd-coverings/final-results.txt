@@ -1,0 +1,8 @@
+states 842
+5 11 0 0 prefix 959381 tail 2553 combined 961934 millionths
+5 0 1 0 prefix 723612 tail 1889 combined 725501 millionths
+7 19 0 0 prefix 987288 tail 2900 combined 990188 millionths
+7 0 2 0 prefix 934444 tail 2672 combined 937116 millionths
+7 0 0 1 prefix 951985 tail 2793 combined 954778 millionths
+9 37 0 0 prefix 996456 tail 3231 combined 999687 millionths
+9 0 3 0 prefix 987299 tail 3047 combined 990346 millionths

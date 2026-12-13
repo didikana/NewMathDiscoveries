@@ -1,0 +1,378 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{143650}
+\definecolor{accent}{HTML}{006A64}
+\usepackage[colorlinks=true,allcolors=accent,pdftitle={One extra channel suffices for windows scheduling}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}ALGORITHMS\quad /\quad PERPETUAL SCHEDULING}
+\fancyhead[R]{\small\sffamily\color{ink}12 DECEMBER 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}One extra channel suffices for windows scheduling\quad\textperiodcentered\quad Research draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\hd}[1]{\par\vspace{4pt}{\large\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\subh}[1]{{\bfseries\color{accent}#1.}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\linespread{1.03}
+\begin{document}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+{\LARGE\bfseries\color{ink}One extra channel suffices for windows scheduling\par}
+\vspace{5pt}
+
+An instance consists of $n$ pages with positive integer windows $w_1,\ldots,w_n$.
+Time is indexed by the integers. Each channel can transmit one page per time
+slot. Each page $i$ must be transmitted in every $w_i$ consecutive time slots.
+We allow migration, so successive transmissions of a page can use different
+channels. Write
+\[
+             W=\sum_{i=1}^n\frac1{w_i},\qquad H=\ceil W.
+\]
+Counting transmissions in a common multiple of the windows shows that any
+schedule needs at least $H$ channels.
+
+\subh{Theorem} For every explicitly listed instance, there is a periodic schedule
+on at most
+\[
+                      \boxed{\ \ceil{W+0.97}\le H+1\ }
+\]
+channels. For binary windows a compact description can be constructed in
+polynomial time. Given an integer time in binary, the list of transmissions in
+that slot is computable in polynomial time in the two input sizes.
+
+The integer additive gap of one above $H$ is optimal. For example, $(2,3,7)$
+has $H=1$. On one channel, a transmission of the last page forces both its
+neighbors to transmit the first page. The three slots then miss the second page.
+
+\hd{1\quad Background and strategy}
+Bar-Noy and Ladner~\cite{BL} obtained an offline bound of $H+O(\log H)$.
+Bar-Noy, Ladner and Tamir~\cite[Section 6, question 3]{BLT} asked whether the
+bound could be improved and whether the channel count might have to exceed
+$H+1$. Our theorem answers both questions for the model allowing migration.
+The bound in this paper does not address the version requiring every page
+to stay on one channel. We do not claim that the real constant $0.97$ is optimal.
+
+The algorithm first combines pages so that nearly all surviving window
+sizes are primes. This leaves fewer opportunities for rounding errors when
+we assign one group at a time. After a small initial pattern, we order all free
+positions chronologically, breaking ties by channel. Each group takes a
+balanced subsequence of those positions. A single-channel pinwheel theorem
+finishes the construction once the remaining weight fits with sufficient slack.
+
+The main estimate controls the cumulative loss from these assignments.
+Removing a group reduces the number of free positions and simultaneously
+shrinks the effect of all preceding rounding errors. We bound the accumulated
+loss using the logarithm of the reduction in free capacity. The proof includes
+finite estimates certified by \texttt{verify\_channels.py} using integer arithmetic.
+
+\newpage
+\hd{2\quad Reduction to primes and a short initial pattern}
+A page of window $d$ has weight $1/d$. We may shorten a window. We may
+also merge $s$ pages of windows at least $sd$ into one of window $d$. Assign
+successive transmissions of the merged page to its children in cyclic order.
+Every interval of $sd$ time slots contains at least $s$ transmissions of the
+merged page, so each child is served.
+
+\subh{Truncation} For a list of weight $U$ and any integer $P\ge2$, we can
+reduce all windows to at most $P$ with a weight increase of at most
+\[
+                          F(U,P)=\frac{2U+1+2/P}{P}.
+\]
+Repeatedly merge the two largest windows $a\ge b>P$ into $c=\fl{b/2}$.
+If only one window above $P$ remains, shorten it to $P$. In the potential
+$\sum 1/(w_i+1)$ each merger costs at most $1/(b+1)-1/(a+1)$ since
+$1/(c+1)\le2/(b+1)$. The next largest window is at most $b$, so these bounds
+telescope to at most $1/(P+1)$ in total, including the last shortening.
+On the pages affected by the procedure every final window is at least $P/2$,
+so their weight is at most $1+2/P$ times their potential. Adding back all
+unaffected pages gives an increase at most $(1+2/P)(U+1/P)-U$.
+
+\subh{Removing composites} Assume $n\ge1$ and truncate at $P=10000n$,
+at cost below $.001$. Process composite windows $d\ge8$ in decreasing
+order. With $s(d)$ the least prime factor, merge each full batch of $s(d)$
+equal pages into one of window $d/s(d)$, without changing weight. Shorten
+the remaining fewer than $s(d)$ pages to $d-1$. All new windows are smaller.
+The total extra cost is bounded by
+\[
+              \sum_{\substack{d\ge8\\ d\text{ composite}}}
+              \frac{s(d)-1}{d(d-1)}<.165.                 \tag{1}
+\]
+The verifier sums through $10^6$ with upward rounding. The remaining
+terms are less than $d^{-3/2}$ since $s(d)\le\sqrt d$, giving a tail at most $.002$.
+
+\subh{Short windows} Merge pairs of 4s into 2s and pairs of 6s into 3s.
+Give every full group of $d$ equal windows $d$ a dedicated channel. This
+removes equal amounts of weight and capacity. In the remaining $h$ channels,
+the multiplicities at $2,3,4,6$ lie respectively in $[0,1],[0,2],[0,1],[0,1]$.
+Write $S$ for their weight. The initial channel count $\ceil{W+.97}$ leaves
+slack greater than $.804$ after (1) and truncation.
+
+For each of these four sizes $d$ with multiplicity $m$, choose $m$ residue
+classes modulo $d$, one for each page. In all 24 cases the verifier finds
+choices of peak load at most $\ceil{S+.8}\le h$, with load over every interval
+of length $q$ coprime to 6 at most $Sq+17/12$. It tests the classes given by
+$((t-a+1)m\bmod d)<m$ for shifts $a$. By 12-periodicity it suffices to test
+lengths $1,5,7,11$ and starts modulo 12. Simultaneous transmissions use
+distinct available channels.
+
+\newpage
+\hd{3\quad Assigning the prime windows}
+Let $p_0<p_1<\cdots$ be the remaining distinct windows, all primes at least
+5. Let $m_i$ be their multiplicities and $x_i=m_i/p_i<1$. Write
+$X_i=\sum_{j\ge i}x_j$. The initial free rate $c_0=h-S$ satisfies
+\[
+       c_0-X_0>.804,\qquad
+       \text{free positions in any $p_j$ slots}\ \ge c_0p_j-\alpha,
+       \qquad \alpha=17/12 .
+\]
+
+\subh{The actual algorithm} Maintain integer lower bounds $f(p)$ on the
+number of free positions in every $p$ time slots for the remaining windows.
+Initially use the actual minimum over the 12 starts. If
+$\sum_{j\ge i}m_j/f(p_j)\le\beta=.83$, use a single-channel pinwheel schedule
+of these periods $f(p_j)$ on the ordered free positions. This is possible by
+Kawamura's $5/6$ theorem~\cite{K}. A time interval contains a consecutive
+block of free positions, so all original window requirements are met.
+
+Otherwise set $L=f(p_i)$. Provided $L\ge m_i$, use $m_i$ positions per
+$L$ consecutive free positions, selecting position $z\in\mathbb Z$ when
+$\fl{(z+1)m_i/L}-\fl{zm_i/L}=1$. Assign these to group $i$ cyclically.
+Each block of $L$ positions serves each group member. For each later $p$ set
+\[
+                       f(p)\ \leftarrow\
+                 \fl{(1-m_i/L) f(p)} .
+\]
+This follows by telescoping the floors. We prove that the algorithm can
+finish without ever needing a group that does not fit.
+
+\subh{Analysis} Let $k_i=i+\alpha$. Section 5 specifies positive bounds $b_i$
+with $b_i\ge1/p_i$ and $T_i=k_i b_i\le.35$. The following real variables are
+used only in the proof. Initially $g_0=\alpha$. Maintain
+\[
+ f(p)\ge c_i p-g_i\quad\text{for all remaining $p$},\qquad
+ v_i=c_i-b_i g_i .
+\]
+In particular $f(p)\ge v_i p$ since all remaining $p$ are at least $p_i$.
+As long as $c_i>1/2$ and $0\le g_i\le k_i$, we have $v_i>.15$.
+If $X_i\le\beta v_i$, the stopping test passes. Otherwise set
+\[
+ \theta_i=x_i/v_i,\qquad c_{i+1}=c_i(1-\theta_i),\qquad
+                  g_{i+1}=1+g_i(1-\theta_i).                 \tag{2}
+\]
+When $\theta_i<1$, the assignment fits and $m_i/L\le\theta_i$.
+The floor update gives the next invariant, with $g_{i+1}\le k_{i+1}$.
+A step with $\theta_i\ge1$ is purely formal. It makes $c_{i+1}\le0$ and
+will be excluded by the same argument as any crossing of $1/2$.
+
+\newpage
+\hd{4\quad A bound at the first crossing}
+Define the excess capacity used up to stage $i$ by
+\[
+ A_i=\sum_{j<i}(c_j-c_{j+1}-x_j)
+     =\sum_{j<i} b_j(g_j+1-g_{j+1}).
+\]
+The equality follows from (2). Whenever $X_i>\beta v_i$, we have
+\[
+ c_0-X_0 < Z_i:=A_i+(1-\beta)c_i+\beta b_i g_i.            \tag{3}
+\]
+Suppose the calculation reaches $c_n\le\tau=1/2$ for the first time, writing
+$n$ locally for the crossing index and $j=n-1$. We can assume
+$X_n>\beta v_n$. Indeed, if $c_n>0$ and $v_n\ge0$, the opposite inequality
+would finish the schedule, also when no pages remain. If $c_n\le0$, then
+$v_n=c_n(1-b_n g_j/c_j)-b_n<0$ since $b_n g_j< c_j$.
+Here and below the sequence $b_i$ is defined even beyond the last group.
+
+Interpolate between $Z_j$ and $Z_n$ with weight
+$\eta=(c_j-\tau)/(c_j-c_n)$ on the latter. In the rest of the proof replace
+the last state by $\widehat c_n=\tau$, $\widehat g_n=1+g_j\tau/c_j$, and evaluate
+$\widehat A_n$ by the second sum defining $A_n$. Direct substitution gives
+\[
+ (1-\eta) Z_j+\eta Z_n
+ =\widehat A_n+(1-\beta)\tau+\beta b_n\widehat g_n
+    +\beta(1-\eta)\big((b_j-b_n)g_j-b_n\big).
+\]
+The last term is at most $\beta\max(0,T_j-T_n)$ since $g_j\le k_j$.
+Drop hats from now on. The resulting sequence satisfies
+\[
+  c_0\ge\cdots\ge c_n=\tau,\quad
+  c_i-c_{i+1}\le U=1.35,\quad g_{i+1}=1+g_i c_{i+1}/c_i .
+\]
+Indeed a nonnegative step of (2) consumes at most $x_i+b_i g_i\le U$.
+If the original last step went negative, $c_j\le x_j+b_jg_j\le U$.
+
+Put $z_i=g_i/k_i\in(0,1]$, $D_i=\max(0,k_i(b_{i-1}-b_i))$, and
+$E_i=\max(T_{i-1},T_i)$ for $i\ge1$. Since $z_0=1$, summation by parts gives
+\[
+ A_n+b_n g_n=T_n+
+       \sum_{i=1}^n k_i(b_{i-1}-b_i)(1-z_i).
+\]
+Using (3) at both ends of the interpolation and $\beta\le 1-(1-\beta)z_n$
+we obtain
+\[
+ .804 < (1-\beta)\tau + E_n(1-(1-\beta)z_n)
+                          +\sum_{i=1}^n D_i(1-z_i).           \tag{4}
+\]
+The next sections bound the right side by $.80$, which rules out a failed
+crossing. With finitely many groups the schedule must then finish.
+
+\newpage
+\hd{5\quad Prime bounds and the logarithmic estimate}
+Use $M=4096$ and $B=10^{16}\cdot47(12M+17)$. For $0\le i<M$, start with
+$b_i$ equal to the reciprocal of the $(i+3)$rd prime rounded up to a
+multiple of $1/B$. Smooth these upper bounds by 20 simultaneous passes.
+Each pass, at indices $26\le i\le M-2$, replaces $b_i$ by the larger of
+its current value and the upward-rounded average of its two neighbors.
+This only raises upper bounds and reduces the effect of isolated prime gaps.
+For $i\ge M$, use
+\[
+     b_i=\frac1{k_i(9.4+\log(k_i/k_M))}.
+\]
+All logarithms are natural. Dusart's lower bound for the $r$th prime,
+$r(\log r+\log\log r-1)$ for $r\ge2$~\cite{D}, proves $b_i\ge 1/p_i$ here.
+Indeed $i+3>k_i$ and $1.07<9.4-\log k_M<1.09<\log\log k_M-1$.
+
+The verifier checks $\max_{i\le M} T_i\le .35$ and $\sum_{i=1}^M iD_i<1000$.
+For $i>M$ we have
+\[
+                  E_i<.108,\qquad D_i\le\frac1{k_i\log k_i}.      \tag{5}
+\]
+For the second estimate differentiate $1/(x(\log x+a))$, where
+$a=9.4-\log k_M$. Write $u=\log k_i$. Since
+$\log(k_i-1)+a\ge u+1$, we get
+\[
+ D_i\le \frac1{k_i}\left(\frac{k_i}{k_i-1}\right)^2
+          \frac{u+2}{(u+1)^2}\le \frac1{k_i u}.
+\]
+The last inequality uses $(k_i/(k_i-1))^2\le1+3/k_i$ and $3u(u+2)\le k_i$.
+
+\subh{Logarithmic estimate} For each $i\ge1$,
+\[
+ \log\frac{c_{i-1}}{c_i}
+ =\log\frac{z_{i-1}}{z_i}
+  +\log\frac{1-1/k_i}{1-1/(k_i z_i)}
+ \ \ge\ \log\frac{z_{i-1}}{z_i}+\frac{1/z_i-1}{k_i}.
+\]
+Here $k_i z_i=g_i>1$. The inequality follows by integrating $1/(1-t)\ge1$.
+Thus for any $\lambda>0$ the right side of (4) is at most
+\[
+  .085+\lambda\log(c_0/\tau)+E_n(1-.17 z_n)+\lambda\log z_n
+   +\sum_{i=1}^n \left[D_i(1-z_i)-\frac{\lambda}{k_i}(1/z_i-1)\right]. \tag{6}
+\]
+For $i>M$, each summand is at most
+$k_i^{-1}\max(0,1/\sqrt{\log k_i}-\sqrt\lambda)^2$ by maximizing over $0<z_i\le1$.
+The corresponding sum over $i>m\ge M$ is bounded by integrating this decreasing
+function of $k$ from $k_m$ to infinity. With $r=\min(1,\lambda\log k_m)$, the
+integral equals
+\[
+                       J(r)=-\log r-3-r+4\sqrt r .              \tag{7}
+\]
+
+\newpage
+\hd{6\quad Bounding the crossing for every initial capacity}
+\subh{Large values} For $c_0\ge65536$, let $m=\fl{c_0/10}$,
+$\lambda=1/(4\log c_0)$. The drop bound gives $n\ge(c_0-\tau)/U>m>M$.
+Since $g_i=c_i(\alpha/c_0+\sum_{j=1}^i 1/c_j)$, we have
+$1-z_i\le Ui/c_0$. The part of the sum in (6) through $m$ is at most
+\[
+                 \frac U{c_0}\left(1000+\frac m8\right)<.038
+\]
+by (5). For $i>m$ use (7) with $r\ge\log(c_0/10)/(4\log c_0)>.19$.
+Since $J$ decreases on $(0,1]$, this part is at most $J(.19)<.22$.
+Thus (6) is less than $.085+.266+.108+.038+.22<.80$.
+
+\subh{Finite ranges} Cover $[1/2,65536]$ by intervals $[a,b]$ starting at
+$a=1/2$. Take $b=1.05a$ rounded up to a multiple of $10^{-4}$ and use $b$
+as the next left endpoint. For each interval choose $\lambda$ by the first
+column bound that applies in this table, reading across.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrrr@{}}
+\toprule
+$a\le$&2&3&8&20&30&50&100&300&1000&5000&65536\\
+$1000\lambda$&150&120&100&90&80&70&60&50&40&32&26\\
+\bottomrule
+\end{tabular*}
+\end{center}
+For $1\le i\le M$ use the lower bound $z_i\ge L_i$, with $L_i=0$ when
+$a\le Ui$, and otherwise
+\[
+ L_i=\frac{a-Ui}{k_i}
+              \left(\frac{\alpha}{a}+\sum_{j=1}^i\frac1{a-Uj}\right).
+\]
+Indeed $c_i/c_j\ge1-U(i-j)/c_j\ge(a-Ui)/(a-Uj)$ when $j\le i$.
+Let $P_i$ denote the maximum of the $i$th summand in (6) over
+$L_i\le z\le1$, $z>0$. With $q=\lambda/k_i$, this is zero for $q\ge D_i$.
+Otherwise the maximum occurs at $\max(L_i,\sqrt{q/D_i})$.
+
+Write $I=.085+\lambda\log(2b)$. For $1\le n\le M$, bound (6) by
+\[
+ I+\sum_{i=1}^n P_i+
+ \begin{cases}
+ .83 E_n &\lambda\ge .17E_n,\\
+ E_n &\text{otherwise}.
+ \end{cases}
+\]
+The first case follows by maximizing $E_n(1-.17 z)+\lambda\log z$.
+For $n>M$ the bound is
+\[
+          I+\sum_{i=1}^M P_i+J(\min(1,8.3\lambda))+.108,
+\]
+using $\log k_M>8.3$. Across all 242 intervals the verifier bounds these
+expressions by $.797241<.80$. This contradicts (4).
+
+\newpage
+\hd{7\quad Construction, verification and scope}
+\subh{Single-channel termination} When the test in Section 3 succeeds,
+flatten the remaining free positions into one stream. The single-channel
+windows $f(p)$ have total weight at most $.83$. Truncating at $P=2000$
+adds at most $F(.83,2000)<.002$. Thus the truncated instance is schedulable
+by the $5/6$ theorem. All its windows are at most 2000 and it has at most
+2000 pages. A periodic schedule can be found by exhaustive search in a
+constant-size state graph, storing the last 2000 symbols and testing window
+constraints on each transition. The large constant makes this a theoretical
+running-time guarantee.
+
+\subh{Polynomial construction} The initial truncation allows a sieve through
+$10000n$. There are fewer than $n$ mergers, at most $10000n^2$ unit shortenings
+after truncation, and at most $n$ group-assignment steps. Actual lower bounds
+$f(p)$ never exceed $hp$, and the algorithm only uses integers and exact
+rational comparisons. The logarithmic bounds in Sections 4--6 are solely
+for the proof. In particular the algorithm can stop whenever its actual
+test succeeds, even before the analysis predicts termination.
+
+An ordered stream can be indexed by counting the free positions preceding
+a given time, with zero origin and signed counts at negative times.
+For the initial pattern this uses a period of 12. In the group step of
+Section 3, if the incoming prefix length is $z$, the number of selected
+positions is $\fl{z m_i/L}$. Subtracting it gives the next prefix length.
+A cyclic split into $s$ children sends a known prefix count to the $s$
+corresponding counts by integer division. These rules, and prefix counts
+in the final periodic schedule, evaluate all transmissions in a requested
+slot in polynomial time. Repeated transmissions of the same original page
+in one slot may simply be dropped after expanding all mergers.
+
+All operations preserve periodicity. For example, repeating a periodic
+incoming pattern $L$ times makes its number of positions divisible by $L$.
+Cyclic expansion of a merged page has the same property. This completes
+the proof.\hfill$\square$
+
+\subh{Certificate arithmetic} The verifier uses integers in units of $1/B$.
+It rounds $D_i$ and $E_i$ upward and $L_i$ and $q$ downward. For the unconstrained
+interior maximum $D_i+q-2\sqrt{D_i q}$ it rounds the square root downward.
+After reduction by powers of two, logarithms use $2\sum_{j=0}^{29}
+u^{2j+1}/(2j+1)$ with $u=(x-1)/(x+1)\in[0,1/3]$. The omitted tail is at most
+$2\cdot3^{-61}/(1-1/9)<1/B$. All other upward and downward bounds follow
+by integer division or integer square roots.
+
+\begingroup\footnotesize
+\renewcommand{\refname}{\normalsize\color{ink}References}
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}
+\bibitem{BL} A. Bar-Noy and R. E. Ladner. \href{https://doi.org/10.1137/S009753970240447X}{Windows scheduling problems for broadcast systems}. SIAM J. Comput. 32 (2003), 1091--1113.
+\bibitem{BLT} A. Bar-Noy, R. E. Ladner and T. Tamir. \href{https://cs.idc.ac.il/~tami/Papers/WSasBP_TALG.pdf}{Windows scheduling as a restricted version of bin packing}. ACM Trans. Algorithms 3 (2007), article 28.
+\bibitem{K} A. Kawamura. \href{https://doi.org/10.1073/pnas.2530214123}{Proof of the density threshold conjecture for pinwheel scheduling}. PNAS 123 (2026), e2530214123.
+\bibitem{D} P. Dusart. \href{https://doi.org/10.1090/S0025-5718-99-01037-6}{The $k$th prime is greater than $k(\ln k+\ln\ln k-1)$ for $k\ge2$}. Math. Comp. 68 (1999), 411--415.
+\end{thebibliography}\endgroup
+\end{document}

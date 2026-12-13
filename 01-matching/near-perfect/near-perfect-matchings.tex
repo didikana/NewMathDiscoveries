@@ -1,0 +1,336 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{143650}
+\definecolor{accent}{HTML}{006A64}
+\usepackage[colorlinks=true,allcolors=accent,pdftitle={The Erdos Matching Conjecture near perfect packings}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}EXTREMAL COMBINATORICS\quad /\quad MATCHINGS}
+\fancyhead[R]{\small\sffamily\color{ink}12 DECEMBER 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Near-perfect matchings\quad\textperiodcentered\quad Research draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\hd}[1]{\par\vspace{4pt}{\large\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\tagl}[1]{{\bfseries\color{accent}#1.}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\Ss}{\mathcal S}
+\newcommand{\mean}[1]{\langle #1\rangle}
+\newcommand{\done}{\hfill$\square$}
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Prob}{\mathbb P}
+{\LARGE\bfseries\color{ink}The Erd\H os Matching Conjecture near perfect\\[3pt] packings, uniformly in the edge size\par}
+\vspace{5pt}
+
+\tagl{Theorem} There are absolute constants $c>0$ and $s_0$ such that whenever $s\ge s_0$, $r\ge 1$,
+$n=sr+d$ and $0\le d$ with $d\le cs$, every family
+$\F\subseteq\binom{[n]}r$ containing no $s$ pairwise disjoint members satisfies
+\[
+ \boxed{\displaystyle |\F|\le\binom{sr-1}r.}
+\]
+Equality holds exactly for all the $r$-subsets of some $(sr-1)$-point set.
+
+In the Erd\H os Matching Conjecture the two candidates
+are the clique above and all sets meeting a fixed $(s-1)$-set.
+The theorem concerns the clique range. Kolupaev and Kupavskii~\cite{KK} obtained a clique bound when $s-1>101r^3$ and $0\le d<s/(100r)$. Martin and Patk\'os~\cite{MP}
+treated $d=1$ for fixed $s$ and growing $r$, obtaining a density gap below
+$1-1/s$. Chi, Sun and Wang~\cite{CSW} have announced the conjecture for each
+fixed $r$ and all sufficiently large matching sizes depending on $r$.
+Here the threshold for $s$ is independent of $r$, which can grow arbitrarily fast.
+
+\tagl{Idea} Shift the family and separate the points at which the proportion of
+missing edges is high. Maximal disjoint collections of patterns on these
+points give a sharp counting inequality. We realize the patterns by disjoint
+edges and finish by random greedy sampling with exact point marginals. This cancels the linear part of the drift. Shifting lets us monitor only
+one point throughout the last stage, regardless of the edge size.
+
+\hd{1\quad Disjoint sampling}
+Use uniform probability measures on each layer of subsets of an $N$-point set.
+For $r+t\le N$ let $T_t f(U)$ be the average of $f(A)$ over all $r$-sets $A$
+disjoint from a given $t$-set $U$. Write $f_j$ for the projection of $f$
+onto degree at most $j$ in the indicators $1_{i\in A}$, orthogonal to lower
+degrees. Constants form level zero. For falling factorials $(a)_j$,
+\[
+ \Var(T_t f)=\sum_{j=1}^r L_j(t)\|f_j\|_2^2,\qquad
+ L_j(t)=\frac{(r)_j(t)_j}{(N-r)_j(N-t)_j}\le L_1(t)^j .
+ \tag{1}
+\]
+We use $N\ge2r$ throughout. To verify (1), apply $T_t$ to $1_{J\subseteq A}$
+for $|J|=j$. The result is $(r)_j/(N-t)_j$ times $1_{J\cap U=\varnothing}$.
+The latter has leading term $(-1)^j1_{J\subseteq U}$. The adjoint averages
+in the opposite direction, so $T_t^*T_t$ acts by $L_j(t)$ modulo lower
+degrees, also when $j>t$ and the leading term vanishes. Self-adjointness
+gives the exact scalar on each level. The bound follows by pairing
+$r$ with $N-t$ and $t$ with $N-r$ in the ratios.
+
+\newpage
+\hd{2\quad Sampling with exact point marginals}
+On the uniform $r$-layer of $M$ points put $p=r/M\le 1/4$.
+Suppose a collection of missing sets, with indicator $g$ and density $x$,
+satisfies $\E[g\mid i\in A]\le\eta$ for every point $i$, where $\eta>0$
+is a sufficiently small absolute constant. We prove that there is a
+probability distribution on present sets with density at most four
+relative to the uniform distribution on the whole layer and inclusion
+probability exactly $p$ for every point.
+
+\tagl{Linear forms} Let $Z(A)=\sum_{i\in A} z_i$ with $\sum_i z_i=0$.
+Take $J$ to consist of the $\lfloor 1/(2p)\rfloor$ largest coefficients
+in absolute value, ordering ties arbitrarily. Put
+\[
+ H=p\sum_{i\in J}|z_i|,\qquad T^2=p\sum_{i\notin J}z_i^2 .
+\]
+There is an absolute $c_0>0$ with
+\[
+ \E |Z|\ge c_0(H+T).\tag{2}
+\]
+Indeed, sample two disjoint uniform sets $A,B$ of size $r$ and match
+them by a uniform bijection $i\mapsto b_i$. Independently swapping each
+pair with probability $1/2$ preserves the joint law of the sets.
+By the Khintchine inequality for random signs and Jensen's inequality,
+\[
+ 2\E|Z|\ge \E|Z(A)-Z(B)|
+ \ge c_1\E\sqrt{\sum_{i\in A}(z_i-z_{b_i})^2}
+ \ge c_1\E\sqrt{\sum_{i\in A}z_i^2}.
+\]
+For the last step condition on $A$. The mean of each $z_{b_i}$ is
+$-Z(A)/(M-r)$, and adding $Z(A)/(M-r)$ to each sampled coefficient
+can only increase its vector's Euclidean norm.
+Each $i\in J$ is the only sampled point of $J$ with probability at
+least $p/2$, by a union bound conditional on its inclusion. Hence
+the last expected norm is at least $H/2$. If $T\ge H$ and $T>0$, put
+$S=\sum_{i\in A\setminus J}z_i^2$. Each remaining coefficient has
+absolute value at most $4H$, so
+$\E S=T^2$ and $\E S^2\le16H^2T^2+T^4\le17T^4$ by pair inclusion probabilities.
+Paley--Zygmund gives $\E\sqrt S\ge c_2 T$, proving (2).
+
+\tagl{Separation} The part of $Z$ outside $J$ has mean of magnitude at
+most $H$ and variance at most $T^2$ by sampling without replacement.
+Thus
+\[
+ \E[g|Z|]\le \eta H+xH+\sqrt{x}\,T\le \tfrac18\E |Z|
+\]
+for sufficiently small $\eta$, since $x\le\eta$. For any affine form
+$U$ on the layer, $U-\E U$ has the form $Z$ above. Hence
+$\E[g|U|]\le(\eta+1/4)\E|U|$. If $\E U\ge0$, use $2\E U_+=\E|U|+\E U$ to get
+$4\E[(1-g)U_+]\ge 2\E U+(1-4\eta)\E|U|\ge\E U$.
+For $\E U<0$ the bound $4\E[(1-g)U_+]\ge\E U$ is immediate.
+
+Let $v(A)=(1,({\bf1}_{i\in A})_i)$. The convex compact set of
+$\E[fv]$ for $0\le f\le4(1-g)$ contains $\E v$, since otherwise
+strict separation gives an affine form $U$ with
+$\E U>\sup_f\E[fU]=4\E[(1-g)U_+]$. Such an $f$ with $\E[fv]=\E v$
+is the claimed probability density.\done
+
+\newpage
+\hd{3\quad A greedy matching in a shifted family}
+Let $L$ be a large integer, $D=L^{-10}$ and $\theta=L^{-2}$.
+In what follows limits are taken as $L\to\infty$ uniformly in $s\ge L^{12}$
+and $r\ge2$. We assume $d+1\le Ds$. Fixing one sufficiently large $L$
+then gives the theorem with $c=D/2$ and $s_0=L^{12}$.
+
+A family is shifted if moving an element to a smaller unused point
+preserves membership. Suppose $s/2\le m_0\le s$ and a shifted family
+on $N\ge m_0r$ points has missing densities at most $4D$ among sets
+avoiding its last point $v$ and $4\theta$ among sets containing $v$.
+We prove there is an $m_0$-matching.
+
+When $m$ edges remain to be found, write $x,y$ for the current missing
+densities avoiding and containing $v$, respectively. Stop at $m=L^6$,
+or if $x\ge L^{-8}$ or $y\ge8\theta$. Until then, among the $M\ge mr-1$
+remaining points other than $v$, the missing density conditional on any
+point $i$ is at most that conditional on containing $v$ and avoiding $i$,
+by shifting. The latter is at most
+$y/(1-(r-1)/M)\le 2y$. Apply Section 2 to sample a present edge avoiding
+$v$, delete it and reduce $m$ by one. Restriction to the remaining
+points preserves shifting in the inherited order.
+
+\tagl{The drift} For $z=x$ or $y$, let $g$ be the relevant missing
+indicator on the $r$- or $(r-1)$-layer on those $M$ points.
+For a deletion $A$, the increment is $\Delta z=T_r(g-z)(A)$.
+Write $\E_*$ for the expectation given the past under the chosen
+distribution, and $\E$ for a uniform deletion at the same state.
+The level-one part is sent to a mean-zero affine function, so has
+zero expectation under both distributions. By (1) the image of the
+remaining levels has squared norm $O(z/m^4)$. Since the sampling
+density is bounded by four, Cauchy--Schwarz and (1) give
+\[
+ |\E_*\Delta z|=O(\sqrt z/m^2),\qquad
+ \E_*(\Delta z)^2\le 4\E(\Delta z)^2=O(z/m^2).
+\]
+
+\tagl{Stopping} Freeze both quantities after stopping. The expectation
+of $x$ at the stop is at most
+$4D+O(L^{-4}\sum_{m>L^6}m^{-2})=O(D)$.
+Hence the chance of stopping with $x\ge L^{-8}$ is $o(1)$.
+For $y$, the total absolute conditional drift is $O(L^{-6})=o(\theta)$.
+The sum of centered increments has second moment $O(L^{-6})$ by
+orthogonality of martingale differences. Hence the probability of
+stopping with $y\ge8\theta$ is $O(L^{-6}/\theta^2)=o(1)$.
+
+With positive probability we reach $m=L^6$ with $mx+y<1$.
+Then $m$ uniform disjoint $r$-sets on the remaining points have
+fewer than one missing edge in expectation, since at most one uses
+$v$. Some choice has no missing edge, proving the assertion.\done
+
+\newpage
+\hd{4\quad Separating the exceptional points}
+For now assume $\F$ in the theorem is shifted, $r\ge2$, and
+$|\F|\ge\binom{sr-1}r$. The missing density is at most the probability
+of meeting $d+1$ fixed points, hence at most $D$. Let $H$ consist of those
+points for which the missing density conditional on containing the point
+is at least $\theta$. Write $h=|H|$, $V=[n]\setminus H$. Then
+\[
+ h\le 4Ds/\theta .
+\]
+Indeed for any $k\le h$ specified exceptional points the missing
+density is at least $k\theta r/n-\binom k2/s^2$ by inclusion-exclusion.
+Taking $k=\lfloor4Ds/\theta\rfloor$ if available gives a contradiction,
+since $r/n=(1-o(1))/s$ and $D=o(\theta^2)$.
+
+Let $b$ be the missing density on $V$ and $v$ the last point of $V$.
+The missing densities on $V$ avoiding and containing $v$ are at most
+$2D$ and $2\theta$, respectively. Indeed the extra avoidance conditions
+hold with probability $1-o(1)$, also conditional on containing $v$.
+If $h\le d$, Section 3 gives an $s$-matching on $V$, a contradiction.
+Write
+\[
+ t=h-d\ge1,\qquad |V|=sr-t .
+\]
+For each nonempty $P\subseteq H$ of size at most $r$, let $q_P$ be the
+density of $\F$ conditional on intersection with $H$ being exactly $P$.
+For a singleton $P$ this is at most $1-\theta/2$, since the chance of
+meeting another point of $H$ given its point is $O(h/s)=o(\theta)$.
+
+\hd{5\quad The exact counting step}
+First take $t=1$ and $b\le 1/(2s)$. If $P\cup B\in\F$, where
+$B\subseteq V$ and $|B|=r-|P|$, the missing density on $V\setminus B$
+is at least $1/(s-1)$ by averaging $s-1$ disjoint blocks there.
+As $B$ varies uniformly this density has mean $b$ and variance at most
+$4b/s^2$ by (1). Thus $q_P\le16b$ by Chebyshev.
+If $p$ is the probability of meeting $H$, then $p\le h/s=o(1)$ and
+\[
+ 1-p=\frac{\binom{sr-1}r}{\binom nr}
+ \le\frac{|\F|}{\binom nr}\le(1-p)(1-b)+16pb .
+\]
+This forces $b=0$ and $\F=\binom Vr$.
+
+In every other case call $P$ good if
+\[
+ q_P\ge Q:=\frac{\theta t}{100h}.
+\]
+We claim some disjoint collection of good patterns covers at least $t$
+points. Otherwise take a maximal disjoint collection and enlarge its union
+to a set $Z\subset H$ of size $t-1$. Every good pattern meets $Z$.
+Compare $\F$ to the clique on $V\cup Z$, which has $sr-1$ points.
+The proportion of all $r$-sets belonging to $\F$ outside this clique is
+at most
+\[
+ (t-1)h/s^2 + Qh/s .
+\]
+Indeed such sets either meet both $Z$ and $H\setminus Z$, or have a
+nonempty pattern avoiding $Z$ and thus of density below $Q$.
+For $t\ge2$ the clique loses at least $(t-1)\theta/(4s)$ to missing
+singleton patterns on $Z$, since each singleton pattern has probability
+at least $1/(2s)$. This exceeds the displayed bound as $h/s=o(\theta)$.
+For $t=1$ we have $b>1/(2s)$, so the loss on $V$ exceeds $1/(4s)$,
+again larger. Both contradict the size assumption.
+
+\newpage
+\hd{6\quad Realizing the patterns by disjoint members}
+Stop adding disjoint good patterns as soon as they cover at least $t$
+points. This gives $P_1,\ldots,P_k$ with $k\le t$.
+On $U=V\setminus\{v\}$ let $\mathcal B_j$ consist of all sets $B$ of
+size $r-|P_j|$ with $P_j\cup B\in\F$. Their densities are at least $Q$,
+since forbidding the last point of $V$ can only increase density by
+shifting. We seek disjoint representatives, preserving the two missing
+density bounds needed on the remaining points.
+
+\hd{7\quad Simultaneous control of the remaining densities}
+Successively choose a random available member of $\mathcal B_j$ and
+delete its points from $U$. Track the densities of all $\mathcal B_j$,
+and of the missing sets avoiding and containing $v$ (the latter on
+the $(r-1)$-layer). For each tracked density $z$ assign a scale $a$.
+For a link $\mathcal B_j$ take its initial density as $a$, and for the
+two missing densities take $2D,2\theta$ respectively. Stop if any density
+deviates from its initial value by at least $a/2$.
+
+Until stopping, the chosen link has density at least $Q/2$, and
+$|U|\ge sr/2$. For an unconditioned deletion of the required size,
+$\E\Delta z=0$ and $\E(\Delta z)^2=O(a/s^2)$ by (1), since all layers
+and deletion sizes are at most $r$. This also holds for zero sizes.
+Conditioning on membership in the chosen link gives by Cauchy--Schwarz
+\[
+ |\E_*\Delta z|\le O(\sqrt{a/Q}/s),\qquad
+ \E_*(\Delta z)^2=O(a/(s^2Q)).
+\]
+Relative to $a$, the total drift is $O(t/(s\sqrt{Qa}))=o(1)$.
+For links this follows from $t/(sQ)=100h/(s\theta)=o(1)$.
+For the two other scales use
+\[
+ \frac{t^2}{s^2QD}=\frac{100th}{s^2\theta D}
+       =O(D/\theta^3)=o(1).
+\]
+As in Section 3, the centered sum has second moment $O(ta/(s^2Q))$.
+Thus the probability that this particular density reaches its stopping
+threshold at the stop is $O(t/(s^2Qa))$. Summing over the links gives
+$O(t^2/(s^2Q^2))=o(1)$, and the two other terms are also $o(1)$.
+
+Consequently all $k$ choices can succeed. The remaining points of $V$
+number $(s-k)r+\sum_j |P_j|-t\ge(s-k)r$. Their missing densities avoiding
+and containing $v$ are at most $3D,3\theta$, so Section 3 gives
+$s-k$ more disjoint members. This contradiction completes the shifted case.
+
+\newpage
+\hd{8\quad Removing the shifting assumption}
+A shift from $j$ to $i<j$ replaces $j$ by $i$ wherever possible unless
+the replacement already belongs. Size is unchanged. A new matching
+uses at most one new set. Restore that set, and if another set uses $j$,
+replace $j$ there by $i$, which was already possible in the old family.
+Thus shifts preserve the hypothesis and terminate by decreasing the
+sum of entries whenever the family changes.
+
+
+\hd{9\quad Equality before shifting}
+If a nontrivial shift gives a clique on $sr-1$ points, that clique
+contains $i$ but not $j$, since any new set came from a set now absent.
+Write its ground set as $R\cup\{i\}$. The previous family consists of
+all $r$-sets on $R$ and exactly one extension by $i$ or $j$ of each
+$(r-1)$-set on $R$. Two disjoint $(r-1)$-sets cannot use different
+extensions, since $|R|=sr-2$ would allow $s-2$ further disjoint edges.
+The graph joining disjoint $(r-1)$-sets on $R$ is connected. Indeed,
+sets differing by one point have a common disjoint neighbor because
+$|R|\ge 2r-1$, and single-point changes connect the whole layer.
+Thus all choices coincide, giving a clique before the shift as well.
+
+Reversing the shifts proves uniqueness. The case $r=1$ is immediate,
+and conversely every clique on $sr-1$ points is admissible since
+$s$ disjoint edges would use $sr$ points. This proves the theorem.\done
+
+\hd{Scope}
+The constants are absolute, and no useful numerical values are claimed.
+In particular, the result covers $d=o(s)$ as $s$ grows, uniformly in $r$.
+The full Erd\H os Matching Conjecture outside this range remains beyond
+this argument.
+
+\begingroup\small
+\renewcommand{\refname}{\large\color{ink}References}
+\begin{thebibliography}{9}
+\bibitem{KK} D. Kolupaev and A. Kupavskii. \emph{Erd\H os matching conjecture for almost perfect matchings}.
+Discrete Math. 346 (2023), 113304. \href{https://doi.org/10.1016/j.disc.2022.113304}{DOI}.
+\bibitem{MP} R. R. Martin and B. Patk\'os.
+\emph{A note on the Erd\H os Matching Conjecture}.
+\href{https://arxiv.org/abs/2404.12971}{arXiv:2404.12971} (2024).
+\bibitem{CSW} Chi, Sun and Wang.
+\emph{A proof of the Erd\H os Matching Conjecture for large matchings via
+sharp tail probability for sums of i.i.d. nonnegative random variables}.
+\href{https://arxiv.org/abs/2610.16203}{arXiv:2610.16203} (2026).
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,301 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{143650}
+\definecolor{accent}{HTML}{006A64}
+\usepackage[colorlinks=true,allcolors=accent,pdftitle={A uniform bound for the Erdos-Rado numbers k(n,3)}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}EXTREMAL GRAPH THEORY\quad / \quad RAMSEY NUMBERS}
+\fancyhead[R]{\small\sffamily\color{ink}12 DECEMBER 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Oriented Ramsey numbers\quad\textperiodcentered\quad Research draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\hd}[1]{\par\vspace{4pt}{\large\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\subh}[1]{{\bfseries\color{accent}#1.}}
+\newcommand{\done}{\hfill$\square$}
+\linespread{1.035}
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+{\LARGE\bfseries\color{ink}A uniform bound for the Erd\H{o}s--Rado\\[3pt] numbers \(k(n,3)\)\par}
+\vspace{4pt}
+Let \(k(n,3)\) be the least order forcing an independent \(n\)-set or a
+transitive triangle in any oriented graph. There is at most one arc between
+two vertices. We prove
+\[
+ \boxed{\qquad k(6,3)\le32,\qquad k(n,3)\le(n-1)^2+8\quad(n\ge7).\qquad}
+\]
+In particular \(k(n,3)\le n^2-n+2\) for all \(n\ge6\), answering the question
+in Orden~\cite[Remark 14]{O}. The first bound is due to Orden. We give a hand
+proof of the 14-vertex lemma that required a computer search in that paper,
+as requested in Remark~12. The bounds for \(n\ge7\) use an induction that
+tracks the sum of the degree deficits in two orders just below the proposed
+Ramsey bound. The argument does not determine \(k(6,3)\) exactly.
+
+Ihringer, Rajendraprasad and Weinert~\cite{I} gave the uniform upper bound
+\(n^2-n+3\) and proved the asymptotic order \(\Theta(n^2/\log n)\).
+The point of our result is a bound valid starting at \(n=6\).
+It concerns the transitive-triangle case of Erd\H{o}s problem 112.
+
+\hd{1\quad Counting around a vertex}
+Throughout we exclude transitive triangles. Write \(F_a=k(a+1,3)-1\),
+the largest order with independence number at most \(a\).
+For a vertex \(v\), write \(A=N^+(v)\), \(B=N^-(v)\), and \(I=I(v)\) for its
+nonneighbors other than itself. Both \(A,B\) are independent, and all arcs
+between them go from \(A\) to \(B\). The graph on \(I\) has independence number
+at most \(a-1\). Thus in an \(N\)-vertex graph of independence number at most \(a\),
+\[
+     N-1-F_{a-1}\le d(v)\le2a .
+\]
+In particular \(F_0=0\), \(F_1=3\), \(F_2\le8\). We use the known bounds
+\(F_3\le14\) and \(F_4\le22\) from~\cite{I}.
+
+For a side \(S=A\) or \(B\), let \(s=|S|\), \(m=|I|\). Write \(e(S,I)\) for the
+number of arcs across the two sets, in either direction. We will use
+\[
+ e(S,I)\ge m-F_{a-s},\qquad
+ e(S,I)\ge 2m-s(F_{a-s+1}-1)\quad (s\ge2).
+ \tag{1}
+\]
+Indeed the vertices of \(I\) missing all of \(S\) have independence number
+at most \(a-s\). If there are \(z\) of them, for each \(u\in S\) the same vertices
+together with \(u\) and those seeing just \(u\) in \(S\) have independence
+number at most \(a-s+1\), by adjoining \(S\setminus\{u\}\).
+Thus at most \(s(F_{a-s+1}-1-z)\) vertices see just one member of \(S\).
+This proves the second bound with a spare term \((s-2)z\).
+
+\newpage
+\hd{2\quad A hand proof of the 14-vertex lemma}
+\subh{Eight vertices} An 8-vertex graph with independence number at most
+two is the graph on \(\mathbb Z_8\) with arcs \(i\to i+1,i-2\)~\cite{I}.
+Here is a quick verification. It is 4-regular by the degree bounds.
+At a vertex \(v\) its three nonneighbors form a cyclic triangle.
+Each sees one vertex in each of \(A,B\), since each side has two vertices,
+and its two arcs to the sides point in opposite directions.
+There are three arcs between \(A\) and \(B\), by summing the degrees in \(A\).
+Call the missing pair \(a,b\), with other vertices \(a',b'\).
+Exactly one arc goes from \(A\) to the triangle, yielding a path
+\(a\to X\to b\), as the endpoints must be nonadjacent.
+Write \(X\to Z\to Y\to X\) for the triangle.
+Then \(Y\to a'\) and \(b'\to Z\) to avoid transitivity, forcing
+\(Z\to a\) and \(b\to Y\) by the degrees. This gives the stated graph
+with \(v=0,\ a=6,\ b=2,\ a'=1,\ b'=7,\ X=4,\ Z=5,\ Y=3\).
+Its cyclic triangles are the triples of consecutive residues.
+
+\subh{Lemma} Every 14-vertex oriented graph with no transitive triangle
+and independence number at most three is 6-regular.
+
+\subh{Proof} Degrees are 5 or 6. Call degree-five vertices deficient.
+For each deficient \(v\), \(I(v)\) induces the 8-vertex graph above.
+One side of \(v\) has size three and every vertex of \(I(v)\) sees this side.
+
+
+Fix a deficient \(v\) and reverse all arcs if needed so \(|A|=3\),
+\(|B|=2\). By (1), \(e(A,I)\ge10\) and \(e(B,I)\ge5\).
+Each vertex of \(I\) has at most two neighbors outside \(I\), at most
+one in each direction. Hence there is at most one deficient vertex in
+\(I\). Call a vertex of \(I\) \emph{private} if it sees just one member of \(A\).
+At most two are private to the same \(a\in A\), since they form a clique
+together with \(a\). Whenever \(e(A,I)=10\), there are six private vertices,
+forming three pairs, each pair making a cyclic triangle with its owner.
+In particular each \(a\) sends an arc to one private vertex.
+
+Suppose a deficient \(w\) lies in \(I\). Then \(e(A,I)=10,\ e(B,I)=5\),
+and \(v,w\) have just one common neighbor since \(w\) has four neighbors in
+\(I\). Any other deficient vertex must be adjacent to both, by the same
+argument about at most one deficient nonneighbor. The number of
+odd-degree vertices is even, so there are exactly two deficient vertices.
+All vertices of \(B\) thus have degree six. Summing their degrees gives
+\(12=2+5+e(A,B)\), so only one pair between \(A,B\) is missing.
+Yet at least two of the three private vertices receiving an arc from
+their owner have degree six. Each must send its other external arc to
+\(B\). Each path \(a\to x\to b\) forces the pair \(a,b\) to be missing,
+and these paths have distinct owners. This is a contradiction.
+
+The deficient vertices therefore form a clique. If present there are
+exactly two by parity, since a clique has size at most three.
+Call them \(v,u\). We retain the notation with \(|A|=3\).
+All vertices of \(I\) have degree six, so \(e(A,I)+e(B,I)=16\).
+Summing degrees on \(A\cup B\) gives
+\(29=5+16+2e(A,B)\), hence precisely two missing pairs.
+If \(e(A,I)=10\), three paths as above force three missing pairs.
+Therefore \(e(A,I)=11\), \(e(B,I)=5\).
+
+\newpage
+\hd{3\quad Finishing the degree argument}
+The vertices of \(A\) have total degree \(3+4+11=18\), so all have degree
+six and \(u\in B\). Write \(B=\{u,b\}\). The only imbalances between
+outdegree and indegree occur at \(v,u\), so \(u\) has outdegree two.
+
+Exactly three vertices of \(I\) have two neighbors in \(A\). They miss
+\(B\) and consequently form a cyclic triangle \(K\), since a nonadjacent pair
+among them would extend \(B\) to an independent four-set. Rotate the
+labels on \(I=\mathbb Z_8\) so \(K=\{0,1,2\}\). Each member of \(A\) sees
+at most two vertices of \(K\), hence exactly two, and it forms a cyclic
+triangle with them. Each vertex of \(K\) is missed exactly once. Label the
+three vertices of \(A\) by \(a_i\) so that \(a_i\to i\to j\to a_i\),
+where \(ij\) runs through \(01,12,20\).
+
+Each \(a_i\) receives from \(v\), from \(j\), and from one private vertex
+\(y\). Two of the three owners also send to a private vertex \(x\),
+necessarily with \(x\to y\). Write \(xy\) for this pair and \(-y\)
+for a singleton. The possible entries can be read off directly from
+the arcs \(r\to r+1,r-2\) on \(I\).
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\(ij\) & Pair \(xy\) & Singleton \(-y\)\\
+\midrule
+01 & 34, 45, 56 & \(-4,-5,-6\)\\
+12 & 45, 56, 67 & \(-5,-6,-7\)\\
+20 & 53, 75 & \(-3,-5\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+To check the table, \(y\in\{3,\ldots,7\}\) must miss \(j\) and cannot send to \(i\).
+For a pair, \(x\) must send to \(y\), miss \(i\), and receive no arc from \(j\).
+Choosing disjoint entries that cover \(3,\ldots,7\) leaves four rows.
+Each \(x\) sends to one of \(u,b\). Each \(y\) receives from one of \(u,b\).
+Since both also send to \(v\), \(u\) sends to one \(y\) and \(b\) to two.
+\begin{center}
+\begin{tabular}{@{}ccclll@{}}
+\toprule
+\(a_0\)&\(a_1\)&\(a_2\)& Possible \(y\) for \(u\) & Surviving \((u\text{ sends to},\,u\text{ receives from})\)\\
+\midrule
+\(-4\)&67&53&3,4&\((3,\{6\})\)\\
+34&\(-6\)&75&none&none\\
+34&67&\(-5\)&5&\((5,\{3,6\})\)\\
+45&67&\(-3\)&5&\((5,\{6\})\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The fourth column leaves a nonadjacent pair for \(b\). For the last
+column place each \(x\) on the side whose assigned \(y\)'s it does not
+send to, to avoid a transitive triangle. Each \(x\) sends to its own \(y\),
+so there is at most one option. In every surviving row \(6\to u\) and
+\(a_1\to6\), so \(a_1,u\) are nonadjacent. Both also miss the nonadjacent vertices \(0,4\).
+These four vertices are independent, a contradiction. \done
+
+\newpage
+\hd{4\quad Total deficits at small orders}
+Define the deficit at \(x\) as \(\Delta(x)=2a-d(x)\). Write \(H_a(N)\)
+for the largest sum of deficits in an \(N\)-vertex graph as above, with
+independence number at most \(a\). An upper bound on \(H_a(N)\)
+is understood to hold vacuously if no graph exists.
+Put \(E=e(A,I)+e(B,I)\). Counting degrees in \(I\) gives
+\[
+  0\le\sum_{x\in I}\Delta(x)
+       \le H_{a-1}(m)+2m-E,\qquad m=N-1-2a+\Delta(v). \tag{2}
+\]
+If \(v\) has maximum deficit \(t\), the total deficit is therefore at most
+\[
+       H_{a-1}(m)+2m-E + t(2a-t+1).                  \tag{3}
+\]
+Always \(t\le 2a+1+F_{a-1}-N\). When \(t=0\), the total is zero.
+Whenever we only need the trivial bound for \(t=1\), we use \(N\).
+
+By Section~2 and Section~3, \(H_3(14)=0\).
+For \(a=4,N=22\), a degree-seven vertex would have \(m=14\) and
+\(E\ge(28-8)+(14-3)=31\) by (1), contradicting (2).
+Hence \(H_4(22)=0\). For \(N=21\), if \(t=2\) then \(m=14\) and
+\(E\ge22\) by (1), so (3) gives \(H_4(21)\le20\) in this case.
+For \(t\le1\) the same bound follows by parity.
+
+\subh{Orders for \(a=5,6\)} At \(a=5,N=32\) a degree-ten vertex has
+\(m=21\) and \(E\ge64\), contradicting (2). Otherwise all degrees are nine,
+giving \(m=22\), \(E\ge53\), again impossible. Thus \(F_5\le31\).
+The first four rows below give \(H_5(31)\le24\) and \(H_5(30)\le44\).
+Here and below the \(E\)-column gives a lower bound from (1), taking the
+smaller bound over possible splits of \(2a-t\) into two sides.
+The last column is (3).
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+\(a\)&\(N\)&\(t\)&\(m\)&\(H_{a-1}(m)\le\)&\(E\ge\)&Total at most\\
+\midrule
+5&31&1&21&20&50&22\\
+5&31&2&22&0&38&24\\
+5&30&2&21&20&36&44\\
+5&30&3&22&0&33&35\\
+\midrule
+6&43&1&31&24&78&20\\
+6&42&2&31&24&56&52\\
+\bottomrule
+\end{tabular}
+\end{center}
+For \(a=6,N=44\), every degree must equal 12. Then \(m=31\),
+\(E\ge100\), impossible by (2). Hence \(F_6\le43\). The last two rows
+give \(H_6(43)\le20\) and \(H_6(42)\le52\).
+Equality at 52 requires every neighbor of every deficit-two vertex to have
+deficit two. The graph is connected, since a disconnected graph has order
+at most \(\max_{1\le j\le5}(F_j+F_{6-j})\le34\).
+Thus all deficits would be two, impossible. By parity \(H_6(42)\le50\).
+
+\newpage
+\hd{5\quad Induction on the independence number}
+We prove \(F_a\le a^2+7\) for \(a\ge6\). Assume the bound for
+\(a-1\), with \(a\ge7\). A graph of order \(N=a^2+8\) would have
+all degrees \(2a-1\) or \(2a\). Write \(b=a-1\).
+If every degree is \(2a-1\), then \(m=b^2+7\) and
+\(E\ge3m-2a-3\) by (1). If a vertex has degree \(2a\), take it as
+\(v\). Then \(m=b^2+6\), \(E\ge4m-4a\).
+In the first case the left sum in (2) is \(m\), and in the second it
+is nonnegative. Hence it suffices to have
+\[
+ H_b(b^2+7)\le b^2+7,\qquad H_b(b^2+6)<2(b^2+6)-4a . \tag{4}
+\]
+For \(a=7\) these follow from Section~4. The following table supplies
+the next two steps in order. Each block of rows is used after bounding
+\(F_a\), so that \(t\le2,3\) at \(N=a^2+7,a^2+6\), respectively.
+Omitted cases with \(t\le1\) use the trivial bound \(N\).
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+\(a\)&\(N\)&\(t\)&\(m\)&\(H_{a-1}(m)\le\)&\(E\ge\)&Total at most\\
+\midrule
+7&56&1&42&50&109&39\\
+7&56&2&43&20&88&44\\
+7&55&2&42&50&84&76\\
+7&55&3&43&20&75&67\\
+8&71&2&56&44&126&60\\
+8&70&2&55&76&122&94\\
+8&70&3&56&44&111&87\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus \(H_7(56)\le44,\ H_7(55)\le76\), giving (4) for \(a=8\).
+Starting with \(a=8\), we maintain the bounds
+\[
+ H_a(a^2+7)\le a^2+7,\qquad H_a(a^2+6)\le a^2+6+3a.
+\]
+These imply (4) at the next step since \(a^2+6>7a+4\) for \(a\ge8\).
+
+Let \(a\ge9\) and suppose we have used (4) to bound \(F_a\).
+If \(t=2\) at either order \(N=a^2+7,a^2+6\), then \(m=N-2a+1\).
+The splits are \((a-1,a-1)\) and \((a,a-2)\), up to reversal, so (1) gives
+\[
+ E\ge\min\{4m-14(a-1),\,3m-2a-8\}\ge 2m+2a-1 .
+\]
+By (3) the total deficit is at most \(H_{a-1}(m)+2a-1\), as needed.
+For \(t=3\) only \(N=a^2+6\) is possible and \(m=(a-1)^2+7\).
+The splits \((a-1,a-2)\) and \((a,a-3)\) give \(E\ge3m-7a-1\).
+Using \(H_{a-1}(m)\le m\) in (3) gives at most
+\(13a-5\le a^2+6+3a\).
+The cases \(t\le1\) are immediate. This completes the induction. \done
+
+\begingroup\small
+\renewcommand{\refname}{\large\color{ink}References}
+\begin{thebibliography}{9}\raggedright
+\setlength{\itemsep}{1pt}
+\bibitem{I} F.~Ihringer, D.~Rajendraprasad and T.~Weinert.
+\emph{New bounds on the Ramsey number \(r(I_m,L_n)\)}.
+\href{https://doi.org/10.1016/j.disc.2020.112268}{Discrete Math. 344 (2021), 112268}.
+\bibitem{O} T.~S.~Orden. \emph{New bounds on the Erd\H{o}s--Rado number \(k(6,3)\)}.
+\href{https://aixiv.online/pdf/2611.02312}{aiXiv 2611.02312}, 21 November 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
+

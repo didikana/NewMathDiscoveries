@@ -1,0 +1,251 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{143650}
+\definecolor{accent}{HTML}{006A64}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+pdftitle={Pinwheel scheduling up to density 17 over 20}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}COMBINATORICS\quad /\quad SCHEDULING}
+\fancyhead[R]{\small\sffamily\color{ink}12 DECEMBER 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Low-density pinwheel scheduling\quad\textperiodcentered\quad Research draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\hd}[1]{\par\vspace{4pt}{\large\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\subh}[1]{{\bfseries\color{accent}#1.}}
+\newcommand{\PS}{\textsf{PSPACE}}
+\newcommand{\NP}{\textsf{NP}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\astar}{\alpha^*}
+\newcommand{\done}{\hfill$\square$}
+\linespread{1.04}
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+{\LARGE\bfseries\color{ink}Pinwheel scheduling up to density $17/20$\par}
+\vspace{5pt}
+A pinwheel instance $A=(a_1,\ldots,a_n)$ has integer deadlines
+$1\le a_1\le\cdots\le a_n$ and density $\rho(A)=\sum_i 1/a_i$.
+A schedule on the integer line performs at most one task per day and
+includes task $i$ in every $a_i$ consecutive days. An unused day is a
+\emph{holiday}. We may fill any unused days arbitrarily.
+
+Kawamura~\cite{K} proved feasibility up to density $5/6$.
+Fujiwara, Gutowski, Ouchi and Wolff~\cite{F} give guarantees for real
+periods, including $17/20$ if the minimum period is at least four. Their
+cycle-length bound under $5/6$ is $4\cdot 2^n$. We use their guarantees
+only for integer periods. We classify the exceptions introduced by periods
+two and three at the larger density, and obtain a linear cycle-length
+bound for the entire integer $5/6$ class.
+
+\subh{Theorem 1} A sorted integer instance of density at most $17/20$
+is infeasible if and only if one of the following nine lists is a
+\emph{proper prefix} of it.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Prefix & A cyclic schedule for the prefix alone\\
+\midrule
+$(2,3)$ & \texttt{12}\\
+$(2,5,7)$ & \texttt{1213}\\
+$(3,4,4)$ & \texttt{123}\\
+$(3,4,7,9)$ & \texttt{123124}\\
+$(3,4,7,14,20)$ & \texttt{13124123152}\\
+$(3,4,7,15,e)$, $e\in\{18,19,20\}$ & \texttt{13124123152}\\
+$(3,4,7,15,31,41)$ & \texttt{1412315213124123126132}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The digits denote task indices in the displayed order.
+For example, $(3,4,7,9,200)$ has density below $17/20$ and fails.
+In contrast, $(3,4,7,10,200)$ is feasible. Under the density promise
+the first seven deadlines suffice to decide the problem.
+
+\subh{Theorem 2} For each fixed $c<17/20$, every feasible integer
+instance of density at most $c$ has a periodic schedule with cycle length
+$O_c(n)$. The bound is asymptotically optimal because every task must
+occur in a period. In particular, the bound holds for all integer
+instances of density at most $5/6$. For that class one may also cap all
+deadlines at $60n$ without losing feasibility.
+
+\hd{How to verify the statements}
+Section 1 proves all nine obstructions without computation. Section 2
+certifies sufficiency using 29 short words in \texttt{verify\_density.py}
+and the two known density guarantees. The finite check uses exact rational
+arithmetic. Section 3 derives the length bound from the classification.
+
+\newpage
+\hd{1\quad Why the nine prefixes admit no holiday}
+In a schedule, erase all tasks except those in a chosen prefix. Retain
+the resulting free positions, including any original holidays, and call
+this the \emph{free sequence}. If several tasks remain to be placed they
+can be viewed as occupying positions in this sequence. Whenever $m$
+successive distances in the sequence total at least $D$, a task with
+deadline less than $D$ must occur at least once every $m-1$ positions.
+In the arguments below the sequence on which a task is to be placed
+is bi-infinite because the task itself must recur.
+
+\subh{Prefixes beginning with two} A period-two task leaves free
+positions at least two days apart. A period-three task would have to
+occupy them all. A period-five task must occur at least once every
+two free positions. The remaining positions are then at least four
+days apart, so a period-seven task leaves no holiday.
+
+\subh{The free positions of $(3,4)$} A period-three task cannot leave
+three consecutive days free. The distances in its free sequence are
+therefore positive and no two consecutive ones equal one. Insert a
+period-four task. The positions left free after inserting it are at
+least two days apart. Indeed two adjacent free days would force this
+task to bridge at least $2+1+2=5$ days.
+
+Moreover, two positions left free exactly two days apart must be
+consecutive in the earlier free sequence. Otherwise the period-three
+task was absent on three consecutive days. Their flanking occurrences
+of the period-four task must be one day before the first and one day
+after the second, since $1+2+1=4$. Thus the five consecutive days
+around such a pair, starting one day before the pair, have the form
+\[
+                  2\quad *\quad 1\quad *\quad 2.
+\]
+This precludes two consecutive gaps of length two, since they would
+require three free positions at distances $2,2$ with the common
+position flanked by the period-four task and the period-three task
+on the same day. It also precludes gaps $2,3,2$, because the two inner
+flanking occurrences of task 2 would be adjacent, with the free
+positions on either side. There would be four days without task 1.
+Hence two gaps total at least five and three total at least eight.
+For every $m\ge1$, grouping in threes and treating the remainder
+gives the lower bound $\lfloor8m/3\rfloor$. The cyclic word
+\texttt{12*1*21*} has gap pattern $2,3,3$ and attains these minima.
+
+\subh{Adding the next tasks} A further task of period four must occupy
+every free position. A period-seven task must occupy at least one of
+each two. After the latter, any $m$ gaps total at least
+$\lfloor16m/3\rfloor$. Thus period nine leaves no holiday. A period
+of 14 or 15 must occur at least once per two positions. Now any $m$
+gaps total at least $\lfloor32m/3\rfloor$. This forces any task of
+period at most 20 to occupy every position. A period of 31 must occupy
+at least one of each two, after which two gaps total at least
+$\lfloor128/3\rfloor=42$. Period 41 leaves no holiday either.
+This proves necessity in Theorem 1.
+
+\newpage
+\hd{2\quad A finite certificate covering every other instance}
+A \emph{calendar} is a repeated word of length $b$ with $r\ge1$ stars.
+Its other symbols are task labels. Assign the labels to the first
+$k$ tasks, sorting by the symbols' true maximum cyclic gaps. The calendar
+fits if each such gap is at most its assigned deadline.
+
+Let $f(d)$ be the minimum star count among intervals of $d$ consecutive
+days. The remaining tasks fit in the stars whenever the instance with
+deadlines $f(d)$ for those tasks is feasible. Indeed every original
+$d$-day window contains at least $f(d)$ consecutive star positions in
+the sequence of stars. We require all projected deadlines to be positive.
+
+\subh{A certificate for many extensions at once} Suppose the sorted
+prefix $P=(p_1,\ldots,p_j)$ has been fixed, and all further deadlines are
+at least $L\ge p_j$. Write $s=17/20-\rho(P)$. Test a calendar fitting
+the first $k\le j$ tasks. Since $f(d+b)=f(d)+r$, the quantity
+\[
+ R(L)=\max\left(\frac br,\ \max_{L\le d<L+b}\frac d{f(d)}\right)
+\]
+bounds $d/f(d)$ for every $d\ge L$ if $f(L)>0$. On increasing $d$ by
+$b$, the ratio moves toward $b/r$. The total projected density is at most
+\[
+ \sum_{i=k+1}^{j}\frac1{f(p_i)}+sR(L).
+\]
+If this is at most $5/6$, or at most $17/20$ with all projected deadlines
+including $f(L)$ at least four, the cited density theorems certify every
+such extension, including the empty one. An empty projected list needs
+no work.
+
+\subh{The finite calculation} There is no period one under the promise.
+The case of minimum at least four is known. Start with each of $(2)$
+and $(3)$. At a table prefix, the list alone works and every proper
+extension fails by Section 1. At $s=0$ a direct word suffices because no
+extension is permitted. In all other cases start at
+$L=\max(p_j,\lceil1/s\rceil)$, the least possible next deadline.
+Test the calendars as above. If none applies, certify the child prefix
+$(P,L)$ recursively, increment $L$ and test again. Each successful
+calendar handles all larger choices in that branch and the prefix alone.
+
+Running \texttt{python3 verify\_density.py} gives the following counts.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Calendars supplied & 29\\
+Nodes closed by a calendar & 224\\
+Table prefixes reached & 9\\
+Terminal nodes with zero remaining density & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+The verifier recomputes all cyclic gaps and star counts. It raises an
+error on an unresolved branch. The largest tested cutoff is 1806.
+This completes the proof of Theorem 1.\done
+
+\newpage
+\hd{3\quad Linear length by grouping large periods}
+First consider density $5/6$. Capping deadlines at $60n$ adds at most
+$n/(60n)=1/60$ to the density. It cannot create any of the nine proper
+prefixes because all their entries are smaller than 60 and the number
+of tasks is unchanged. Thus Theorem 1 proves the cap assertion.
+
+For the stronger cycle-length result fix $0<c<17/20$ and choose
+an integer $R\ge42$ with $3/R<17/20-c$. Start with a feasible
+instance of density at most $c$. Cap its deadlines at $Rn$. Leave
+all resulting deadlines below $R^2$ unchanged. Round each remaining
+deadline $p$ downward to a number
+\[
+ d=\lambda 2^s,\qquad \lambda=Rm,\quad R\le m<2R,
+ \quad s\in\{0,1,\ldots\}.
+\]
+Take the largest $s$ with $R^2 2^s\le p$, then $m=\lfloor p/(R2^s)\rfloor$.
+This ensures $p/d<1+1/R$.
+
+\subh{A bounded list} For each $\lambda$, replace the corresponding
+tasks by $\lceil\sum 2^{-s}\rceil$ auxiliary tasks of period
+$\lambda$, summing over that group. The cap added at most $1/R$ to
+the density. Rounding added at most $1/R$ since the capped density is
+below one. Grouping adds at most $R/R^2=1/R$ because there are only
+$R$ possible values of $\lambda$. The resulting list thus has density
+below $17/20$ and has at most $2R^2$ tasks, all periods at most $2R^2$.
+
+All transformations leave the multiset of entries at most 41 unchanged.
+If the new list had a forbidden proper prefix, the original would have
+it too, since grouping can only reduce the number of tasks. Theorem 1
+therefore gives a schedule. It may be chosen cyclic with length at most
+$(2R^2)^{2R^2}$, by recording the ages since the last visits and taking
+a repeated state.
+
+\subh{Expanding the auxiliary tasks} Within a group, distribute weights
+$2^{-s}$ among the auxiliary tasks with capacity one each. Process the
+weights from largest to smallest. Each remaining capacity is a multiple
+of the next weight, so some task has room whenever the total capacity
+suffices. Within one auxiliary task, reserve for each assigned weight
+$2^{-s}$ one class of visit indices modulo $2^s$, disjoint from the others.
+Again work in descending order of weights. Earlier classes are unions
+of classes at the new modulus, so the capacity bound ensures a free one.
+
+An original task now waits at most $2^s$ auxiliary gaps, hence at most
+$\lambda 2^s\le p$ days. Unused visits may be filled arbitrarily by a
+fixed rule. Repeating the bounded cycle $2^{s_{\max}}$ times resets every
+visit index modulo its required power of two. This factor is at most
+$Rn$ (take one if there were no groups). The resulting cycle thus has
+length $O_c(n)$, proving Theorem 2.\done
+
+\begingroup\small
+\renewcommand{\refname}{\large\color{ink}References}
+\begin{thebibliography}{9}\raggedright
+\setlength{\itemsep}{1pt}
+\bibitem{K} A. Kawamura. \emph{Proof of the density threshold conjecture for pinwheel scheduling}.
+\href{https://arxiv.org/abs/2606.27104}{PNAS 123 (2026), e2530214123}.
+\bibitem{F} H. Fujiwara, G. Gutowski, K. Ouchi and A. Wolff.
+\emph{A Simple Computer-Assisted Proof of the 5/6-Bound for Real-Period Pinwheel Scheduling}.
+\href{https://arxiv.org/abs/2611.10624}{arXiv:2611.10624}, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

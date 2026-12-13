@@ -1,0 +1,8 @@
+Retained age states for (4,5,5) 40
+Phase calendars 7
+Level 0 nodes, special cases, max cutoff 1268 10 22884
+Level 1 nodes, special cases, max cutoff 41 3 1204
+Level 2 nodes, special cases, max cutoff 13 2 110
+Level 3 nodes, special cases, max cutoff 12 2 128
+Calendars supplied 209
+Checks passed.

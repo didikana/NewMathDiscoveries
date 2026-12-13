@@ -1,0 +1,372 @@
+\section{A polynomial calendar for the unary problem}\label{sec:compiler}
+
+The calendar construction in Section~4 of~\cite{F} uses a prime for each
+hour. A job visiting many of those hours can acquire their product in
+its period. We keep the primes for testing the calendar and give the
+computation its own days. The probes of Lemma~\ref{lem:probe} let
+private tests specify a computational vacancy while the job using that
+vacancy has a period independent of all the private primes.
+
+\begin{theorem}\label{thm:compiler}
+Consider a saturated instance of Daily Scheduling with Breaks with width
+$w$, calendar $S_0,\ldots,S_{M-1}\subseteq [w]$, and $n$ jobs
+$(b_i,\delta_i)$, where $M\ge4$, $3\nmid M$, and $b_i\mid M$.
+There is a polynomial-time construction of an equivalent saturated
+instance of Daily Scheduling without breaks, of width $W$, with the
+$W$ distinguished probes of Lemma~\ref{lem:probe}. Its size and periods
+are polynomial in $w,M,n$, and its ascent bounds are polynomial in these
+parameters. We first cap each $\delta_i$ at $w-1$, which is equivalent since any increase is at most $w-1$.
+\end{theorem}
+
+\subsection{Labels and the three classes of days}
+
+A label is an intended physical hour. Use $L=16M$, $E=6M$ and
+$W=3M+L(w+1)$. The following positions are the labels in their intended
+order, numbered from $1$ to $W$.
+\begin{itemize}
+\item The timer pair for row $t$ occupies $3t+1,3t+2$.
+\item For $h\in S_t$, the application pair for $(t,h)$ occupies
+$3M+Lh+6t$ and $3M+Lh+6t+1$.
+\item Each unused position is a dummy singleton.
+\end{itemize}
+Call each pair or singleton a group $j$ of labels, and write $e_j=1$
+for a pair and $e_j=0$ for a singleton. The \emph{row} of a
+nondummy label is its specified $t$. Distinct application pairs
+are at distance at least five from one another and from the timer.
+Within an application pair the offset from $3M+Lh$ lies in $[0,E]$.
+The inequality $2E<L$ will recover the logical ascent bounds.
+
+At each hour the intended arrangement has a private cell $A$ for
+testing the order of labels, a private cell $D$ for testing calendar
+rows, and a public cell for computation. Each cell consists of the
+days of one residue modulo $3$ at that hour.
+
+Throughout this section all newly chosen primes are distinct, except
+where we explicitly reuse the same prime. Let $K=2310$ and take all
+these primes larger than $1000K(W+M+1)^2$. Only polynomially many
+are needed, so the prime number theorem and a sieve allow them to be
+chosen in polynomial time. Choose a prime $B$ and put $V=MB$. Choose
+a prime $q_j$ for each group. For each label $\ell$ choose private primes
+\[
+ \pi_\ell,\quad a_\ell,\quad d_\ell,\quad
+ s_{\ell,A},\quad s_{\ell,D},\quad s_{\ell,R},\quad
+ k_{\ell,A},\quad k_{\ell,D},\quad f_\ell .
+\]
+Write $R_\ell$ for their product, $R(j)=\prod_{\ell\in j}R_\ell$ and
+$N_j=3Vq_jR(j)$. In particular $3\nmid Vq_jR(j)$.
+Include the rigid jobs of Lemma~\ref{lem:probe}, namely
+$2\pi_\ell-2$ private markers of period $3\pi_\ell$ for each label,
+$W(V-1)$ public guards of period $3V$, and one probe of period
+$Vq_j R_\ell$ for each $\ell\in j$.
+
+\subsection{Private reservations and tests}
+
+We use the following elementary split from~\cite{F}. A reservation of
+modulus $P$ is one class of days modulo $P$ at one hour. To split it
+with selector prime $s$ into $r<s$ children indexed by distinct primes
+$u_1,\ldots,u_r$, use $s-r$ rigid jobs of period $Ps$ and, for
+each $i$, $u_i-1$ rigid jobs of period $Psu_i$. Provided all those
+footprints are inside the reservation, the $s-r$ jobs take distinct
+subclasses modulo $Ps$. Two different child families cannot share
+one subclass by the gcd criterion. Each uses exactly one of the
+remaining $r$ subclasses and leaves one class modulo $Psu_i$ inside it.
+Conversely, one can assign distinct subclasses to the children and
+choose any one free sub-subclass in each.
+
+There are three sets of two-label tests. Each test $g$ receives its own
+new prime $H_g$.
+\begin{enumerate}
+\item A layout test joins each consecutive pair of labels in the
+intended order. Its witnesses have ascent bound $1$.
+\item A synchronization test also joins each consecutive pair of
+labels. Its witnesses have ascent bound $W-1$.
+\item For each row $t$, row tests form a star on its nondummy labels
+centered at the first label of its timer pair. Their witnesses have
+ascent bound $W-1$.
+\end{enumerate}
+The two tests on consecutive labels have different primes. The following
+jobs are rigid. They create exactly the leaves needed for tests and probes.
+\begin{itemize}
+\item At $\ell$, use $a_\ell-1$ jobs of period $3\pi_\ell a_\ell$
+and $d_\ell-1$ of period $3\pi_\ell d_\ell$.
+They leave $A$ and $D$ reservations of those respective moduli.
+\item Split $A$ with selector $s_{\ell,A}$. The children are the
+$H_g$ of all incident layout tests and $k_{\ell,A}$. The last is the
+private $A$ leaf for the probe.
+\item Split $D$ with selector $s_{\ell,D}$. The children are the
+$H_g$ of all incident synchronization tests and $f_\ell$.
+If the $f_\ell$ child has modulus $P$, use $M-1$ jobs of period $MP$
+to leave one class modulo $MP$. Call its residue modulo $M$ the row
+residue $\tau_\ell$.
+\item Split this last class with selector $s_{\ell,R}$. The children
+are the $H_g$ of all incident row tests and $k_{\ell,D}$, the private
+$D$ leaf for the probe. This split applies to dummy labels as well.
+\end{itemize}
+Write $P_{\ell,A},P_{\ell,D}$ for the moduli of the private probe
+leaves. They divide $3VR_\ell$. Each test leaf has a modulus divisible
+by its own $H_g$ and by no other test prime.
+
+For test $g$ with leaf moduli $P,P'$, set $D_g=\operatorname{lcm}(P,P')$.
+Use the five-cycle test of~\cite[Section~4.4]{F}, with the following
+multiplicities adapted to these leaf sizes. Let
+\[
+ (c_0,c_1,c_2,c_3,c_4)=(14,33,10,21,55).
+\]
+Use $D_g/P+D_g/P'-2$ rigid refiners of period $D_g$, five moving
+witnesses of periods $D_gc_i$ with the stated bound, and
+$2K-\sum_{i=0}^4 K/c_i$ rigid fillers of period $D_gK$. Their total
+rate is $1/P+1/P'$.
+
+\subsection{Public jobs and the remaining rigid jobs}
+
+The timer has period $3B$ and ascent bound $4$. The computation jobs
+have periods $3Bb_i$ and ascent bounds $L\delta_i+E$. Together we
+call these the public jobs. Their periods divide $3V$.
+
+For each group $j$, add rigid completion jobs of period $N_j$, with
+multiplicity
+\begin{equation}\label{eq:completers}
+ N_j\left[\sum_{\ell\in j}
+ \left(\frac{1}{P_{\ell,A}}+\frac{1}{P_{\ell,D}}
+ +\frac{1}{3V}-\frac{1}{Vq_j R_\ell}\right)
+ -\frac{e_j}{3V}\right].
+\end{equation}
+All denominators divide $N_j$. The number is nonnegative since
+$1/P_{\ell,A}+1/P_{\ell,D}\ge 2/(3VR_\ell)$ and $q_j>2$.
+It counts the private probe leaves and public apertures of the group
+over one period, less the probes and one public slot per $3V$ days
+for a pair. This completes the list of jobs.
+
+All products used for any one period contain a bounded number of
+polynomially bounded factors. The trees have constant depth and the
+groups have size at most two. The multiplicities, the explicit list
+and its unary encoding therefore have polynomial size under the
+bounds of Theorem~\ref{thm:compiler}. The construction is saturated.
+Indeed, the markers and guards leave exactly the private and public
+aperture rates, each split accounts for its parent less its children,
+and the tests fill their own two leaf rates. After the probes and
+\eqref{eq:completers}, the remaining rate is
+\[
+ \frac{M+\sum_t|S_t|}{3V}
+ =\frac{1}{3B}+\sum_i\frac{1}{3Bb_i},
+\]
+using saturation of the given calendar. This is exactly the public
+job rate.
+
+\subsection{What the rigid jobs force}
+
+Fix a periodic solution. Saturation occupies every slot, and the
+rigid jobs have constant hours. By Lemma~\ref{lem:probe}, the labels
+are in bijection with the hours via their probes. Write $\phi(\ell)$
+for the hour of $\ell$. Each of its private cells has one aperture
+modulo $3\pi_\ell$ and its public cell has one aperture modulo $3V$.
+
+A rigid job other than a marker using a private cell at $\ell$ must have period divisible
+by $\pi_\ell$, since otherwise its visits to the cell cover all
+residues of that prime. Likewise a nonguard rigid job of period divisible
+by $3$ in a public cell must have period divisible by $3V$.
+In particular all rigid jobs in the private construction, including
+the test refiners and fillers, are barred from public cells because
+they lack $B$.
+
+At $\ell$ the two root families for $a_\ell,d_\ell$ are confined to
+its two private apertures. They cannot share one, by the gcd criterion,
+so each occupies one cell and leaves the stated reservation. Call
+these the $A$ and $D$ cells of the label. Each subsequent structural
+job is confined to its intended parent. Indeed, it has only the one
+hour prime $\pi_\ell$, and only one of $a_\ell,d_\ell$. At an already
+split ancestor its period contains the prime of the intended child
+but none of the sibling primes. To lie in a sibling subclass it would
+have to avoid that sibling's blockers while visiting every residue
+of the sibling prime, which is impossible. At the narrowing by $M$
+only one class survives. Thus the split argument applies inductively.
+
+After the structural jobs, the only private vacancies are the
+listed leaves. A rigid job using a leaf must have the prime of that
+leaf in its period. Consequently the rigid jobs of test $g$ use only
+its own two leaves, and no other rigid jobs can occupy them.
+A probe visits all three cells of its label and can use only its
+probe leaf in each private cell. Since $M$ divides its period,
+the probe copies $\tau_\ell$ from the $D$ leaf to the residue
+of the public aperture modulo $M$.
+
+A completion job of group $j$ using a private cell can only be in a
+probe leaf at a label of $j$, by its hour and leaf primes. It also
+cannot use the public cell of a foreign label $\ell\in j'$.
+Indeed, its period and that label's probe period have gcd $V$,
+and their phases would have to agree modulo $V$ to lie in the same
+public aperture. Their footprints would collide. The prime $q_j$
+allows the two labels of a pair to share their own completion jobs.
+
+\subsection{The tests fix the calendar}
+
+We give the test argument to verify that the additional public
+apertures and private probe leaves cause no leakage. For a fixed test
+$g$, consider intervals of $6D_gK$ days translated by multiples of
+$D_gK$. The witness due days translate exactly. There are at most
+$5(6K+1)$ such days, counted with multiplicity. Each foreign
+test leaf has a prime $H_{g'}$ coprime to $D_gK$, each private
+probe leaf has such a prime $k_{\ell,A}$ or $k_{\ell,D}$, and each
+public aperture has such a prime $B$. A given due day can meet a
+given foreign class only for one residue of the translation index
+modulo that prime. There are fewer than $10W$ foreign classes,
+since the three test families have fewer than $3W$ edges in total.
+The sum of the excluded fractions is less than one by our prime
+bound. Hence on some translated interval all witnesses of $g$ use
+only its two test leaves.
+
+Removing the refiners from those leaves leaves two slots per
+$D_g$ days, invariant under translation by $D_g$. If their
+residues modulo $D_g$ differ, each witness chooses one residue.
+Consecutive vertices of the five-cycle on $0,\ldots,4$ have
+coprime $c_i$, so two such witnesses choosing the same residue
+are due together within every $D_gK$ days. They cannot share the
+one slot. This would two-colour an odd cycle. Thus the two slots
+have the same residue, and are at distinct hours, one in each
+leaf. In particular, the leaf phases agree modulo the gcd of
+their moduli.
+
+If the ascent bound is one and the two hours are at distance at
+least two, each witness can only descend between them and hence
+changes hour at most once on this interval. Divide it into six
+blocks of $D_gK$ days. Mark for each change the block containing
+the later visit. In an unmarked block every witness has constant
+hour, again two-colouring the five-cycle. Thus a layout test
+forces physical adjacency.
+
+Conversely, whenever the two leaves have a common residue modulo
+$D_g$ and the distance of their hours is within the ascent bound,
+the test can fill the leaves. Use the refiners on every other
+class modulo $D_g$. For the common residue $u$, use witness phases
+$u+D_g\beta_i$ modulo $D_gc_i$ with
+$(\beta_0,\ldots,\beta_4)=(0,0,5,1,1)$. Nonadjacent vertices have
+incompatible phases modulo their shared suffix prime, by direct
+inspection. At most two witnesses are due together. Assign them
+to the two hours in a fixed order and fill the remaining slots
+periodically by the rigid fillers of period $D_gK$.
+
+It follows that $\phi$ is the intended order or its reversal.
+All $A$ cells share a residue modulo $3$ by layout tests, and
+all $D$ cells share another by synchronization tests. All public
+cells therefore have the same third residue. The row tests force
+a common $\tau_t$ modulo $M$ among all labels of each row $t$.
+
+\subsection{One public slot per pair}
+
+Every public job is on the public residue modulo $3$.
+Otherwise, its due days lie in the other two classes and it
+must use a private aperture of some label on every visit.
+Its period divides $3V$ and is coprime to each $\pi_\ell$.
+For each label the visits meeting the private aperture of the
+specified residue have fraction at most $1/\pi_\ell$. Their sum
+over all labels is less than one, a contradiction.
+
+The test leaves can now be used only by the moving witnesses
+and their own rigid test jobs. Those jobs have aggregate rate
+equal to the test leaf rate. In the periodic schedule every
+witness visit must therefore be in a test leaf, even outside
+the intervals used to analyze the tests. All private probe
+leaves are filled by probes and completion jobs.
+
+For each group $j$ let $v_j(x)$ be the number of slots in its
+public apertures on day $x$ left after placing all rigid jobs.
+This is a function of $x$ modulo $N_j$ by the confinement proved
+above. Its mean is $e_j/(3V)$ by \eqref{eq:completers}, since the
+private probe leaves have no vacancies. On the other hand,
+$\sum_j v_j(x)$ equals the number of public jobs due on day $x$,
+a function of $x$ modulo $3V$. Fixing $x=u+3Vz$, the functions
+of $z$ on the left have pairwise coprime periods $q_jR(j)$.
+The Chinese remainder theorem allows any one argument to vary
+while the others stay fixed. Each summand must be constant.
+Hence each $v_j$ is itself $3V$-periodic. Its nonnegative integer
+values sum to $e_j$ over those days.
+
+Thus each pair has exactly one slot on exactly one day class
+modulo $3V$, and dummy labels have none. The available member of
+a pair may depend on the day. Its row residue is always $\tau_t$.
+This distinction allows probes to sample public apertures without
+interrupting the computation.
+
+\subsection{Recovering the given calendar}
+
+First orient the schedule so that $\phi$ is the intended order.
+If the order is reversed, replace day $x$ by $-x$ and hour $y$ by
+$W+1-y$. This operation preserves periods and every ascent bound
+since it reverses both the order of visits and the sign of
+hour differences. The conclusions about public slots remain valid
+with the corresponding negated day residues.
+
+The timer visits $M$ different day classes modulo $3V$ in succession.
+All its visits must be in the timer region. Indeed, the timer region
+and each individual application pair form separate regions with
+successive distances at least five. The timer can never move to a
+higher region, and periodicity therefore fixes its region. A single
+application pair cannot accommodate $M$ distinct days.
+
+The timer uses all $M$ timer pairs in each $3V$ days, once each,
+in a cyclic permutation. An ascent of two pair indices costs at
+least five, more than the timer's bound of four. Starting at index
+zero and proceeding until the largest index is reached, each step
+must increase the index by one, as all smaller indices have already
+been used. Thus some physical day $x_0$ satisfies
+\[
+ \tau_t\equiv x_0+3Bt\pmod M \qquad (0\le t<M).
+\]
+These residues are distinct since $\gcd(3B,M)=1$.
+
+Application pairs need not have a common residue modulo $3B$.
+For each residue $r$ modulo $3B$, choose an origin $x_r'$ congruent
+to $r$ modulo $3B$ and to $x_0$ modulo $M$. Project day
+$x_r'+3Bz$ to logical day $z$ and take the union over all $r$.
+Each application pair has a unique available day class modulo $3V$,
+hence contributes through a unique $r$. A pair of row $t$ therefore
+supplies exactly one slot on every logical day $z\equiv t\pmod M$,
+and none on other days. Project it to its logical hour $h$.
+Since the timer consumes all timer slots, the computation jobs
+fill exactly the resulting calendar. Each computation job uses
+one fixed $r$, hence has a single logical phase modulo $b_i$.
+If its logical hour increased by at least $\delta_i+1$, the
+physical increase would be at least $L(\delta_i+1)-E>L\delta_i+E$.
+This proves soundness.
+
+\subsection{Lifting a calendar schedule}
+
+Conversely take a schedule of the given calendar. Place labels in the
+intended order, with cells $A,D$ on days $1,2$ modulo $3$ respectively
+and public cells on days $0$ modulo $3$. For a label of row $t$,
+choose its public aperture at $3Bt$ modulo $3V$ and its private
+row residue $3Bt$ modulo $M$. Use $t=0$ for dummy labels.
+Choose both private marker apertures at residue zero modulo
+$\pi_\ell$ and use the stated guards and markers on their complements.
+
+Carry out the private splits, choosing distinct selector residues
+for siblings and choosing the residue zero modulo each $H_g$
+at both ends of every test. The two leaf moduli of a layout or
+synchronization test have gcd $3H_g$, and those of a row test have
+gcd $3MH_g$. Thus their phases are compatible and the tests can
+be filled as proved above. Choose any permitted private probe
+leaves. Their two prescribed phases at $\ell$ agree modulo
+$\pi_\ell$. Apart from $3$ this is their only common prime.
+The $D$ leaf also agrees with the public aperture modulo $M$.
+Removing the factor $3$ from the three aperture moduli, the
+Chinese remainder theorem therefore gives a probe phase modulo
+$Vq_jR_\ell$ meeting all three prescriptions. Its residue modulo
+$q_j$ is still free. Choose different such residues for the two
+labels of each pair.
+
+On every day $3Bt$ modulo $3V$, each pair in row $t$ now has at
+least one public slot untouched by probes, because the two probes
+cannot both be due. Reserve one such slot by a fixed rule periodic
+modulo $N_j$. In every private probe leaf and public aperture,
+fill all remaining unoccupied slots with the completion jobs of
+the group, one per class modulo $N_j$ at its chosen hour.
+Equation~\eqref{eq:completers} counts these slots exactly.
+
+On day $3Bz$, put the timer in the reserved timer slot of row
+$z\bmod M$ and place the logical jobs of day $z$ in their reserved
+application slots. The timer rises at most four hours between
+successive pairs and descends on the wrap. Each computation job
+has its required period and rises by at most $L\delta_i+E$.
+This proves completeness and finishes Theorem~\ref{thm:compiler}.
+\hfill$\square$
+

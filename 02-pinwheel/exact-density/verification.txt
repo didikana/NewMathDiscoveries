@@ -1,0 +1,15 @@
+Gate: all length-12 words checked. The repeating word attains free positions floor(8i/3).
+c = 214173788103823/250000000000000 g = 8/3 s = 49 cases = 38 max. output length = 12844
+c = 857/1000 g = 8/3 s = 30 cases = 38 max. output length = 7025
+c = 6/7 g = 8/3 s = 30 cases = 38 max. output length = 6735
+c = 43422319281517/50000000000000 g = 8/3 s = 30 cases = 38 max. output length = 7373
+c = 7/8 g = 8/3 s = 30 cases = 38 max. output length = 6851
+c = 22/25 g = 8/3 s = 30 cases = 38 max. output length = 7257
+c = 881/1000 g = 1 s = 30 cases = 38 max. output length = 6443
+c = 9/10 g = 1 s = 30 cases = 38 max. output length = 5979
+c = 19/20 g = 1 s = 30 cases = 38 max. output length = 5979
+c = 99/100 g = 1 s = 30 cases = 38 max. output length = 6327
+c = 4503599627370495/4503599627370496 g = 1 s = 30 cases = 38 max. output length = 4413
+Exact densities and decoding passed for 418 binary instances.
+Unary denominator cancellation and decoding passed for 2001 instances.
+Complete unary construction with exact multiplicities passed for 55 instances.

@@ -1,0 +1,7 @@
+Pointwise polynomial minorant verified.
+Auxiliary moment-coefficient signs verified.
+L = 109/20 coefficients 22083961733/63344601600 30592039/28636800 -3928737/16704800 -7965/167048 1157/62800
+L = 25/4 coefficients 715625381/1896000000 6507289/6000000 -126393/500000 -261/5000 9/400
+L = 7 coefficients 5760902507/13545024000 4737571/4286400 -10113/35720 -207/3572 219/7600
+48 endpoint polynomials have strictly negative constant and nonpositive coefficients.
+All moment identities through degree six verified. PASS

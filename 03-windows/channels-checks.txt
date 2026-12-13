@@ -1,0 +1,16 @@
+Maximum discrepancy over 24 patterns 17/12
+Composite upper bound including tail 0.1649721
+Sum of i times positive differences through 4096 567.4522809
+lambda x 1000 = 150 upper bound 0.6868250
+lambda x 1000 = 120 upper bound 0.7356964
+lambda x 1000 = 100 upper bound 0.7922899
+lambda x 1000 = 90 upper bound 0.7972403
+lambda x 1000 = 80 upper bound 0.7964271
+lambda x 1000 = 70 upper bound 0.7924258
+lambda x 1000 = 60 upper bound 0.7807450
+lambda x 1000 = 50 upper bound 0.7617064
+lambda x 1000 = 40 upper bound 0.7351306
+lambda x 1000 = 32 upper bound 0.7254597
+lambda x 1000 = 26 upper bound 0.7372845
+Intervals checked 242 overall bound 0.7972403
+All checks passed

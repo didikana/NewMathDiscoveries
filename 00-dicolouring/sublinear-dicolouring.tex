@@ -1,0 +1,717 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=15pt,headsep=17pt,footskip=29pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{143650}
+\definecolor{teal}{HTML}{006A64}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+pdftitle={A sublinear bound for the list dichromatic number of oriented graphs}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}GRAPH THEORY\quad / \quad DICOLOURING}
+\fancyhead[R]{\small\sffamily\color{ink}12 DECEMBER 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}List dicolouring of oriented graphs\quad\textperiodcentered\quad Research draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\newcommand{\parthead}[1]{\par\vspace{4pt}{\large\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\hd}[1]{{\bfseries\color{teal}#1.}}
+\newcommand{\lc}{\vec\chi_{\ell}}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\av}[2]{\overline{#1}_{#2}}
+\newcommand{\done}{\hfill$\square$}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries\color{ink}A sublinear bound for the list dichromatic number\\[4pt]
+of oriented graphs\par}
+\vspace{6pt}
+
+All digraphs are finite, without loops or parallel arcs. An oriented graph
+is obtained by directing each edge of a simple graph in one direction. Its list dichromatic number $\lc$ is the least $k$
+for which, given an arbitrary list of $k$ colours at every vertex, one
+can choose a listed colour at each vertex so that no directed cycle is
+monochromatic. Using the same list everywhere gives the ordinary
+dichromatic number $\vec\chi$. We write $\Delta$ for the maximum degree of
+the undirected graph.
+
+\hd{Theorem 1} Uniformly over all oriented graphs $D$, as $\Delta$ grows,
+\[
+ \boxed{\qquad\vec\chi(D)\ \le\ \lc(D)\
+     =O\left(\frac{\Delta}{(\log\Delta)^{1/700}}\right)
+     =o(\Delta).\qquad}
+\]
+Logarithms are natural. In fact, the bound holds for each fixed $r\ge2$
+on digraphs with no bidirected $K_r$. Here $\Delta$ always counts distinct
+neighbours, ignoring directions. Thus we may exclude any fixed loopless
+simple digraph as a subdigraph (Section~10). The exponent is not optimized.
+
+\parthead{1\quad Context}
+Erd\H{o}s and Neumann-Lara conjectured an upper bound of order
+$\Delta/\log\Delta$ on the ordinary dichromatic number~\cite{E}.
+Picasarri-Arrieta~\cite[Sec.~8.1]{P} and Puig i Surroca~\cite[Sec.~2.2]{G}
+explicitly identify even a sublinear dependence on $\Delta$ as open.
+Kawarabayashi and Picasarri-Arrieta~\cite[Thm.~1.5]{KP} give the linear
+bound $\Delta/3+2$. The appendix answers Problem~8.4 of~\cite{KP}
+by proving $\vec\chi=o(\Delta^+)$ even with unbounded in-degrees.
+Section~10 gives a lower bound on the largest acyclic set in terms of
+average out-degree in the direction of Aharoni, Berger and Kfir~\cite{H}.
+The full conjectured logarithmic gain remains open.
+
+\parthead{2\quad Outline}
+We generate one random acyclic set for each colour. Whenever a vertex
+is selected we exclude its incoming neighbours from future selections.
+The remaining weights are updated to maintain expected mass at each
+vertex while controlling correlations along edges. For a fixed vector
+of priority weights the correlation cost is a quadratic form. If it has
+a sufficiently negative direction we can exploit this by extra random
+weight changes. Otherwise a spectral argument allows us to redistribute
+the prohibited mass with little cost. This is the heart of the proof.
+
+A fixed point argument produces one choice of the priorities serving
+every vertex, without introducing long-range dependence. Finally, the
+remaining weights provide distributions for colouring the uncovered
+vertices. Two applications of the local lemma finish the argument.
+Our use of local weight changes to offset correlations draws on the
+method of OpenAI~\cite{O} for correspondence colouring. The proof below is
+self-contained apart from standard theorems. It is an existence argument.
+
+
+\newpage
+\parthead{3\quad Compensation on a single neighbourhood}
+Fix $r\ge2$. Between two distinct vertices either, neither or both
+arcs may be present. We exclude a bidirected $K_r$, meaning a set of
+$r$ vertices with both arcs on every pair. The case $r=2$ is exactly
+that of oriented graphs. Call $j$ free for $i$ when $j\to i$ is absent,
+including $j=i$. Under any probability measure on vertices, two
+independent samples form a free ordered pair with probability at least
+$1/(2(r-1))$. Indeed, apply Tur\'an's theorem to the graph of bidirected
+pairs with vertices replaced by independent sets in proportion to their
+masses, and use rational approximation. For a pair that is not
+bidirected, at least one order is free.
+
+Let $\mu$ be a positive measure of total mass at most one, let $A$ be
+the underlying symmetric adjacency matrix with zero diagonal, and let
+$x\ge0$ with $\int x\,d\mu\le1$. All integrals use $\mu$. Write
+\[
+ K(i,j)=\tfrac12(x_i+x_j)A_{ij},\qquad
+ Q(g)=\iint K(i,j)g(i)g(j)\,d\mu(i)d\mu(j).
+\]
+A perturbation is a vector $a\ge-1$ with a nonnegative rate $p$.
+Its contribution to the quadratic cost is $p Q(a)$.
+
+\hd{Lemma 2}
+Let $t>0$ be sufficiently small in terms of $r$. Prescribe functions
+$0\le b_i\le1$ supported on incoming neighbours of $i$. There are
+$0\le c_i\le t^{-16}$ supported on vertices free for $i$ and a finite
+family of extra perturbations $(a_\ell,p_\ell)$ such that
+\begin{align*}
+ \int Q(c_i-b_i)\,d\mu(i)+\sum_\ell p_\ell Q(a_\ell)&\le 10t,\\
+ -1\le a_\ell(j)\le 2\exp(t^{-73}),\qquad
+ \max\left\{\sum_\ell p_\ell,\ \sup_j\sum_\ell p_\ell|a_\ell(j)|\right\}
+ &\le 5t^{-147}.
+\end{align*}
+All choices can be made deterministically and measurably from the data.
+
+\hd{Proof}
+We may assume $Q(g)\ge-t^{34}\|g\|_\infty^2$ for every $g$.
+Otherwise take a minimizing sign vector $a$ on $[-1,1]^V$ (the form is affine in each coordinate separately), set $c_i=0$ and use
+the single perturbation $a$ at rate $t^{-34}$, since $Q(b_i)\le1$.
+
+Set $R_1=t^{-1}$, $U=\{x\le R_1\}$ and $M_1=t^{-16}$.
+Restrict the integral operator of $K$ to $L^2(U,\mu)$.
+Retain the eigenvalues $\lambda\ge\alpha=t^{34}$ with orthonormal
+eigenfunctions $\psi_\lambda$ counted with multiplicity. Let $P$ project
+onto their span. Use the vectors
+\[
+ F(i)=(\sqrt\lambda\,\psi_\lambda(i))_{\lambda\ge\alpha},\qquad
+ m(g)=\int_U Fg\,d\mu .
+\]
+Bessel's inequality on a kernel row gives
+$\sum_\lambda\lambda^2\psi_\lambda(i)^2\le R_1^2$.
+Integrating shows the dimension is at most $R_1^2/\alpha^2=t^{-70}$.
+Also $\|F(i)\|\le R_1/\sqrt\alpha=t^{-18}$ and
+$\|Pg\|_\infty\le t^{-70}\|g\|_1$ by Cauchy--Schwarz on the projection
+kernel. For $g$ supported on $U$, extending by zero gives
+\[
+ Q(g)=\|m(g)\|^2+Q(g-Pg),\qquad Q(g-Pg)\le\alpha\|g\|_2^2.\tag{1}
+\]
+For every unit vector $u$, $\int_U\langle u,F\rangle^2\,d\mu\le R_1$
+since the operator norm is at most $R_1$.
+
+\newpage
+\hd{Separating directions}
+For each $i\in U$ minimize $\|m(b_i-c_i)\|^2$ over $0\le c_i\le M_1$
+supported on the free part of $U$. Call $i$ bad if the minimum exceeds
+$t$. For a bad pivot let $u_i$ be the unit vector along $m(b_i-c_i)$ at a
+minimum and put $h_i(j)=\langle u_i,F(j)\rangle$. The one-sided derivative
+towards any other choice shows that the minimizer maximizes
+$\int_U c_i h_i$. In particular
+\[
+ \sqrt t<\int_U b_i h_i-M_1\int_{j\in U\text{ free for }i} h_i^+(j)\,d\mu(j).
+\]
+The part with $h_i<\sqrt t/2$ contributes at most $\sqrt t/2$ to
+the first integral. Thus by Cauchy--Schwarz
+\[
+ B_i=\{j\in U:h_i(j)\ge\sqrt t/2\},\qquad \mu(B_i)\ge t/(4R_1)\ge t^3 .
+\]
+Since $\int_U b_i h_i\le\sqrt{R_1}$ we also have
+\[
+ \mu\{j\in U:j\text{ free for }i,\ h_i(j)\ge\sqrt t/4\}\le4t^{15}.\tag{2}
+\]
+
+\hd{Comparing averages}
+Partition bad pivots by their pair $(F(i),u_i)$ into bins of diameter
+at most $t^2$ in the first vector and $t^{20}$ in the second.
+A maximal separated set in each ball, using half the specified diameter
+as separation and comparing volumes, gives at most
+$(1+4t^{-20})^{2t^{-70}}\le\exp(t^{-72})$ bins.
+Discard bins of mass less than $\exp(-t^{-73})$, totalling at most $t$.
+
+Fix a remaining bin $E$, a vertex $i\in E$ and any $C\subseteq B_i$
+with $\mu(C)\ge t^9$. For $k\in E$ and $j\in C$,
+$h_k(j)\ge h_i(j)-t^{20}t^{-18}\ge\sqrt t/4$.
+By (2), each $k\in E$ has missing adjacency to mass at most $4t^{15}$
+in $C$. The average of $K$ over $E\times C$ is therefore at least
+$(\av{x}{E}+\av{x}{C})/2-4t^5$, where bars denote averages.
+The two within-set averages are at most $\av{x}{E}$ and $\av{x}{C}$.
+Hence
+\[
+ g={\bf1}_E/\mu(E)-{\bf1}_C/\mu(C)\quad\text{satisfies}\quad Q(g)\le8t^5.\tag{3}
+\]
+We say the bin fails if for any such $i,C$ one has
+$Q(g-Pg)<-t^5$. For a failing bin take just one witness and use
+\[
+ a_E=t^{71}(g-Pg),\qquad p_E=\mu(E)t^{-147}.
+\]
+The negative part of $a_E$ is bounded by
+$t^{71}(t^{-9}+2t^{-70})\le1$. Its positive part is at most
+$1+{\bf1}_E/\mu(E)$ since $\|g\|_1\le2$. Consequently the prescribed
+bounds on the rates and magnitudes hold, by disjointness of the bins.
+Moreover, $p_E Q(a_E)\le-\mu(E)$, paying the entire cost of using
+$c_i=0$ on that bin. This use of rare, large positive changes is why
+the number of bins does not enter the absolute rate bound.
+
+\newpage
+\hd{Overlapping sets}
+Let $S$ be the bad pivots in remaining bins that did not fail.
+For any $i\in S$ in bin $E$ and $C\subseteq B_i$ of mass at least $t^9$,
+(1) and (3) yield
+\[
+ \|\av{F}{E}-\av{F}{C}\|\le3t^{5/2},\qquad
+ \|F(i)-\av{F}{C}\|\le t^2+3t^{5/2}\le\sqrt t/4.\tag{4}
+\]
+Suppose $\mu(S)>t$. For each $k$ apply the free-pair estimate from
+the start of Section 3 on $\{i\in S:k\in B_i\}$, normalizing when its
+mass is positive. Integrating and using Cauchy--Schwarz gives
+\[
+ \iint_{i,j\in S,\ j\text{ free for }i}\mu(B_i\cap B_j)\,d\mu(i)d\mu(j)
+ \ge \frac{1}{2(r-1)}\left(\int_S\mu(B_i)\,d\mu(i)\right)^2
+ \ge \frac{t^8}{2(r-1)}.
+\]
+Thus free pairs in $S$ with $C=B_i\cap B_j$ of mass at least $t^9$
+have measure at least $t^8/(2(r-1))-t^9$. By (4) at $j$,
+$h_i(j)\ge\sqrt t/2-\sqrt t/4$. Their measure is at most $4t^{15}$
+by (2), a contradiction for sufficiently small $t$.
+Hence $\mu(S)\le t$.
+
+\hd{Finishing the local estimate}
+In addition to the failing bins already paid for, use $c_i=0$ on
+$U^c$, discarded bins and $S$. Their total mass is at most $3t$ and
+each costs at most one. At every other pivot take the minimizer and
+write $c_i-b_i=f+h$, with $f$ supported on $U$ and
+$h=-b_i{\bf1}_{U^c}$. By (1),
+$Q(f)\le t+\alpha M_1^2=t+t^2$ and
+$Q(h)\le\mu(U^c)\int x\,d\mu\le t$.
+The initial lower bound on $Q$ gives
+\[
+ Q(f+h)=2Q(f)+2Q(h)-Q(f-h)
+ \le4t+2t^2+t^{34}M_1^2\le5t.
+\]
+This proves the estimate. All choices can use fixed tie breaking. For
+example the spectral basis can be chosen by projecting the coordinate
+vectors onto the successive eigenspaces and applying Gram--Schmidt in
+order. One may choose a box minimizer of least Euclidean norm by adding
+a positive multiple of the squared norm and taking its coefficient to zero.
+The bin assignment can use fixed finite nets in each dimension.
+These are measurable choices.\done
+
+\hd{Scaling convention}
+If $0\le b_i\le L$ for $L\ge1$, apply the lemma to $b_i/L$ and
+multiply the compensators by $L$ and the extra rates by $L^2$.
+The cost bound becomes $10L^2t$. If $\int x=X>0$ is arbitrary, use
+$x/X$ and multiply the resulting cost bound by $X$.
+
+
+\parthead{4\quad Notation for the global step}
+We now work with a positive measure $\mu$ on all the vertices with
+\emph{every open neighbourhood of mass at most one}. No bound on total
+mass is required. All integrals are sums against this measure.
+Use arbitrary priorities $x_i\ge0$, and let $K,Q$ be as in Lemma~2.
+Write
+\[
+ X=\int x_i\,d\mu(i),\quad X_h=\int_{N(h)}x_i\,d\mu(i),\quad
+ \Lambda(U)=\max_{\substack{|g|\le 1\\g=0\ \mathrm{off}\ U}}\bigl(-Q(g)\bigr).
+\]
+We have $\int X_h\,d\mu(h)\le X$. The maximum is nonnegative.
+It can be attained by a function taking values $\pm1$ on $U$ since
+the diagonal vanishes. All such choices below can use fixed tie breaking.
+A perturbation is a direction $a$ with entries at least $-1$ and rate $r$.
+Its purpose is to change $\mu(j)$ by the factor $1+a(j)$ in a rare event.
+The rates specify first-order probabilities, as made precise in Section~6.
+
+
+\newpage
+\parthead{5\quad Local perturbations with small total cost}
+
+\hd{Lemma 3} Fix $0<\epsilon<1/10$. Under the assumptions of Section~4
+there is a finite family of perturbations $(a_\ell,r_\ell)$ with nonnegative
+rates such that
+\begin{align*}
+ &-1\le a_\ell(j)\le M,\qquad r_\ell\le R,\qquad
+   \sum_\ell r_\ell |a_\ell(j)|\le A_0 \quad\text{for every }j,\\
+ &\sum_\ell r_\ell Q(a_\ell)\le \epsilon X.
+\end{align*}
+Here $M,R$ and the absolute rate bound $A_0$ depend only on $\epsilon$,
+with $\log M=O(\epsilon^{-219})$, $R\le A_0=O(\epsilon^{-443})$.
+We take $\epsilon$ sufficiently small in terms of the fixed $r$.
+For each pivot $i$ there is one designated perturbation of rate $\mu(i)$
+whose entries on its incoming neighbours are $-1$. We assume
+$\mu(i)\le1$ for isolated vertices too. Each perturbation and its rate
+are deterministically computed within a bounded distance of its centre,
+where the distance is absolute and its support is in that neighbourhood.
+All rules can be chosen measurable.
+
+\hd{Proof} Set
+\[
+ \delta=\epsilon/4,\qquad L=1/\delta,\qquad
+ t=\epsilon/(40L^2),\qquad M_0=Lt^{-16},\qquad M=2\exp(t^{-73}).
+\]
+For any pair $i,j$ let $q_{ij}=\mu(N(i)\cap N(j))$.
+On the neighbourhood $N(h)$, for each pivot $i$ there prescribe
+\[
+ b_{ih}(j)=
+ \begin{cases}
+ 1/q_{ij}&\text{if } j\to i,\ q_{ij}\ge\delta,\ j\in N(h),\\
+ 0&\text{otherwise.}
+ \end{cases}
+\]
+Use Lemma~2 with the scaling convention on the graph induced by
+$N(h)$, extending its functions by zero. Obtain $0\le c_{ih}\le M_0$,
+$g_{ih}=c_{ih}-b_{ih}$ and extra perturbations $(a_{h\ell},p_{h\ell})$.
+If $X_h=0$ take zero compensators and no extra perturbations.
+Writing $P_h=\sum_\ell p_{h\ell} Q(a_{h\ell})$ we have
+\[
+ \int_{i\in N(h)} Q(g_{ih})\,d\mu(i)+P_h\le 10L^2tX_h.\tag{5}
+\]
+The total rate and the summed absolute rate at each vertex of these
+extras are at most $5L^2t^{-147}$ for each $h$.
+
+Let $u_i$ be the indicator of the incoming neighbours $j$ with
+$q_{ij}<\delta$. Their internal neighbour masses are at most $\delta$,
+so $Q(u_i)\le\delta X_i$. Define
+\[
+ d_i=-u_i+\int_{h\in N(i)} g_{ih}\,d\mu(h).
+\]
+For each incoming neighbour with $q_{ij}\ge\delta$, the negative
+contributions from its common neighbours with $i$ sum exactly to $-1$.
+Therefore $d_i=-1$ on incoming neighbours, with all other entries in $[0,M_0]$.
+
+
+\newpage
+For calculating the cost, introduce an auxiliary random vector $Y_i$.
+With probability $1/2$ use $-2u_i$ supported on $N(i)$. With probability
+$\mu(h)/2$ for each $h\in N(i)$ use $2g_{ih}$ supported on $N(h)$.
+Use zero with the remaining probability. Write $U_i$ for the indicated
+support patch, empty for the last outcome. This auxiliary randomness
+is only notation for a finite sum. With an independent copy $Y'_i,U'_i$,
+\[
+ Q(d_i)=\E Q(Y_i)-\tfrac12\E Q(Y_i-Y'_i)
+ \le 2Q(u_i)+2\int_{N(i)}Q(g_{ih})\,d\mu(h)
+       +8M_0^2\E\Lambda(U_i\cup U'_i).
+\]
+Integrating and using (5) gives
+\[
+ \int Q(d_i)\,d\mu(i)\le
+ \epsilon X-2\int P_h\,d\mu(h)
+       +8M_0^2\int\E\Lambda(U_i\cup U'_i)\,d\mu(i)
+\]
+since $2\delta+20L^2t=\epsilon$. Use $d_i$ at rate $\mu(i)$ as the
+designated perturbation and $a_{h\ell}$ at rate $2\mu(h)p_{h\ell}$.
+For the last term use a maximizing direction on each union of two
+neighbourhoods with rate $8M_0^2\mu(i)$ times the probability of the
+indicated pair. This cancels both error terms exactly.
+
+At a fixed $j$, the total absolute rate from designated perturbations is
+\[
+ \int |d_i(j)|\,d\mu(i)
+ \le 1+M_0\int_{h\in N(j)}\mu(N(h))\,d\mu(h)\le 1+M_0.
+\]
+The first term counts incoming deletions. The same interchange gives
+$\int\Pp(j\in U_i)\,d\mu(i)\le 1$. The extras on single neighbourhoods
+contribute at most $10L^2t^{-147}$, and the union perturbations at most
+$16M_0^2$. Take
+\[
+ R=A_0=2+M_0+10L^2t^{-147}+16M_0^2.
+\]
+This bounds each individual rate as well. The stated growth follows from
+$t=\Theta(\epsilon^3)$. The calculations use only data within distance
+three of the centre, including the masses of common neighbourhoods.
+This proves Lemma~3.\done
+
+\parthead{6\quad Turning perturbations into a random update}
+We identify $\mu(i)$ with the nonnegative current weight $w_i$.
+Put $s_i=\sum_{j\in N(i)}w_j$ and
+\[
+ F_i=w_i(s_i-1).
+\]
+We will always enforce $s_i\le1$ on vertices of positive weight.
+For clarity, apply Lemma~3 only to the induced graph of positive
+weights, each of which is at most one, including at isolated vertices.
+Zero weights stay zero. Write $J=A_0+M+2$. Choose a time step
+$0<\tau\le1/(10J^2)$. Independently for each perturbation toss a coin
+$B_\ell$ with probability $p_\ell=\tau r_\ell$ and put
+\[
+ Z_i=\prod_\ell\frac{1+B_\ell a_\ell(i)}{1+p_\ell a_\ell(i)},\qquad y_i=w_i Z_i.
+\]
+Each factor is nonnegative with expectation one.
+\newpage
+\hd{Two estimates for the update}
+Conditional on the old state we have $\E y_i=w_i$ and
+\[
+ \E Z_i Z_j=
+ \prod_\ell\left(1+
+ \frac{p_\ell(1-p_\ell)a_\ell(i)a_\ell(j)}
+ {(1+p_\ell a_\ell(i))(1+p_\ell a_\ell(j))}\right)
+ =1+\tau\sum_\ell r_\ell a_\ell(i)a_\ell(j)+O(\tau^2 J^4).
+\]
+Indeed $\sum_\ell p_\ell|a_\ell(i)|\le\tau A_0$ and
+$\sum_\ell p_\ell|a_\ell(i)a_\ell(j)|\le\tau J^2$.
+Replacing the denominators and $1-p_\ell$ by one costs
+$O(\tau^2 J^3)$ in the linear sum and all higher terms together cost
+$O(\tau^2 J^4)$ by the exponential series.
+
+A bound on the largest possible product would be too expensive.
+Instead let $H(y)=y\log^+(dy)$ for $y>0$, where $d$ is the degree
+bound and $\log^+z=\max(0,\log z)$. Set $H(0)=0$. For a single factor
+$Z=(1+B a)/(1+pa)$ we have
+\[
+ \E[Z\log^+ Z]\le 2p|a|\big(1+\log(1+M)\big).
+\]
+For $a\ge0$ only a success contributes, and
+$(1+a)\log(1+a)\le a(1+\log(1+a))$. For $a<0$ use
+$-\log(1-p|a|)\le2p|a|$ on a failure. By independence and mean one,
+the positive log of the product costs at most the sum of these bounds
+under weighting by the product. Hence
+\[
+ \E H(y_i)\le H(w_i)+\tau L_0 w_i,
+ \qquad L_0=2A_0(1+\log(1+M)).\tag{6}
+\]
+
+\hd{Erasing large weights}
+Fix $B_*>1$. First set to zero every $y_i>B_*/d$ and write
+$e_i=y_i{\bf1}_{\{y_i>B_*/d\}}$. Then erase each remaining weight for which
+the sum of the current neighbour weights exceeds one, testing simultaneously.
+Use primes for the resulting state. The first erasure can increase $F_i$
+by at most $e_i$, as the pair terms only decrease. The second never
+increases $F_i$ since each erased vertex had nonnegative $F_i$.
+Thus for an absolute constant $C$,
+\begin{align*}
+ \E w'_i&\le w_i,\qquad
+ \E H(w'_i)+(\log B_*)\E e_i\le H(w_i)+\tau L_0w_i,\\
+ \E\sum_i x_i(F'_i-F_i)&\le
+   (\tau\epsilon+C\tau^2 J^4)\sum_i x_iw_i+\sum_i x_i\E e_i .\tag{7}
+\end{align*}
+Here the first-order pair term is $\tau\sum_\ell r_\ell Q(a_\ell)$,
+and $\sum_i x_i w_i s_i\le\sum_i x_iw_i$. This proves (7).
+
+A successful designated coin at $i$ proposes the vertex. Select each
+proposed vertex having no proposed neighbour. Adjacent selections in
+different rounds can only point forward, because every incoming neighbour
+of a proposed vertex receives a zero multiplier. A vertex may propose
+more than once. For the selected set count it only once. A directed cycle
+is impossible by ordering vertices by the time of their first selection.
+
+
+\newpage
+\parthead{7\quad Uniform guarantees for one colour}
+Fix $T$ sufficiently large for $r$ and let $\rho=1/4$.
+Take $\epsilon=1/(32T)$, $n=\lceil C' T J^4/\epsilon\rceil$ rounds
+of length $\tau=T/n$ and
+\[
+ B=B_*=\exp(16 T L_0).
+\]
+Choose $C'$ large enough for the coefficient in (7) to be at most
+$2\tau\epsilon$. Start every vertex with weight $\rho/d$ for a bound
+$d\ge B$ on the maximum degree. Write $w_i(j)$ for the weight after
+$j$ rounds, so $w_i(j)\le B/d$. Preassign independent uniforms to
+each round, centre and possible perturbation label, ignoring unused
+labels. For a union use the two neighbourhood indices to specify the
+label. Priorities stay fixed. Each round uses constant radius, so
+the random inputs affecting any vertex are within distance $O(n)$.
+
+Since $H(\rho/d)=0$, summing (7) over the rounds shows that the
+expected cumulative weight erased by the first threshold at a given
+vertex is at most $T L_0\rho/(d\log B)=\rho/(16d)$.
+Here $\E w_i(j)\le\rho/d$ by the first inequality of (7).
+Summing the last inequality of (7), for every priority vector $x\ge0$,
+\begin{align*}
+ \sum_i x_i\E w_i(n)&\ge-\sum_i x_i\E F_i(n)\\
+ &\ge (1-\rho-2T\epsilon-1/16)\frac{\rho}{d}\sum_i x_i
+ =\frac{5\rho}{8d}\sum_i x_i.
+\end{align*}
+
+We want one distribution for which the marginal lower bound holds
+at every vertex. For a graph of order $m>0$, choose priorities from
+the simplex $\{x\ge0:\sum_i x_i=1\}$. Add independent uniform noise
+in $(0,1/(16m))$ per coordinate once before starting. Let $P_i(x)$
+be the resulting expected final weight. These functions are continuous,
+since translated uniform boxes vary continuously in total variation.
+Conditional on any priorities the expected final weight is at most
+$\rho/d$ by (7). Subtracting the contribution of the added noise yields
+$\sum_i x_i P_i(x)\ge 9\rho/(16d)$.
+
+Put $h_i(x)=\max(0,\rho/(2d)-P_i(x))$. Brouwer's theorem gives a fixed
+point of $(x+h(x))/(1+\sum_i h_i(x))$. If the sum of deficiencies is
+positive there, each vertex of positive priority has positive deficiency,
+contradicting the weighted lower bound. Fix these deterministic priorities.
+Only local randomness is used, and for every $i$
+\[
+ \frac{\rho}{2d}\le\E w_i(n)\le\E w_i(j)\le\frac{\rho}{d}\quad(0\le j\le n).
+\]
+The expected number of selections at $i$ is at least
+$(1-\tau)\sum_{j<n}\tau\E w_i(j)\ge (1-\tau)T\rho/(2d)$,
+by independence within each round and $s_i\le1$ on the support.
+Use independent uniforms per vertex and round to implement the proposal
+coins. Their counts are dominated by independent
+$\mathrm{Bin}(n,\tau B/d)$ variables, so the expected number of unordered
+pairs of proposals at a vertex is at most $(TB/d)^2/2$.
+Consequently, for $d$ sufficiently large compared to $T B^2$, the
+probability that $i$ is selected is at least $T\rho/(4d)$.
+
+
+\newpage
+\parthead{8\quad Applying the construction to lists}
+Fix a real $K_0\ge2$ sufficiently large in terms of $r$, put $k=\lceil d/K_0\rceil$ and let
+$T=C_0 K_0\log K_0$ for a sufficiently large absolute $C_0$.
+Assume $d$ sufficiently large in terms of $K_0$. Give each vertex a list
+of $k$ colours. Independently for each colour $c$, apply Section~7 to
+the graph induced by vertices listing $c$. Let $S_c$ be the selected
+set, and let $w_{ic}$ be the final weight, defined as zero off that graph.
+Every vertex in $S_c$ can receive $c$. Moreover, an outside vertex with
+positive final weight has no arc into $S_c$, by the zero-multiplier rule.
+
+Give each covered vertex any one colour selecting it. Let $U$ consist of
+the vertices selected by no colour. Define on all vertices
+\[
+ W_v=\sum_c w_{vc},\qquad
+ D_v=\sum_c w_{vc}\sum_{u\in N(v)\cap U} w_{uc},\qquad b=\rho/(4K_0).
+\]
+Then $\E W_v\ge 2b$. Conditional on any one colour $c$, any vertex $u$
+is missed by all other colours with probability at most
+$p=\exp(-(k-1)T\rho/(4d))$. Because every final weight vector has
+neighbour mass at most one at vertices of positive weight,
+\[
+ \E D_v\le p\sum_c \E w_{vc}\le p k\rho/d\le b^2/100
+\]
+by the choice of $C_0$, using $k-1\ge d/(2K_0)$.
+
+\hd{Concentration} For fixed $v$, let $Z_c$ count vertices of $N(v)$
+selected by $c$. It is dominated by a binomial random variable of mean
+$\alpha m_c/d$, where $\alpha=TB$ and $m_c$ counts vertices of $N(v)$
+listing $c$. This follows by using all the dominating proposal coins
+from Section~7. In particular $m_c\le d$ and $\sum_c m_c\le dk$.
+Replacing the outcome of a single colour $c$ by an independent copy
+changes $D_v$ in absolute value by at most
+\[
+ \frac Bd I_c+\frac{kB^2}{d^2}(Z_c+Z'_c),\qquad
+ I_c={\bf1}_{\{v\ {\rm lists}\ c\}}.
+\]
+The first term bounds the change of the entire $c$ summand, since
+that summand lies in $[0,B/d]$. For other colours only membership in
+$U$ can change, and each affected neighbour contributes at most
+$kB^2/d^2$. The same bound applies to $W_v$ using its first term alone.
+
+Expose the independent colour outcomes one by one. For either quantity,
+the Doob martingale increment $Y_c$ thus satisfies
+\[
+ |Y_c|\le (B^2/d)(I_c+Z_c+\E Z_c)
+\]
+by conditioning on the previous outcomes and integrating over future
+outcomes and the replacement copy. Here $k\le d$.
+
+
+\newpage
+For $0\le s\le d/(B^2\alpha)$, conditionally on all past outcomes,
+\[
+ \E\big[Y_c^2 e^{s|Y_c|}\mid\text{past}\big]
+ \le \frac{C_2 B^4\alpha^2}{d^2}\left(I_c+\frac{m_c}{d}\right).
+\]
+Indeed if $Z$ is the dominating binomial variable of mean
+$\beta=\alpha m_c/d\le\alpha$, then
+$\E e^{Z/\alpha}\le\exp(\beta(e^{1/\alpha}-1))=O(1)$
+and $\E Z^2 e^{Z/\alpha}=O(\beta+\beta^2)$ by differentiating
+the binomial generating function. These constants are absolute since
+$\alpha\ge1$. The random variable $Z_c$ is independent of the past.
+
+By $e^y\le1+y+y^2 e^{|y|}$ and conditional mean zero,
+the moment generating function of either sign of the total martingale
+difference is bounded by
+$\exp(2C_2s^2B^4\alpha^2/d)$.
+Taking $s$ a sufficiently small absolute constant times
+$b^2d/(B^4\alpha^2)$ gives
+\[
+ \Pp(W_v<b\text{ or }D_v>b^2/20)
+ \le 2\exp\big(-c_2 b^4d/(B^4\alpha^2)\big)
+ \tag{8}
+\]
+for an absolute $c_2>0$. The event uses only independent random
+variables within distance $O(n)$, even though each colour has its
+own deterministic priorities. Thus at most $d^{O(n)}$ other events
+can share variables. For $d$ sufficiently large the symmetric
+Lov\'asz local lemma permits an outcome with
+$W_v\ge b$ and $D_v\le b^2/20$ simultaneously at every vertex.
+
+\hd{Finishing} Fix this outcome. At every $v\in U$ choose colour $c$
+independently with probability $w_{vc}/W_v$. For each edge $uv$
+within $U$, let $E_{uv}$ be the event of equal colours. Then
+\[
+ \sum_{u\in N(v)\cap U}\Pp(E_{uv})\le D_v/b^2\le1/20 .
+\]
+Assign each such event local-lemma parameter $z_{uv}=2\Pp(E_{uv})$,
+omitting zero-probability events. Its dependencies are contained among
+the events at its endpoints. The product of $1-z$ over these dependencies
+is at least $1-2/10>1/2$, so the asymmetric local lemma gives a proper
+colouring on $U$ from positive final weights.
+
+For each colour, the already covered vertices of that colour induce an
+acyclic graph. There is no arc from the new vertices of that colour into
+the old ones, and the new vertices of that colour are independent.
+Consequently the full list colouring is a dicolouring.
+
+
+\newpage
+\parthead{9\quad Growth of the parameters}
+
+For total duration $T$ the parameters satisfy
+\[
+ \epsilon=1/(32T),\quad \log M=O(T^{219}),\quad A_0=O(T^{443}),
+ \quad L_0=O(T^{662}).
+\]
+It follows that $\log n=O(T^{219})$ and $\log B=O(T^{663})$.
+Put $K_0=(\log d)^{1/700}$. Since $T=C_0K_0\log K_0$,
+\[
+ T^{663}=O((\log d)^{663/700}(\log\log d)^{663})=o(\log d).
+\]
+Thus $B,\alpha,n,K_0$ are all $d^{o(1)}$, so $d$ exceeds $B$ and
+any fixed multiple of $TB^2$ for all sufficiently large $d$.
+The exponent in (8) has magnitude at least $d^{1-o(1)}$, while
+the logarithm of the dependency bound is $O(n\log d)=d^{o(1)}$.
+The symmetric local lemma therefore applies. The lists have size
+$\lceil d/K_0\rceil$. Taking $d=\Delta$ proves Theorem~1.\done
+
+\parthead{10\quad Scope and consequences}
+Every fixed loopless digraph $H$ without parallel arcs on $r\ge2$ vertices
+is a subdigraph of the bidirected $K_r$. Theorem~1 therefore gives
+the same estimate for all $H$-free digraphs, with exclusion as an ordinary
+subdigraph. It gives a partial bound toward Conjecture 8.1.3 of~\cite{P}.
+The fixed exclusion is important since a bidirected complete graph
+requires one colour per vertex.
+
+For average out-degree $a\to\infty$, at least half of the vertices
+have underlying degree at most $4a$, by summing degrees.
+Apply the theorem with $d=\lceil4a\rceil$ to the induced subgraph and
+take a largest colour class. This gives an induced acyclic set of size
+$\Omega_r(|V|(\log a)^{1/700}/a)$. The bounds here leave open the
+conjectured full logarithmic improvement. The dependence estimates concern
+random inputs only. Finding the deterministic priorities by the fixed point
+argument need not be local or efficient.
+
+\begingroup\small
+\renewcommand{\refname}{\large\color{ink}References}
+\begin{thebibliography}{9}\raggedright\setlength{\itemsep}{2pt}
+\bibitem{E} P.~Erd\H{o}s. Problems and results in number theory and graph theory.
+\emph{Proc. Ninth Manitoba Conference on Numerical Mathematics and Computing} (1979),
+Congr. Numer. 27, 3--21, 1980.
+\bibitem{P} L.~Picasarri-Arrieta.
+\href{https://lucaspicasarri.github.io/phd/manuscript.pdf}{\emph{Digraph colouring}}.
+Ph.D. thesis, Universit\'e C\^ote d'Azur, 2024, p.~203.
+\bibitem{G} G.~Puig i Surroca.
+\href{https://www.ub.edu/comb/koljaknauer/Gil_manuscript.pdf}{\emph{Some topics on digraph colouring}}.
+Ph.D. thesis, Universit\'e Paris Dauphine, 2026, p.~21.
+\bibitem{KP} K.~Kawarabayashi and L.~Picasarri-Arrieta.
+\emph{An analogue of Reed's conjecture for digraphs}.
+\href{https://arxiv.org/abs/2407.05827v5}{arXiv:2407.05827v5}, 2026.
+\bibitem{H} A.~Harutyunyan, C.~McDiarmid and G.~Puig i Surroca.
+\emph{Acyclic sets and colorings in digraphs under restrictions on degrees and cycle lengths}.
+\href{https://arxiv.org/abs/2603.02947}{arXiv:2603.02947}, 2026.
+\bibitem{O} OpenAI.
+\href{https://github.com/openai/math/tree/main/preprints/Correspondence-Coloring-Graphs-with-a-Forbidden-Clique-October-5-2026}{\emph{Correspondence coloring graphs with a forbidden clique}}.
+Preprint, 5 October 2026.
+\end{thebibliography}
+\endgroup
+\newpage
+\parthead{Appendix\quad When only the out-degree is bounded}
+
+Kawarabayashi and Picasarri-Arrieta ask in
+\href{https://arxiv.org/pdf/2407.05827\#page=20}{Problem~8.4}
+whether there is a constant $\epsilon>0$ such that every oriented graph
+of sufficiently large maximum out-degree $d$ satisfies
+$\vec\chi\le(1-\epsilon)d$. See also
+\href{https://arxiv.org/pdf/2507.10266\#page=5}{Problem~10} of
+Harutyunyan, Kawarabayashi, Picasarri-Arrieta and Puig i Surroca.
+The difficulty is that the in-degrees can be arbitrarily large.
+A deterministic reduction to lists gives a stronger conclusion.
+
+\hd{Corollary}
+Fix $r\ge2$. Every digraph $D$ with no bidirected $K_r$ and maximum
+out-degree at most $d$ satisfies, as $d\to\infty$,
+\[
+ \boxed{\quad\vec\chi(D)=O_r\!\left(
+       \frac{d\log\log d}{(\log d)^{1/700}}\right)=o(d).\quad}
+\]
+The same bound holds if only
+$\max_{v}\min\{d^+(v),d^-(v)\}\le d$ is assumed.
+Both statements concern ordinary dicolouring.
+
+\hd{Proof}
+Let $A$ be the directed adjacency matrix, with $A_{uv}=1$ for $u\to v$.
+Since its row sums are at most $d$, the vector
+\[
+ y=\sum_{j=0}^\infty\left(\frac{A^{\mathsf T}}{2d}\right)^j{\bf1}
+ \quad\text{satisfies}\quad
+ y_v\ge1,\qquad \sum_{u\to v}y_u=2d(y_v-1)\le2dy_v .
+\]
+Indeed the matrix in parentheses has induced $1$-norm at most $1/2$.
+Form levels $V_i=\{v:2^i\le y_v<2^{i+1}\}$. Each $v\in V_i$ has
+at most $4d$ in-neighbours in its level. Thus $D[V_i]$ has underlying
+maximum degree at most $5d$. By Theorem~1, for a suitable constant
+$C_r\ge1$, every level is list dicolourable from lists of size
+\[
+ k=\left\lceil C_r d/(\log d)^{1/700}\right\rceil .
+\]
+
+Take $m=\lceil\log_2(4d/k)\rceil$ pairwise disjoint palettes of
+$2k$ colours each, one per residue class modulo $m$. For large $d$
+we have $m\ge1$. Process the nonempty levels in decreasing order of
+index. At $v\in V_i$ start with the palette indexed by $i\bmod m$
+and delete all colours already used by its in-neighbours. A coloured
+in-neighbour $u$ using this palette belongs to a level of index at least
+$i+m$. Hence $y_u\ge2^{m-1}y_v$. There are at most
+$2d/2^{m-1}=4d/2^m\le k$ such in-neighbours. Each remaining list
+therefore has size at least $k$, so we can dicolour the whole level.
+
+Every monochromatic arc between levels goes to a strictly higher
+index. Thus a monochromatic directed cycle would lie in a single
+level, which is impossible. We used $2km$ colours, giving the bound
+since $m=O(\log\log d)$.
+
+For the final assertion, split off all vertices of out-degree at most
+$d$. The others have in-degree at most $d$. Apply the first assertion
+to the two induced digraphs, reversing every arc of the second, and
+use disjoint palettes. Reversal preserves acyclicity.\done
+
+\end{document}
+

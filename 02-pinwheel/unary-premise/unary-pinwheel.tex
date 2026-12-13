@@ -1,0 +1,167 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,mathtools,amssymb,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{143650}
+\definecolor{accent}{HTML}{006A64}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+pdftitle={Pinwheel Packing and Covering are PSPACE-complete with unary periods}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}COMPUTATIONAL COMPLEXITY\quad /\quad SCHEDULING}
+\fancyhead[R]{\small\sffamily\color{ink}12 DECEMBER 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Unary pinwheel problems\quad\textperiodcentered\quad Research draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PS}{\mathsf{PSPACE}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\NP}{\mathsf{NP}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink}Pinwheel Packing and Covering are\\[3pt] PSPACE-complete with unary periods}
+\end{center}
+
+\noindent Given an explicit list of positive integers $a_1,\dots,a_N$, assign one of the $N$ jobs to each slot in $\Z$. In \emph{packing}, every $a_i$ consecutive slots must contain job $i$ at least once. In \emph{covering}, they must contain it at most once. Covering allows a job to remain unused. In either case the decision problem asks whether such an assignment exists. Write $\rho=\sum_i1/a_i$.
+
+\begin{theorem}\label{thm:main}
+Pinwheel Packing and Pinwheel Covering are both $\PS$-complete under polynomial-time many-one reductions with the periods written in unary.
+
+For every fixed $0<\varepsilon<1$, hardness holds even when the following restrictions apply together.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item All but at most $N^\varepsilon$ jobs have the same period.
+\item Every period is between $N-N^\varepsilon$ and $N^{1+\varepsilon}$.
+\item The density is strictly within $N^{-2+\varepsilon}$ of one, below one for packing and above one for covering.
+\end{enumerate}
+\end{theorem}
+
+\noindent Fotakis et al.~\cite{F} proved the binary packing theorem. Table 1 of their preprint identifies unary hardness as open, and page 5 discusses the difficulty of passing to covering. Their proof goes from Periodic 3-SAT to a daily scheduling problem with unavailable hours, then removes the restrictions on hours, then encodes whole days as pinwheel slots. We use their first reduction as stated. We replace the next two reductions.
+
+\paragraph{Why the size of the periods matters.}
+The binary proof synchronizes many hours with a product of distinct primes, and takes days long enough to recover a schedule by a repeated state. Both numbers can be exponential. We replace the global product with local tests. Each hour has three classes of days. A single rigid job links the three classes at that hour. The first two classes carry tests while the third carries the simulated instance. No job needs the product of the primes of all hours.
+
+The second change is a local argument for recovering the boundaries of the days. A product of averaging polynomials forces exact daily frequencies in a short window. Rigid jobs identify the hours on both sides of its center. These two identifications force every position used by the simulated jobs to repeat exactly in the middle. Applying the argument at every center gives one global calendar. This step works with both directions of the gap inequality.
+
+\section{The starting problem}
+Write $[w]=\{1,\ldots,w\}$. In \emph{Daily Scheduling} of width $w$, each job $i$ has an integer period $b_i\ge1$ and integer ascent bound $\delta_i\ge0$. Choose one day residue modulo $b_i$ for that job. It runs exactly once on each day $t\in\Z$ of this residue and on no other day. Its hour $y_i(t)\in[w]$ must satisfy
+\[
+              y_i(t+b_i)-y_i(t)\le\delta_i.
+\]
+Jobs on the same day must use distinct hours. A job with $\delta_i=0$ is \emph{rigid}. In the version \emph{with breaks}, a calendar of period $M$ specifies a set $S_t\subseteq[w]$ of allowed hours on each row $t=0,\ldots,M-1$. Each $b_i$ divides $M$. Saturation means $\sum_i1/b_i=M^{-1}\sum_t |S_t|$, or $\sum_i1/b_i=w$ without breaks.
+
+By Lemma 2.8 and Theorem 3.1 of~\cite{F}, saturated Daily Scheduling with Breaks is $\PS$-hard with polynomial parameters and periods in $\{1,2\}$. For a formula with $m$ clauses their calendar has $M=4(2m+8)$. We can take $M\ge4$ even and $3\nmid M$, as duplicating one clause if needed preserves the formula. Empty formulas can be handled directly. We use no other complexity premise specific to scheduling.
+
+A feasible daily instance has a periodic solution. Indeed, fix the phases, record the current day modulo a common multiple of all periods and the last hour of every job, and repeat a segment between equal states. The common multiple here is used only for existence. In a periodic solution rigid jobs stay at one hour since their hours never increase. Every feasible saturated schedule fills every allowed slot, by counting over a common multiple. We use the Chinese remainder theorem (CRT) in the form that two congruence classes meet exactly when their residues agree modulo the gcd of their moduli.
+
+\section{How to identify every hour locally}
+The calendar construction uses the following jobs. Their identifying property also holds on finite intervals. This is essential for recovering days in Section~\ref{sec:reduce}.
+
+\begin{lemma}[The probes]\label{lem:probe}
+Let the width be $W$ and let $V>W$ be coprime to $3$. Partition $W$ labels $\ell$ into groups $j$ of size one or two. Use mutually coprime integers $R_\ell,q_j>1$, each coprime to $3V$, and distinct primes $\pi_\ell>2$ dividing $R_\ell$. Include the following rigid jobs.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Role & Multiplicity & Day period\\
+\midrule
+Markers & $2\pi_\ell-2$ per label $\ell$ & $3\pi_\ell$\\
+Guards & $W(V-1)$ in total & $3V$\\
+Probes & one per label $\ell$ & $p_\ell=Vq_{j(\ell)}R_\ell$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Suppose these jobs run on their exact phases without collisions, each at a fixed hour. It suffices that this hold on an interval of at least $d^2$ days, where $d$ is at least their largest period. The probes then occupy distinct hours. At the hour of probe $\ell$, two residues modulo $3$ are private to its markers, each leaving one class modulo $\pi_\ell$. The third residue is public and the guards leave one class modulo $V$ there.
+\end{lemma}
+
+\begin{proof}
+Any pairwise collision of the stipulated periodic jobs would appear in at most $d^2$ consecutive days, so one may work with entire residue classes. Call an hour together with a day residue modulo $3$ a cell. Markers from different labels, or a marker and a guard, cannot occupy the same cell by CRT. Each label needs at least two cells because $2\pi_\ell-2>\pi_\ell$, while the guards need at least $W$ cells because $W(V-1)>(W-1)V$. All $3W$ cells are thus assigned. Exactly $W$ classes modulo $V$ in the public cells remain free of guards.
+
+A probe visits every residue modulo $3$ at its hour. Any private cell at that hour must belong to its own label by CRT. Consequently an hour containing a private cell and a probe has only one probe. Since a label has only two private cells, this probe requires a free public class at that hour. At an all-public hour a probe needs the same free $V$-residue in each of three cells. At most two probes can use that residue, since probes from different groups have gcd exactly $V$. Thus at an all-public hour containing probes the number of free classes strictly exceeds the number of probes. There are just $W$ free classes for $W$ probes. Equality forces a different hour with a private cell for each probe and exactly one free public class there. Each such hour must have both private cells of its label. The probe visits both and leaves room for at most $\pi_\ell-1$ markers per cell, forcing equality.
+\end{proof}
+
+\input{compiler.tex}
+
+\section{Recovering a global schedule from short windows}\label{sec:reduce}
+Take the output of Theorem~\ref{thm:compiler}. Use $n$ for the new number of jobs and $(b_i,\delta_i)$ for their new parameters. Put
+\[
+ d=\max_i b_i,\quad \Delta=\max_i\delta_i,\quad
+ F=1+\sum_{i=1}^{n}(b_i-1),\quad
+ U=(nW+1)(d^2+2d+1),\quad H=2U+2F+12.
+\]
+Choose any integer $T>4n(H+2)(\Delta+1)+2W$. This is a polynomial lower bound. We will specify additional polynomial padding at the end.
+
+\subsection{Construction and the forward map}
+The instance has $T-W$ clock jobs of period $T$ and one job for every daily job. Call the latter the payload jobs. Their periods are
+\[
+ a_i=Tb_i+\delta_i\quad\text{for packing},\qquad
+ a_i=Tb_i-\delta_i\quad\text{for covering}.
+\]
+Each exceeds $T/2$. In a daily solution every day is full. Assign the job at hour $y$ of day $t$ to slot $Tt+y-1$ for packing, or to slot $Tt+W-y$ for covering. Put each clock at its own fixed position among the remaining $T-W$ slots. The consecutive gaps of job $i$ are $Tb_i$ plus or minus the change of hour. Thus the required inequality follows from the ascent bound.
+
+Conversely, in any solution the clocks leave at most $W$ payload positions in every $T$ consecutive slots for packing, or at least $W$ for covering. We will prove that the set of all payload positions is invariant under translation by $T$. Neither the identities of the clocks nor any period bound for the whole solution will be needed.
+
+\subsection{Local day boundaries}
+Fix any integer $z$. Examine the interval of slots $[z,z+(H+2)T)$. In covering, each payload job occurs at most twice in each block of length $T$. Packing has at most $W\le n$ payload occurrences per such block. In either case there are at most $2n(H+2)$ payload occurrences. Choose $0\le u<T$ so that no such occurrence is in the first $\Delta$ slots starting at any boundary $z+u+tT$ for $0\le t\le H$. This is possible because each occurrence excludes at most $\Delta$ choices modulo $T$.
+
+Use the $H$ whole days starting at these boundaries for $0\le t<H$. In each consecutive run of $b_i$ whole days, job $i$ occurs at least once for packing and at most once for covering. Indeed, an empty interval of $Tb_i$ slots for packing would require an occurrence in the first $\delta_i$ slots after it. Two occurrences for covering would place the first in the first $\delta_i$ slots of the interval. Both possibilities were excluded by the choice of boundary.
+
+\subsection{Saturation without a common multiple}
+Let $m_i(t)$ count occurrences of job $i$ on day $t$ and put $m=\sum_i m_i$. Let $E$ shift a function one day forward, so $(Em)(t)=m(t+1)$. Consider the polynomials
+\[
+   P_i(X)=1+X+\cdots+X^{b_i-1},\qquad P(X)=\prod_i P_i(X),\qquad P^{(i)}(X)=P(X)/P_i(X).
+\]
+Every coefficient from zero to the degree of each product is positive. For packing, at every start $0\le t\le H-F$ we have
+\[
+ W P(1)\ \ge\ P(E)m(t)
+  =\sum_i P^{(i)}(E)\big(P_i(E)m_i\big)(t)
+  \ \ge\ \sum_i\frac{P(1)}{b_i}=W P(1).
+\]
+The first inequality uses the clocks, the second uses the local day boundaries and the last equality uses saturation. Both inequalities reverse for covering. Equality and positivity imply $m(t)=W$ on every day and $P_i(E)m_i(t)=1$ for every full $b_i$-day window. To see the latter explicitly, the starts tested for job $i$ at a given $t$ run from $t$ to $t+F-b_i$, covering all starts from $0$ to $H-b_i$ as $t$ varies. Hence each job has a single exact day phase throughout the interval.
+
+\subsection{Why the positions cannot drift}
+List the payload offsets on day $t$ as $x_{t,1}<\cdots<x_{t,W}$. For packing,
+$x_{t+1,r}\ge x_{t,r}$ for each $r$. Otherwise the $T$ slots starting at offset $x_{t,r}$ would have $W-r+1$ payload jobs on the first day and at least $r$ on the second. For covering $x_{t+1,r}\le x_{t,r}$, since otherwise the $T$ slots starting just after offset $x_{t,r}$ would have at most $(W-r)+(r-1)$ payload jobs.
+
+In packing a rigid job cannot increase its offset between visits $b_i$ days apart, so its rank cannot increase either. In covering the same argument reverses both inequalities. Thus throughout the interval each rigid job changes rank at most $W-1$ times.
+
+Partition the first $U$ days into $nW+1$ blocks of length $d^2+2d+1$. Mark the block containing the later visit of each change of rank of a rigid job. Some block is unmarked. Do the same for the last $U$ days. In each selected block all rigid jobs have fixed ranks and exact phases. By Lemma~\ref{lem:probe} the probes occupy a permutation of the ranks in each block. Each probe changes rank monotonically between the blocks, and the sum of the probe ranks is identical in the two permutations. Thus each probe has exactly the same rank in the two blocks and in between.
+
+For each $r$ take one visit of the probe of that rank in each block. The offset of rank $r$ changes monotonically in one direction, and the offset of this probe changes monotonically in the other. They agree at both visits, so the rank's offset is constant between them. This applies to every rank, and all offsets are constant throughout the middle days $U,\dots,H-U-1$.
+
+Let $p(s)$ be the indicator that slot $s$ is a payload slot. To prove $p(s)=p(s+T)$ for an arbitrary $s$, use the preceding argument with $z=s-(U+2)T$. Whatever $u$ was chosen, $s$ and $s+T$ fall on consecutive middle days at the same offset. Consequently $p$ is globally $T$-periodic with precisely $W$ ones per period.
+
+\subsection{Reading the infinite schedule}
+We can now use one boundary for all time. Each of the $W$ occupied residues excludes at most $\Delta$ boundary choices, and $W\Delta<T$. Choose a boundary avoiding payloads in its first $\Delta$ slots, modulo $T$. The window and polynomial arguments apply everywhere, giving one phase per job on the entire integer line. The offsets $x_1<\cdots<x_W$ are the same on every day.
+
+Assign rank $r$ to hour $r$ in packing and to hour $W+1-r$ in covering. For visits of job $i$ at ranks $r,r'$ exactly $b_i$ days apart, packing gives $x_{r'}-x_r\le\delta_i$, while covering gives $x_r-x_{r'}\le\delta_i$. Distinct integer offsets differ by at least their rank distance. In either case a positive hour increase is at most $\delta_i$. This constructs the required daily schedule and proves the converse.
+
+\section{Bounds and conclusion}
+Let $N=T-W+n$ be the output size in jobs, so $T\le N\le 2T$. We have
+\[
+ \rho-1=\sum_i\left(\frac1{Tb_i\pm\delta_i}-\frac1{Tb_i}\right),
+ \qquad 0<|\rho-1|\le\frac{2n\Delta}{T^2}.
+\]
+Strictness follows from the timer's positive ascent bound. The sign is negative for packing and positive for covering. Choose $T$ also larger than
+$(10(n+1)(d+1)(\Delta+1))^k$ for an integer constant $k>1/\varepsilon$.
+Then $8n\Delta<N^\varepsilon$, $n+\Delta<N^\varepsilon$ and $d+1<N^\varepsilon$. Thus all periods belong to $[T-\Delta,Td+\Delta]\subseteq[N-N^\varepsilon,N^{1+\varepsilon}]$, the number of exceptions to period $T$ is at most $N^\varepsilon$, and $|\rho-1|<N^{-2+\varepsilon}$. Taking the least integer satisfying the two polynomial lower bounds keeps the entire unary output polynomial in the original instance.
+
+For membership in $\PS$, keep one counter per job recording the time since its last use, capped at its period. In packing reject any transition missing a deadline, and in covering forbid each use before its rest interval expires. A feasible bi-infinite word exists exactly when the resulting finite directed state graph contains a cycle. A cycle can be guessed using a starting state, a current state and a step counter bounded by the product of the numbers of counter values. This takes polynomial space. Savitch's theorem gives deterministic polynomial space, completing Theorem~\ref{thm:main}.
+
+\paragraph{Scope.} The argument is a proof proposal. It uses the first reduction of the November preprint~\cite{F} as an external theorem. The large polynomial exponents in the construction concern worst-case complexity and make literal expansion of the reduction impractical.
+
+\begin{thebibliography}{9}
+\bibitem{F} D. Fotakis, S. Kanellopoulos, G. Mitropoulos, A. Pagourtzis, C. Papadimitriou, C. Pergaminelis and T. Tolias.
+\emph{Pinwheel Scheduling is PSPACE-Complete}.
+\href{https://arxiv.org/abs/2611.34869v1}{arXiv:2611.34869v1}, November 2026.
+\end{thebibliography}
+\end{document}

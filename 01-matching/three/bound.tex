@@ -1,0 +1,262 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{143650}
+\definecolor{accent}{HTML}{006A64}
+\usepackage[colorlinks=true,allcolors=accent,pdftitle={A uniform bound for families with no three disjoint members}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}EXTREMAL COMBINATORICS\quad /\quad MATCHINGS}
+\fancyhead[R]{\small\sffamily\color{ink}12 DECEMBER 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}A uniform bound for matching number two\quad\textperiodcentered\quad Research draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\hd}[1]{\par\vspace{4pt}{\large\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\tagl}[1]{{\bfseries\color{accent}#1.}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\Ss}{\mathcal S}
+\newcommand{\mean}[1]{\langle #1\rangle}
+\newcommand{\done}{\hfill$\square$}
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+{\LARGE\bfseries\color{ink}A uniform density bound for families\\[3pt] with no three disjoint members\par}
+\vspace{6pt}
+\tagl{Theorem} Let $r\ge1$ and $n\ge 3r+1$. If $\F\subseteq\binom{[n]}r$
+contains no three pairwise disjoint members, then
+\[
+ \boxed{\displaystyle |\F|<\frac{19}{30}\binom nr.}
+\]
+
+At $n=3r$ the optimal proportion is $2/3$, by averaging over partitions
+and taking all sets avoiding one point. One extra point gives a uniform drop
+of at least $1/30$. Martin and Patk\'os~\cite{MP} proved that a positive drop persists as $r$ grows. Here the bound is explicit for every $r$. The Erd\H os Matching Conjecture~\cite{E} predicts the sharper
+bound $\binom nr-\binom{n-2}r$ for $n\ge 3r+1$, with limiting proportion $5/9$
+at $n=3r+1$. The theorem leaves a gap to this prediction.
+
+The proof uses the spectrum of the disjointness operator. Near density $2/3$,
+the complement indicator would have to be well approximated by its linear
+part. Omitting any one point bounds the positive coefficients of that linear
+part. A cubic test, with a sixth-moment correction, then contradicts the
+spectral bound. The final polynomial comparisons are specified here in full
+and also checked with exact rational arithmetic in \texttt{verify.py}.
+
+\hd{1\quad Counting on a random disjoint triple}
+By averaging over subsets of size $3r+1$ it suffices to take $n=3r+1$.
+Assume $\F$ is left-shifted. To achieve this, for $i<j$ move $j$ to $i$ in
+each set containing $j$ but missing $i$ if its replacement is absent.
+This preserves size. A new disjoint triple uses only one new set. Restoring
+that set works unless another set uses $j$. In this case its replacement using
+$i$ was already present, restoring a disjoint triple as well. Iteration
+terminates by decreasing the sum of the entries. For $r=1$ there are at most
+two members. For $r=2$ at least one of $\{1,6\},\{2,5\},\{3,4\}$ is absent,
+giving respectively at most $10,9,11$ members by shifting. Hence take $r\ge3$.
+
+Write $g=1-1_{\F}$ and $x=\mathbb E g$ on a uniform $r$-set. Draw an ordered
+uniform disjoint triple $(A,B,C)$. Put $S=g(A)+g(B)+g(C)$ and
+$\delta=\mathbb E[g(A)g(B)]$. Since $S\ge1$, we have $x\ge1/3$ and
+\[
+ 1-3x+3\delta=\mathbb E[g(A)g(B)g(C)]\le x\delta.
+\]
+Indeed, $g(A)$ increases in the ordered entries of $A$. The conditional
+expectation of $g(B)g(C)$ decreases, by using the same random ranks in
+the complement, whose ordered entries decrease. The sorted entries of $A$
+are positively associated. To see this, generate successive entries by
+inverse distribution functions using independent uniforms. Increasing
+the preceding entry conditions the next minimum to exceed a larger cutoff,
+so all entries are nondecreasing in these uniforms. Association now follows
+by iterating the one-variable covariance inequality.
+
+Consequently,
+\[
+ \frac{\operatorname{Var} S}{3}=x+2\delta-3x^2\le
+ M(x):=(x-1/3)\left(\frac6{3-x}-3x\right).
+ \tag{1}
+\]
+
+\newpage
+\hd{2\quad Spectral energy and the linear part}
+Suppose for a contradiction that $x\le X:=11/30$. All decimals below are
+exact rationals. On $1/3\le x\le X$ we have
+$M'(x)=1-6x+16/(3-x)^2\ge1.05$ and $M(x)\le M(X)<.0393$.
+
+Let $V_j$ be the space of polynomials of degree at most $j$ in the membership
+indicators $I_i=1_{i\in A}$, restricted to the $r$-sets. Let $g_j$ be the
+projection of $g$ onto $V_j\ominus V_{j-1}$, taking $V_{-1}=0$, with squared
+norm $W_j=\mathbb E g_j^2$. The operator $Tf(A)=\mathbb E[f(B)\mid A]$ is
+self-adjoint and acts on this difference space by
+\[
+ \lambda_j=(-1)^j\frac{(r)_j}{(n-r)_j},
+\]
+using falling factorials. In fact, $T$ takes $\prod_{i\in J}I_i$ for $|J|=j$
+to $\frac{(r)_j}{(n-r)_j}\prod_{i\in J}(1-I_i)$. The scalar action modulo
+$V_{j-1}$ therefore gives the stated action by self-adjointness.
+
+Put $w=W_1$ and $\eta=\sum_{j\ge2} W_j=x(1-x)-w$. By (1),
+\[
+ \sum_{j\ge1} (1+2\lambda_j)W_j\le M(x).
+\]
+The coefficients are $1/(2r+1)$ for $j=1$, $3/2-3/(4r+2)$ for $j=2$ and
+at least $3/4$ thereafter. Thus $\eta\le4M(x)/3$ and
+$w\ge x(1-x)-4M(x)/3\ge X(1-X)-4M(X)/3>.424^2$.
+In particular $w>3W_2/2$, giving
+\[
+ \frac32 W_2+\frac34\sum_{j\ge3}W_j\le M(x).
+ \tag{2}
+\]
+
+\tagl{Coefficient bounds from omitting a point}
+Write $g_1=\sum_i c_i I_i$ with $\sum_i c_i=0$. By projection the
+conditional expectations of $g$ given $i\notin A$ and $i\in A$ are respectively
+$x-c_i/3$ and $x+(2r+1)c_i/(3r)$. The former is at least $1/3$, since the
+remaining $3r$ points can be partitioned uniformly into three $r$-sets.
+The latter is nonnegative. Hence
+\[
+ -\frac{3r x}{2r+1}\le c_i\le3(x-1/3).
+\]
+
+Let $s=r(n-r)/(n(n-1))=(2r+1)/(3(3r+1))$, $q=\sqrt w$ and
+$z_i=c_i\sqrt s/q$. Since $w=s\sum_i c_i^2$, the power sums
+$p_j=\sum_i z_i^j$ satisfy $p_1=0$ and $p_2=1$. We use
+\[
+ Y=\frac{g_1}{q}=\frac1{\sqrt s}\sum_i z_i I_i,\qquad
+ 2.07\le s^{-1/2}\le 2.13,\qquad -.63\le z_i\le.12.
+\]
+The last two bounds follow from $2/9<s\le7/30$ and $q>.424$. Averaging
+over the $z_i$ with weights $z_i^2$, including the inequality
+$(z_i+.63)(.12-z_i)\ge0$, gives
+\[
+ -.63\le p_3\le.12,\quad
+ 0\le p_4\le .0756-.51p_3,\quad
+ p_5\le.12p_4,\quad
+ 0\le p_6\le.40p_4.
+ \tag{3}
+\]
+
+\newpage
+\hd{3\quad The cubic test}
+Write $m_j=\mathbb E Y^j$, so $m_1=0$ and $m_2=1$. The moment formulas
+of Section 4 give $|m_3|\le1.04|p_3|$, with the same sign, and $m_4\le3$.
+Let
+\[
+ \begin{gathered}
+ P(y)=(y-5/4)^2(1-y/2),\qquad
+ a=\mathbb E P(Y)=61/16-m_3/2,\\
+ b=\mathbb E[YP(Y)]=-105/32+9m_3/4-m_4/2.
+ \end{gathered}
+\]
+Here $b<0$ and $a+.27b>0$. We have $P(y)\ge-y^6/400$ for all $y$.
+Only $y>2$ needs checking. For $y=3+t$ and $y=(2+3t)/(1+t)$ with
+$t\ge0$, the polynomial $400P(y)+y^6$, after clearing denominators,
+has nonnegative coefficients. Therefore
+\[
+ 0\le \mathbb E[gP(Y)]+m_6/400
+ =xa+qb+\sum_{j\ge2}\mathbb E[g_jP(Y)]+m_6/400.
+ \tag{4}
+\]
+
+\tagl{Bounding the constant and linear terms}
+By concavity or squaring, $\sqrt{x(1-x)}\ge .48-.27(X-x)$ throughout
+our interval. Also $1/(\sqrt{x(1-x)}+q)<1.118$. Consequently
+\[
+ q\ge .48-.27(X-x)-1.118\eta,\qquad
+ xa+qb\le Xa+.48b+L\eta,
+\]
+where the following choices all satisfy $L\ge-1.118b$ by the moment bounds.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Range of $p_3$ & $[0,.12]$ & $[-.30,0]$ & $[-.63,-.30]$\\
+\midrule
+$L$ & $5.45$ & $6.25$ & $7$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\tagl{Bounding the remaining levels}
+Fix $T_0=25/2$, $u=1/(4(1.5T_0-L))$ and $v=1/(4(.75T_0-L))$.
+Let $P_j$ denote the level-$j$ orthogonal projection of $P(Y)$.
+Completing squares and applying (2) gives
+\[
+ L\eta+\sum_{j\ge2}\mathbb E[g_jP(Y)]
+ \le T_0M(X)+u\|P_2\|^2+v\sum_{j\ge3}\|P_j\|^2.
+\]
+As $v>u$, the last two terms are bounded above by
+$u\mathbb E[(P-H)^2]+(v-u)\mathbb E[(P-J)^2]$ for any linear $H$ and
+quadratic $J$ in $Y$. Take
+\[
+ H(y)=3.77-4.59y,\qquad J(y)=1.64-4.76y+2.13y^2.
+\]
+Combining these estimates in (4) shows that $\mathbb E Q(Y)\ge0$ for
+\[
+ Q(y)=(X+.48y)P(y)+T_0M(X)+u(P(y)-H(y))^2
+      +(v-u)(P(y)-J(y))^2+y^6/400.
+ \tag{5}
+\]
+We show next that this is impossible.
+
+\newpage
+\hd{4\quad Exact moment calculation and certificate}
+Write $U=2r+1$, $V=3(3r+1)$, $B=3r-1$, $C=3r-2$, $D=3r-4$,
+$N=BCDU^2$ and $S_0=s^{-1/2}$. The moments satisfy
+\[
+\begin{array}{ll}
+ N m_3=S_0 A_3 p_3,& N m_4=B_0-B_4 p_4,\\[2pt]
+ N m_5=S_0(C_3 p_3-C_5 p_5),&
+ N m_6=D_0+D_3 p_3^2-D_4 p_4+D_6 p_6 ,
+\end{array}
+\]
+where
+\[
+\begin{aligned}
+ A_3&=(r+1)CDU^2,\\
+ B_0&=6r(r-1)DUV,& B_4&=(3r^2-3r-2)DUV,\\
+ C_3&=20r(r+1)DUV/3,& C_5&=(r+1)(5r+2)DUV,\\
+ D_0&=10r(r-2)(2r-1)V^2,& D_3&=20r(r^2-r+4)V^2/3,\\
+ D_4&=30r^2(r-3)V^2,& D_6&=(7r^3-43r^2-38r-8)V^2.
+\end{aligned}
+\]
+To derive the formulas, expand $(\sum_i z_iI_i)^j$. For each partition of
+the $j$ factors into $k$ nonempty blocks of equal indices, multiply
+$(r)_k/(n)_k$ by the sum over distinct indices of the product of their
+$z$-powers. For exponents $(a,b_1,\ldots,b_{k-1})$, that sum is $p_a$
+times the distinct-index sum for $(b_i)$ minus the sum over choices of $i$
+of the same expression for $(b_i)$ with $b_i$ increased by $a$.
+This subtracts the forbidden collisions. Use $p_1=0,p_2=1$ and divide by
+$s^{j/2}$. The inequalities $B_4>0$, $B_0\le3N$ and
+$(r+1)^2 V\le1.04^2 B^2 U$ follow by expanding in $r-3$, proving the
+bounds used in Section 3.
+
+\tagl{The last sign check}
+Write $Q(y)=\sum_{j=0}^6 q_jy^j$. In all three cases of (5),
+$q_5<0$ and $q_6>0$. Thus $N\mathbb E Q(Y)$ is bounded above by
+\[
+\begin{aligned}
+ &(q_0+q_2)N+q_3 S_0 A_3 h+q_4(B_0-B_4 k)\\
+ &\quad+q_5 S_0(C_3 h-.12 C_5 k)
+       +q_6(D_0+D_3 h^2-D_4 k+D_6 e k)
+\end{aligned}
+\]
+for $h=p_3$, $k=p_4$ and some $0\le e\le.40$, by (3).
+This is affine separately in $S_0,e,k$. Take $S_0\in\{2.07,2.13\}$,
+$e\in\{0,.40\}$ and $k\in\{0,.0756-.51h\}$.
+For each such choice the expression is convex in $h$, so take either endpoint
+of the relevant interval in Section 3. The $3\cdot2^4=48$ resulting polynomials
+in $r-3$ have negative constant term and no positive coefficient.
+The included script verifies these signs, the moment identities and the
+auxiliary inequalities by arithmetic on rational polynomial coefficients.
+This contradicts (5) and proves the theorem.\done
+
+\begingroup\small
+\renewcommand{\refname}{\large\color{ink}Reference}
+\begin{thebibliography}{9}
+\bibitem{E} P. Erd\H os. \emph{A problem on independent $r$-tuples}.
+Ann. Univ. Sci. Budapest. E\"otv\"os Sect. Math. 8 (1965), 93--96.
+\bibitem{MP} R. R. Martin and B. Patk\'os. \emph{A note on the Erd\H os Matching Conjecture}.
+\href{https://arxiv.org/abs/2404.12971}{arXiv:2404.12971} (2024).
+\end{thebibliography}
+\endgroup
+\end{document}

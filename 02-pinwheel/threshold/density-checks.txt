@@ -1,0 +1,7 @@
+Calendar count 29
+Nodes certified by a calendar 224
+Maximum branch cutoff 1806
+Maximum prefix size 6
+Tight cases 9 of 9
+Terminal cases 3
+All certificate checks passed.

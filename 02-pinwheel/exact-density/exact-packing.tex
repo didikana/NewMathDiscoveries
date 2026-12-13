@@ -1,0 +1,371 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{143650}
+\definecolor{accent}{HTML}{006A64}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+pdftitle={Exact density in Pinwheel Scheduling}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}COMPUTATIONAL COMPLEXITY\quad / \quad SCHEDULING}
+\fancyhead[R]{\small\sffamily\color{ink}12 DECEMBER 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Exact density in Pinwheel Scheduling\quad\textperiodcentered\quad Research draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\hd}[1]{\par\vspace{4pt}{\large\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\subh}[1]{{\bfseries\color{accent}#1.}}
+\newcommand{\PS}{\textsf{PSPACE}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\done}{\hfill$\square$}
+\linespread{1.035}
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+{\LARGE\bfseries\color{ink}Exact density in Pinwheel Scheduling\par}
+\vspace{4pt}
+A pinwheel instance is a nonempty explicit list \(A=(a_1,\dots,a_n)\) of positive
+integers. Unless specified otherwise, deadlines are written in binary. Its density is \(\rho(A)=\sum_i1/a_i\). A schedule chooses one
+task per integer time slot, with task \(i\) appearing in every \(a_i\) consecutive
+slots. This problem is also called Pinwheel Packing.
+
+\subh{Theorem 1} For every fixed rational \(c\) in the interval
+\[
+ \boxed{\quad
+ \gamma<c<1,\qquad
+ \gamma=\frac7{12}+\sum_{j=0}^\infty\frac1{8\cdot 2^j-1}
+ =0.856695152415291\ldots,\quad}
+\]
+Pinwheel Scheduling with density \emph{exactly} \(c\) is \PS-complete.
+In fact, given any \(A\) and any such rational \(c\), one can construct an
+equivalent instance of density \(c\) in polynomial time in the combined
+binary input length. Both yes and no instances attain the prescribed density.
+
+\subh{Theorem 2} At each fixed rational density \(c\) in the same interval,
+Pinwheel Scheduling is \PS-complete even with deadlines written in unary.
+The density transformation for unary input is proved in Section~6.
+This complexity conclusion uses the unrestricted unary theorem from the
+companion draft~\cite{U}.
+
+\subh{Context and dependencies} Fotakis et al.~\cite[Thms.~1.1 and 1.3]{F}
+prove binary hardness for the unrestricted problem and for intervals just
+below one. Eriksson~\cite{E} uses \((3,4,7,10)\) to reach intervals just below
+\(1493/1680=0.88869\ldots\). Here we analyse the uneven spacings left by
+\((3,4)\) and use exact rational arithmetic to prescribe a single density.
+The transformations are self-contained for fixed \(c\). The uniform time
+bound uses Borwein~\cite{B}. Hardness uses~\cite{F} for binary input and
+the companion draft~\cite{U} for unary input. The latter in turn uses
+the reduction to Daily Scheduling with Breaks in~\cite{F}.
+We make no claim that \(\gamma\) is optimal.
+\hd{1\quad How to change deadlines without changing feasibility}
+\subh{Dilation} For any integer \(b\ge2\), add \(b-1\) new tasks of deadline
+\(b\), and independently change each old deadline \(a\) to any integer in
+\[
+                         [ba,b(a+1)).
+\]
+This preserves feasibility. Place the old schedule every \(b\)-th slot, and
+use each intervening slot for a different new task in a fixed order.
+Conversely, any \(b\) consecutive slots contain at most one old task,
+so any two old occurrences are separated by at least \(b\) slots. Delete the new tasks.
+If successive appearances of an old task are then \(d\) places apart,
+they were at least \(bd\) slots apart before deletion, forcing \(d\le a\).
+Every old task occurs infinitely often in both directions.
+
+\subh{Composition} If successive dilations have product \(P\), the final
+deadline of an original task can be chosen anywhere in
+\([Pa,P(a+1))\cap\mathbb Z\). Indeed, consecutive integer choices give adjacent
+intervals at the next step. Each task introduced in a dilation has the same
+freedom using the product of the factors \emph{after} its introduction. All
+choices are independent. We will first approximate the prescribed density
+using the free slots of a short list. Factors of thirty then remove the entire rational error.
+
+\newpage
+\hd{2\quad Using the free slots of two tasks}
+A slot unoccupied by the tasks currently under consideration is called
+\emph{free}. Number consecutive free slots in increasing order. We first
+describe how far apart they must be, then construct a schedule that meets
+this constraint with less than one slot of error.
+
+\subh{The pair \(G=(3,4)\)} Write \(A,B\) for these two tasks and \(*\)
+for a free slot. Two adjacent free slots would force \(A**A\), which
+misses \(B\). A pair two slots apart has the form \(*A*\), which forces
+\(B*A*B\), then \(AB*A*BA\). Consequently two successive gaps cannot
+both equal two, and the pattern \(2,3,2\) is impossible. In fact, starting
+the first pair at 0 forces \(A\) at 4, while a second pair starting
+at 5 would force \(B\) there.
+
+Hence one, two and three successive gaps total at least \(2,5,8\),
+respectively. Grouping gaps in threes proves a lower bound of
+\(\lfloor 8m/3\rfloor\) on the span of any \(m\) successive gaps.
+Repeating \(*A*BA*AB\) attains the free positions
+\(t_i=\lfloor8i/3\rfloor\), \(i\in\mathbb Z\).
+
+\subh{Adding tasks} Choose either \(G\), with \(g=8/3\) and
+\(p=\rho(G)=7/12\), or the empty list with \(g=1\) and \(p=0\).
+Starting from that list, append \(s\) tasks one by one. At step
+\(j=0,\ldots,s-1\), put \(h_j=g2^j\) and choose any integer deadline
+\[
+ a_j=\lceil2h_j\rceil\ \le\ d_j\ \le\ b_j=3h_j-1 .
+\]
+After \(j\) steps, any \(m\) successive free gaps span at least
+\(\lfloor m h_j\rfloor\), and one can attain the free positions
+\(\lfloor i h_j\rfloor\). Indeed this holds initially. The next task must
+occur at least once in every two free positions, since three gaps span at
+least \(3h_j>d_j\). Thus \(m\) new gaps span at least
+\(\lfloor 2m h_j\rfloor\). Conversely, use every odd-indexed free position
+for the new task. Its gaps are at most \(\lceil 2h_j\rceil\), and the even
+positions give the claimed free sequence at step \(j+1\).
+
+\subh{Inserting an instance} Each deadline \(a\) of an arbitrary instance
+can now be replaced by \(\lceil h_s a\rceil\) and appended to these tasks.
+Use the attained free sequence for the forward implication. For the reverse,
+delete the initial list and all \(s\) added tasks. A gap of at least \(a+1\)
+in the remaining schedule would have spanned at least
+\(\lfloor h_s(a+1)\rfloor>\lceil h_s a\rceil\) original slots for \(g=8/3\).
+For \(g=1\) the same inequality holds by integrality. This proves equivalence.
+
+\subh{Choosing the pair} Use \(G\) if \(c\le22/25\), otherwise the empty list.
+In both cases
+\[
+ p+\sum_{j\ge0}1/b_j<c<p+\sum_{j\ge0}1/a_j .
+\]
+For \(G\), the first endpoint is \(\gamma\), and the second is at least
+\(7/12+1/6+1/11+1/22>22/25\). For the empty list the second endpoint
+is one. The first is below \(22/25\) by summing through \(j=7\) and
+bounding the tail by \(\sum_{j\ge8}2^{-j-1}\).
+
+\newpage
+\hd{3\quad Reducing the error to a rational digit problem}
+Set \(B=30\). First dilate by 31, choosing old deadlines
+\(31a+e\equiv1\pmod{30}\) with \(0\le e<30\), and introduce 30 tasks
+of deadline 31. Denote the result by \(A'\) and set \(\delta=1-\rho(A')\).
+Its reduced denominator is coprime to \(B\). Next dilate by \(B\) a total
+of \(r+4\) times. Only tasks introduced in the first \(r\) of these
+dilations will undergo adjustments. Then insert this instance into the
+free slots of Section~2. All deadlines just before insertion will be
+multiples of three, so multiplication by \(h_s=g2^s\) is exact.
+
+\subh{Choosing the powers of two} Write
+\[
+ y=1-g(c-p),\quad f_j(d)=2^{-j-1}-g/d,\quad
+ m_j=f_j(a_j),\quad M_j=f_j(b_j).
+\]
+By Section~2, \(\sum_{j\ge0}m_j<y<\sum_{j\ge0}M_j\).
+Take the first \(s\ge30\) satisfying
+\[
+ \sum_{j<s}m_j< z:= y-\frac{1}{128 B^4 2^s}<\sum_{j<s}M_j .
+\]
+Begin with \(z-\sum_{j<s}m_j\). In increasing order of \(j\) subtract
+the largest \(f_j(d_j)-m_j\) that fits in the remainder.
+
+Some choice is below its maximum. After any such choice the remainder is
+less than \(g/[a_j(a_j+1)]\), the largest possible step in \(f_j\).
+This is at most \(M_{j+1}-m_{j+1}\) whenever \(u=g2^{j+1}\ge8\), since
+\[
+ \frac1{u(u+1)}
+ \ \le\ \frac1{2u+1}-\frac1{3u-1}
+ \ \le\ \frac1{a_{j+1}}-\frac1{b_{j+1}} .
+\]
+The first inequality reduces to \(u^3-7u^2-3u+1\ge0\).
+For \(g=8/3,\ j=0\) the step is \(4/63<32/495=M_1-m_1\).
+For \(g=1\), index zero has just one choice. A nonmaximal choice at
+\(j=1\) followed by a maximal one at \(j=2\) leaves less than
+\(1/20-3/88=7/440<M_3-m_3\).
+Thus the last choice is below its maximum. The final error is less than
+\(4^{-s}\), so
+\[
+ q=B^4 2^s\left(y-\sum_{j<s} f_j(d_j)\right)
+ \quad\text{satisfies}\quad
+ 1/128\le q<1/128+B^4 2^{-s}<9/1024.
+\]
+
+\subh{The exact equation} Number the adjustable layers from newest to oldest
+by \(i=1,\ldots,r\). Each of their 29 tasks has deadline \(\lambda B^{4+i}\)
+before insertion, for \(1\le\lambda<31/30\) giving an integer multiple of three.
+Write \(E_i\) for the sum of \(1-1/\lambda\) at layer \(i\).
+An exact dilation divides the deficit \(1-\rho\) by its factor. Adjusting
+a deadline \(B^{4+i}\) increases the deficit by \((1-1/\lambda)/B^{4+i}\).
+After insertion the normalized deficit \(1-g(\rho_{\rm final}-p)\) is therefore
+\(\sum_{j<s} f_j(d_j)+(\delta+\sum_i B^{r-i} E_i)/(2^s B^{4+r})\).
+To make it equal to \(y\) it remains to arrange
+\[
+              \sum_{i=1}^r B^{r-i} E_i = X:= B^r q-\delta .
+\]
+
+\newpage
+\hd{4\quad Hitting the prescribed density exactly}
+At each layer we reserve 11 tasks to clear the fractional part of \(X\) and
+18 to supply ordinary base-30 digits. Unused adjustments mean \(\lambda=1\).
+
+\subh{Parameters} Write the reduced denominator of \(q\) as \(D_0D_1\), with
+all prime factors of \(D_0\) in \(\{2,3,5\}\) and \(\gcd(D_1,B)=1\).
+Let \(D\) be \(D_1\) times the reduced denominator of \(\delta\).
+Take the least \(k\ge4\) for which there is an integer
+\[
+ M=D(1+30v),\qquad v\ge0,\qquad
+               \frac{B^k}{80}\le M<\frac{31B^k}{30\cdot81}.
+\]
+The interval length grows as a positive constant times \(B^k\), and the
+progression has spacing \(30D\). Choose the least \(r\ge2k\) satisfying
+\(D_0\mid B^r\) and \(2000|\delta|<B^r\). Then \(MX\) is integral and
+\(C=B^k/(80\cdot81)\) is an integer coprime to \(M\).
+
+\subh{Clearing the fractional part} For \(i\ge k\), set \(\ell=r-i\).
+Of the first 11 tasks choose \(h_\ell\in\{9,10,11\}\) and
+\(0\le j_\ell\le h_\ell\). Give \(j_\ell\) of them ratio \(80M/B^k\)
+and the other \(h_\ell-j_\ell\) ratio \(81M/B^k\). Both are in the
+permitted interval and yield multiples of three since \(4+i-k\ge4\). The layer contribution
+before multiplication by \(B^\ell\) is
+\[
+ h_\ell-(805+x_\ell)C/M,\qquad
+ x_\ell=80(h_\ell-10)+j_\ell-5 .
+\]
+The possible digits \(x_\ell\) comprise all integers in
+\([-85,-76]\cup[-5,5]\cup[75,86]\). They cover all residues modulo 30.
+Let \(W\) denote the total contribution of these adjustments,
+including their weights \(B^\ell\). For \(X-W\) to be integral, it suffices to arrange
+\[
+ \sum_{\ell=0}^{r-k} x_\ell B^\ell
+ \equiv -MX\,C^{-1}-805\sum_{\ell=0}^{r-k} B^\ell \pmod M .
+\]
+Start with the residue \(N\in[0,M)\) on the right. Repeatedly choose an
+allowed digit \(x_\ell\equiv N\pmod B\) and replace \(N\) by
+\((N-x_\ell)/B\). After \(k\) steps its absolute value is at most
+\(M/B^k+86/29<3\). Use this integer as the next digit, then pad with
+zero digits. There are enough positions since \(r\ge2k\). For \(i<k\)
+leave all 11 ratios at one.
+
+\subh{Ordinary digits} Each adjustment contributes less than \(1/31\)
+before weighting, so
+\(0\le W\le(11/31)\sum_{\ell=0}^{r-k} B^\ell<B^{r-k}\).
+The bounds on \(q,\delta,W\) imply
+\[
+ 0<1/128-1/2000-B^{-4}<\frac{X-W}{B^r}
+ <9/1024+1/2000<1/82 .
+\]
+Consequently \(Y=82(X-W)\) is an integer in \([0,B^r)\).
+Use the remaining 18 tasks at layer \(i\) for the digit of \(Y\)
+at position \(r-i\). Ratios \(1,82/81,82/80\) give contributions
+\(0,1/82,2/82\) and give legal multiples of three since
+\(80,81\mid B^4\) and \(i\ge1\). Every digit \(0,\ldots,29\) is a sum of 18 integers
+in \(\{0,1,2\}\). These tasks contribute exactly \(Y/82=X-W\), as required.
+
+\newpage
+\hd{5\quad Complexity and scope}
+\subh{Time bound for fixed density} For fixed \(c\), all the dyadic choices
+and \(q\) are constants. The denominator of \(\delta\) divides the product
+of the deadlines of \(A'\), which has polynomial bit length. Thus
+\(k=O(1+\log D)\), and the lower endpoint of the interval for \(M\)
+determines the first admissible progression member by ceiling division.
+The search for \(r\) also takes polynomial time, as \(|\delta|\le n+31\).
+The signed digits can be found by the Euclidean algorithm and the
+successive divisions on page~4. The number of output tasks is
+\(n+30+29(r+4)+s+|G'|\), with \(G'=G\) for \(g=8/3\) and \(G'=\varnothing\)
+otherwise. All deadlines have polynomial bit length.
+
+\subh{Uniformity in the target} Suppose the rational \(c\) is given with
+\(L\) bits. For \(g=1\) the distance from \(c\) to the lower endpoint
+\(p+\sum_{j\ge0}1/b_j\) is bounded below by a positive constant
+because we use this case only for \(c>22/25\).
+For \(g=8/3\) this endpoint is
+\[
+ \gamma=\frac7{12}+\frac17
+          +\frac18\sum_{j=1}^{\infty}\frac1{2^j-1/8}.
+\]
+Borwein~\cite{B} proved that the displayed series is irrational and is
+not a Liouville number. Hence \(c-\gamma\ge 2^{-O(L+1)}\) for \(c>\gamma\).
+Indeed, a closer approximation with unbounded ratio of precision to
+bit length would, after the fixed rational affine change, contradict the
+finite irrationality exponent of the series. At the upper endpoint the margin is bounded below by a positive constant for \(g=8/3\), and for \(g=1\) it is the positive rational \(1-c\ge2^{-O(L+1)}\).
+
+The two strict inequalities defining \(s\) therefore hold for some
+\(s=O(L+1)\), since the omitted tail of the \(M_j\) is at most \(2^{-s}\).
+The search uses only rational arithmetic and needs no bound on the
+irrationality exponent as input. Binary search gives each \(d_j\).
+The denominator of \(q\) has \(O(L+s^2+1)\) bits by multiplying the
+denominators in its definition. The remaining steps retain polynomial time.
+
+\subh{Conclusion} The dilations and free-slot insertions preserve feasibility
+in both directions, and the exact equation gives density \(c\).
+This proves the binary transformation claim. Applying it to unrestricted Pinwheel
+Scheduling gives \PS-hardness by~\cite[Thm.~1.1]{F}. Membership follows
+from unrestricted membership and an exact rational density test. This proves Theorem~1. \done
+
+
+\hd{Why the unary case needs another step}
+Even when all input deadlines are small, the denominator of their
+density may contain a large product of different primes. The parameters
+\(k,r\) on page~4 then have polynomial magnitude, but the deadlines
+include a factor \(B^r\) that can be exponentially large. We will arrange
+polynomially bounded denominators \emph{before} applying the digit argument.
+
+\newpage
+\hd{6\quad Removing large denominators in the unary case}
+For fixed \(c\), replace only the initial factor 31 in Section~3 by the
+construction below. Put \(a_*=\max_i a_i\) and set
+\[
+ b=30na_*+1,\qquad D_i=ba_i,\qquad D_* = ba_*,\qquad Z=120D_*^3+1.
+\]
+Let \(J\) be the largest integer congruent to 1 modulo 30 with
+\(J\le Z/(6D_*)\). Since \(D_*\ge31\), we have \(J>Z/(7D_*)\).
+Perform three dilations with factors \(b,J,P=Z(Z-2)\). Use exact
+multiplications throughout except for some tasks introduced at the
+second step. Before these adjustments the deficit is
+\[
+                    \frac1{bJP}-\frac1{JP}\sum_i\frac1{D_i}.
+\]
+
+\subh{Canceling one input term} For task \(i\) define the integers
+\[
+ k_i=2\left(\left\lfloor\frac Z{2D_i}\right\rfloor+2\right),\quad
+ e_i=k_iD_i-Z,\quad
+ h_i=2\left\lfloor\frac{k_i}{2e_i}\right\rfloor,\quad
+ x_i=\frac{k_i-h_i e_i}{2}.
+\]
+Then \(2D_i<e_i\le4D_i\), and \(0\le x_i<e_i\le h_i\), since
+\(h_i>k_i/e_i-2>Z/(4D_i^2)-2>4D_i\).
+Also \(h_i\le k_i/e_i<Z/D_i^2\), hence
+\(\sum_i h_i<nZ/b^2<Z/(30D_*)<J\).
+Thus the \(J-1\) new tasks of the second dilation suffice.
+
+For each \(i\), change \(x_i\) of their final deadlines \(JP\) by a
+factor \(k_iD_i/(Z-2)\), and another \(h_i-x_i\) by \(k_iD_i/Z\).
+Both factors give integers after multiplication by \(JP\). They lie in
+\([1,1+1/J)\), since \(J(4D_*+2)<Z-2\).
+Thus every adjusted deadline is legal for the dilation by \(P\).
+The increase in deficit, multiplied by \(JP\), is
+\[
+ x_i\frac{e_i+2}{k_iD_i}+(h_i-x_i)\frac{e_i}{k_iD_i}
+       =\frac{h_i e_i+2x_i}{k_iD_i}=\frac1{D_i}.
+\]
+The final deficit is exactly \(\delta=1/(bJP)\), with denominator
+coprime to 30 and polynomial in the unary input length \(N\).
+All tasks and deadlines so far are polynomially bounded in \(N\).
+
+\subh{Finishing the reduction} Use this instance as \(A'\) in Section~3.
+The constants \(s,q\) depend only on \(c\), so \(k,r=O_c(\log(N+1))\).
+Every further dilation and the entire explicit unary output are
+polynomially bounded. Applying the transformation to unrestricted unary
+packing~\cite{U} proves Theorem~2. \done
+\begingroup\small
+\renewcommand{\refname}{\large\color{ink}References}
+\begin{thebibliography}{9}\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem{F} D.~Fotakis, S.~Kanellopoulos, G.~Mitropoulos, A.~Pagourtzis,
+C.~Papadimitriou, C.~Pergaminelis and T.~Tolias.
+\emph{Pinwheel Scheduling is PSPACE-Complete}.
+\href{https://arxiv.org/abs/2611.34869v1}{arXiv:2611.34869v1}, 2026.
+\bibitem{E} L.~Eriksson. \emph{Sub-Unit Uniform Gate Lifting, the \(1493/1680\)
+PSPACE-Completeness Density Threshold, Kawamura-Dual Barriers, and
+\(C_5\) Prime-Assignment Optimality for Pinwheel Scheduling}.
+\href{https://doi.org/10.5281/zenodo.24646529}{Preprint, 27 November 2026}.
+\bibitem{B} P.~B.~Borwein. \emph{On the irrationality of \(\sum 1/(q^n+r)\)}.
+\href{https://doi.org/10.1016/S0022-314X(05)80041-1}{Journal of Number Theory 37 (1991), 253--259}.
+\bibitem{U} \emph{Pinwheel Packing and Covering are PSPACE-complete with unary periods}.
+Companion research draft, 12 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
+
+
