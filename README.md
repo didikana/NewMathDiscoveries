@@ -14,7 +14,7 @@ This archive records eleven research manuscripts in additive combinatorics, grap
 
 [Read the paper](polynomial-U5-clean-author-draft.pdf) · [Original public upload](https://github.com/didikana/NewMathDiscoveries/blob/822f534a61f569ee3c98145fc9f53aa36a62707b/polynomial-U5-clean-author-draft.pdf)
 
-The draft proposes that for each fixed prime $p\u22655$, there are constants $c_p,C_p>0$ such that every 1-bounded function $f:\\mathbb F_p^n\\to\\mathbb C$ with $\\|f\\|_{U^5}\\ge\\delta>0$ correlates with a classical polynomial phase of degree at most four by at least $c_p\\delta^{C_p}$, independently of $n$. Its central ingredients are proposed rank-covering and projected-intersection bounds for spaces of symmetric matrices, extending the Green–Peluse cochain approach. The manuscript makes no claim for low characteristic or higher Gowers norms. The argument remains subject to independent verification.
+The draft proposes that for each fixed prime $p\ge 5$, there are constants $c_p,C_p>0$ such that every 1-bounded function $f:\mathbb F_p^n\to\mathbb C$ with $\|f\|_{U^5}\ge\delta>0$ correlates with a classical polynomial phase of degree at most four by at least $c_p\delta^{C_p}$, independently of $n$. Its central ingredients are proposed rank-covering and projected-intersection bounds for spaces of symmetric matrices, extending the Green–Peluse cochain approach. The manuscript makes no claim for low characteristic or higher Gowers norms. The argument remains subject to independent verification.
 
 First public upload: 14 December 2026, 7:46 p.m. EST (15 December, 00:46 UTC). The linked commit records the publicly disclosed PDF version, not a certification of correctness or priority.
 
