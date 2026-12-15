@@ -2,13 +2,21 @@
 
 **12–14 December 2026 · Unrefereed manuscripts**
 
-This archive records eleven research manuscripts in additive combinatorics, graph theory, extremal combinatorics, scheduling and number theory. The ten original drafts include LaTeX sources and, where applicable, computational checks. The newly added Gowers manuscript is currently available as a PDF.
+This archive records twelve research manuscripts in additive combinatorics, graph theory, extremal combinatorics, scheduling and number theory. The ten original drafts include LaTeX sources and, where applicable, computational checks. The earlier Gowers manuscript is available as a PDF. The all-characteristics preprint includes source and finite checks.
 
 **Provenance.** OpenAI Codex generated the arguments and drafted these manuscripts in response to a request for original mathematics research. AI agents also checked parts of the work. Independent human verification and peer review remain outstanding. The calculations in the supplied checkers cover specific steps only. The commit history records public disclosure of these versions. Mathematical correctness and priority remain open to scrutiny.
 
 ## Main papers
 
-### New: A proposed polynomial inverse theorem for the Gowers U⁵ norm over prime fields
+### Proposed polynomial inverse theorems for U⁵ and U⁶ in every characteristic
+
+**Dogukan Arisan · Carnegie Mellon University · 14 December 2026 · v1**
+
+[Paper](gowers-u5-u6/Arisan-U5-U6.pdf) · [LaTeX](gowers-u5-u6/Arisan-U5-U6.tex) · [Finite checks](gowers-u5-u6/verify-u5-u6.py)
+
+This preprint proposes polynomial correlation bounds with nonclassical polynomial phases over every fixed prime field. It addresses characteristics 2 and 3 for U⁵ and characteristics 2, 3 and 5 for U⁶, beyond the range of [Hexagon 2612.01742v1](https://hexagonmath.org/2612.01742v1). It adapts arguments from that manuscript, as detailed in the paper. ChatGPT (Astra) generated the proposed proofs under Dogukan Arisan’s direction. Independent verification is pending. The checks cover selected identities only.
+
+### A proposed polynomial inverse theorem for the Gowers U⁵ norm over prime fields
 
 **Dogukan Arisan · Carnegie Mellon University · 14 December 2026**
 
@@ -56,11 +64,12 @@ These notes supplement the original manuscripts, which are preserved as drafted.
 
 ## Checking the archive
 
-[SHA256SUMS](SHA256SUMS) records the files as publicly distributed, including the Gowers PDF. Run `sha256sum -c SHA256SUMS` from the repository root to verify them. For papers with supplied sources, run `pdflatex` twice on the principal TeX file from its own directory. Keep `compiler.tex` beside `unary-pinwheel.tex`. Recompiled PDFs may differ in metadata.
+[SHA256SUMS](SHA256SUMS) records the files as publicly distributed, including both Gowers papers. Run `sha256sum -c SHA256SUMS` from the repository root to verify them. For papers with supplied sources, run `pdflatex` twice on the principal TeX file from its own directory. Keep `compiler.tex` beside `unary-pinwheel.tex`. Recompiled PDFs may differ in metadata.
 
 Run the following commands from the repository root with Python 3.11 or later, assertions enabled, and a compiler supporting C++17 and 128-bit integers. The accompanying text files contain example outputs.
 
 ```sh
+python3 gowers-u5-u6/verify-u5-u6.py
 python3 01-matching/three/verify.py
 python3 02-pinwheel/threshold/verify_threshold.py
 python3 02-pinwheel/threshold/verify_density.py

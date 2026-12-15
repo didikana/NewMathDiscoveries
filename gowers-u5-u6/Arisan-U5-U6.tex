@@ -1,0 +1,1681 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.02in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{14364F}
+\definecolor{teal}{HTML}{126A66}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdfauthor={Dogukan Arisan},pdftitle={Proposed polynomial inverse theorems for U5 and U6 in every characteristic}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Polynomial inverse theorems for $U^5$ and $U^6$}
+\fancyhead[R]{\small\color{teal}D. Arisan}
+\fancyfoot[C]{\thepage}
+\setlength{\emergencystretch}{2.5em}
+\newcommand{\F}{\mathbb F_p}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\cod}{\operatorname{codim}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\test}{\mathcal C}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{teal}\small\textsc{Additive combinatorics \quad / \quad 14 December 2026}}\\[13pt]
+{\LARGE\bfseries\color{ink} Proposed polynomial inverse theorems\\[4pt] for $U^5$ and $U^6$ in every characteristic}\\[11pt]
+{\large Dogukan Arisan}\\[3pt]
+{\small Carnegie Mellon University}\\[7pt]
+{\small\color{teal}Preprint v1 \quad $\cdot$ \quad AI-generated candidate proofs for independent review}
+\end{center}
+
+
+\begin{abstract}
+We give a candidate proof of dimension-independent polynomial bounds for quartic and quintic correlation over every fixed prime field. The main low-characteristic assertion is a logarithmic partition-rank version of Tidor's Conjecture~6.2 in orders four and five. In characteristic three a change of variables reduces the repeated-direction identity to a twisted average on four lines. In characteristic two permutation errors reduce to one alternating bilinear form. Two trilinear tests force that form to vanish on a subspace of logarithmic codimension. For the fifth derivative we obtain a regular sequence of bilinear forms on a common subspace, then use its relations to correct permutation errors. Our fitting arguments adapt the interpolation and mean-rank methods of the anonymous high-characteristic manuscript. Further results in arbitrary order are conditional.
+\end{abstract}
+
+\section{Statements and scope}
+Fix a prime $p$ and put $V=\F^n$. All finite averages are uniform, $e(t)=\exp(2\pi i t)$, $e_p(a)=e(a/p)$ and $\Delta_h f(x)=f(x+h)\overline{f(x)}$. Write $D_h$ for the additive difference with the same forward convention. A polynomial $P:V\to\T$ has degree at most $d$ if all $(d+1)$-fold differences vanish. Its $d$th difference is constant in the base point and takes values in $\frac1p\mathbb Z/\mathbb Z$. We denote the corresponding $\F$-valued multilinear form by $\mathrm d^dP$. The Gowers norm is normalized by
+\[
+ \|f\|_{U^s}^{2^s}=\E_{x,h_1,\ldots,h_s}\Delta_{h_1}\cdots\Delta_{h_s} f(x).
+\]
+\begin{thm}\label{main}
+For each fixed prime $p$ there exist $c_p,C_p>0$ such that for every $n$, if $|f|\le1$ and $\|f\|_{U^5}\ge\delta>0$, then some polynomial $P:V\to\T$ of degree at most four satisfies
+\[
+ \left|\E_x f(x)e(-P(x))\right|\ge c_p\delta^{C_p}.
+\]
+\end{thm}
+Theorem~\ref{six} gives the same assertion with $U^6$ and degree at most five. The cases outside the hypothesis $p\ge s$ of \cite{H} are $p=2,3$ at $s=5$ and $p=2,3,5$ at $s=6$. At degrees below $p$ one can take classical phases. For smaller primes we allow nonzero repeated directions in top differences.
+
+A partition product on $d$ slots consists of two multilinear factors on disjoint, nonempty, complementary sets of slots. Partition rank $\pr$ is the minimum number of these products in a sum. Call a symmetric $d$-linear form $S$ \emph{nonclassical symmetric} when, for $d>p$, it also satisfies
+\begin{equation}\label{ncs}
+ S(x^{[p]},y,z_1,\ldots,z_{d-p-1})
+ =S(y^{[p]},x,z_1,\ldots,z_{d-p-1}),
+\end{equation}
+where the bracket denotes repetition. Tidor \cite[Propositions 3.4--3.5]{T} identifies precisely these forms with the $d$th differences of the circle-valued polynomials of degree at most $d$.
+\begin{thm}[Four-linear symmetry under a cube test]\label{sym}
+Suppose $M:V^4\to\F$ is multilinear and $b_I:V\to\mathbb C$ are bounded in modulus by one. If
+\[
+ \left|\E_{h_1,\ldots,h_4} e_p(-M(h))
+   \prod_{I\subseteq[4]} b_I\left(\sum_{i\in I}h_i\right)\right|\ge\eta>0,
+\]
+there is a nonclassical symmetric $S$ with
+$\pr(M-S)\ll_p 1+\log_p(1/\eta)$.
+\end{thm}
+This is the order-four case of \cite[Conjecture 6.2]{T} with logarithmic loss. The test is essential in characteristic two. Mili\'cevi\'c \cite{M} exhibits four-linear forms with bounded permutation errors and unbounded distance from symmetric forms. His binary results \cite[Theorem 5 and Corollary 10]{M2} give earlier quantitative bounds for these symmetry problems. The target here is linear dependence on log inverse correlation, and in Proposition~\ref{prop:binary5ord} linear dependence on the permutation rank error.
+
+\paragraph{Dependencies and attribution.}
+We use Green--Peluse \cite[Theorem 1.1 and Proposition 7.3]{GP} for polynomial $U^4$ inversion and the graph form of polynomial Freiman--Ruzsa, Chen--Ye \cite[Theorem 1.1]{CY} for linear comparison of partition and analytic rank, and the odd-prime $U^3$ theorem \cite{GGMT}. The fitting argument and Appendix~\ref{app} adapt \cite{H}, particularly its cell selection, random subspace argument and matrix appendices, with changes detailed below. The trilinear pencil and three-slot interpolation arguments also specialize \cite{H}. For the change of field in the quintic argument we use Derksen's weighted stable rank \cite{D}. All steps needed from \cite{H} for Theorems~\ref{main} and~\ref{six} are given here. We do not assume its higher-order tensor theorems for those results. Neither this draft nor its recent preprint inputs have been independently certified here.
+
+
+\section{Cube tests and changes of low partition rank}
+For a $d$-linear $M$ put
+\[
+ \test_d(f,M)=\E_{x,h}\Delta_{h_1}\cdots\Delta_{h_d} f(x)e_p(-M(h)).
+\]
+It is real and nonnegative. Indeed, freeze $d-1$ increments. Averaging over the last one and the base gives a squared Fourier coefficient of the partially differentiated function.
+\begin{lem}[Removing weights]\label{strip}
+Let $|G|\le1$ on $V$, and let $W_i$ be $1$-bounded functions omitting $h_i$. Then
+\[
+ \left|\E_h G\left(\sum_i h_i\right)e_p(-M(h))\prod_i W_i(h_{\ne i})\right|^{2^d}
+ \le\test_d(G,M).
+\]
+In particular if $\pr(M-N)\le R$ and $|f|\le1$, then
+$\test_d(f,N)\ge (p^{-R}\test_d(f,M))^{2^d}$.
+\end{lem}
+\begin{proof}
+Successive Cauchy--Schwarz in all variables except the omitted one removes the weights one at a time and duplicates the omitted variable. In the resulting box average put $h_i^1=h_i^0+k_i$. The mixed difference of the exponent is $-M(k)$ by multilinearity. The base $\sum h_i^0$ is uniform independently of $k$, proving the first assertion (a global conjugation is harmless). For the second, freeze the base of the original test where its modulus is at least the mean. Use
+\[
+ e_p(ab)=p^{-1}\sum_{c,d\in\F}e_p(-cd+ca+db)
+\]
+on each error product. The coefficient mass is at most $p^R$, and each resulting factor omits a variable. So do all vertices except the full vertex, which uses a translate of $f$. Apply the first assertion to a term of sufficiently large modulus and use translation invariance.
+\end{proof}
+The bias $b(M)=\E_h e_p(M(h))$ equals the probability of zero contraction onto the last slot. We use $\pr(M)\le C_d(-\log_p b(M))$ from \cite{CY} in orders at least two.
+
+\begin{lem}[Permutation errors]\label{perm}
+If $\test_d(f,M)\ge\mu$ and $|f|\le1$, then for any transposition $\tau$,
+$b(M-\tau M)\ge\mu^2$. In particular every permutation error has partition rank $O_d(\log_p(1/\mu))$.
+\end{lem}
+\begin{proof}
+Fix the other increments, leaving a bilinear phase $J(h,l)$ and a two-dimensional cube of a function $g$. Change variables to $a=x,b=x+h,c=2x+h+l$. At fixed $c$ the vertices give a product of a function of $a$ and a function of $b$. In $J(b-a,c-a-b)$ the mixed part is $(J-J^\top)(a,b)$. The absolute value of the separated test is at most $p^{-\rk(J-J^\top)/2}$ by Cauchy--Schwarz and orthogonality. Squaring after averaging the fixed increments gives the stated bias bound. Use \cite{CY} and telescope a decomposition into transpositions.
+\end{proof}
+
+\section{Separating the three pair partitions}
+A restriction to a subspace of codimension $c$ in each slot can be reversed by precomposing with a projection onto that subspace. The difference from the original $d$-linear form has partition rank at most $dc$ by telescoping one slot at a time. We will also use this observation for products of different subspaces.
+
+\begin{lem}[Pencil reduction]\label{pencil}
+Let a linear space of matrices over $\F$ have maximum rank $v$. By recording at most three of its elements and quotienting by their combined row and column spaces, one lowers the maximum rank to at most $v/2$. The sum of the two dimensions used is at most $6v$.
+\end{lem}
+\begin{proof}
+Let $g$ be the rank of the generic linear combination over the rational function field of its coefficients. A nonzero minor of order $g$ has degree $g$, and multiplicity at least $g-\rk M$ at any specialization $M$, by row and column reduction. On the grid over $\mathbb F_q$ the mean multiplicity of a nonzero degree-$D$ polynomial is at most $D/q$ (a proof is given in Appendix~\ref{app}). Thus $g\le2v$, and over $\mathbb F_{p^3}$ there is an element $L$ of rank $s\ge(1-p^{-3})g$. Over this extension the block of the pencil outside the row and column spaces of $L$ has generic rank at most $g-s$. Otherwise a nonzero minor of order $t>g-s$ there, bordered by the pivot rows and columns of $L$, gives a nonzero minor of order $s+t$ in $uL+M$ by taking the coefficient of $u^s$ in adapted bases. Record the three base-field components of $L$. Their combined supports contain those of $L$ after scalar extension, so the residual rank is at most $g/p^3\le v/2$.
+\end{proof}
+
+\begin{lem}[Matching separation]\label{match}
+Suppose $F_{12|34}+F_{13|24}+F_{14|23}=0$ on $V^4$, where each tensor is a sum of at most $r$ products across its indicated matching. There exists $W\le V$ of codimension $O(r)$ on which each of the three tensors separately vanishes on $W^4$.
+\end{lem}
+\begin{proof}
+For $i=2,3,4$ write the summand pairing slot one with $i$ as
+$\langle A_i(x_1,x_i),B_i(x_j,x_k)\rangle$, with $A_i$ vector-valued of output dimension at most $r$ and $\{j,k\}$ the remaining slots. Treat
+$L_x=\operatorname{diag}_{i=2}^4 A_i(x,\cdot)$ as a matrix pencil on three independent input spaces. Let $v$ be its maximum rank. Apply Lemma~\ref{pencil} and write $Y_i$ for the sum of the images in block $i$ of the recorded matrices. Restrict each of slots $2,3,4$ to the common kernel of its recorded block maps. For each recorded $x$ and each $i$, keep slot $i$ temporarily unrestricted while the other two are restricted. The identity gives $B_i(x_j,x_k)\perp Y_i$ on the restricted pair, because the other two summands vanish for each recorded $x$. Thus on the restricted product we can replace $A_i$ by its projection modulo $Y_i$, with $B_i$ interpreted in the dual quotient. This is precisely the residual block pencil, of maximum rank at most $v/2$. Repeat. The initial maximum is at most $3r$, and all restrictions together cost $O(r)$ by the geometric series. Intersect the three final input spaces, also using this intersection in slot one.
+\end{proof}
+
+\section{Ordinary symmetry for odd primes}
+For every prime, under the hypothesis of Theorem~\ref{sym}, the first part of Lemma~\ref{strip} with the full vertex gives $\test_4(f,M)\ge\eta^{16}$ for $f=b_{[4]}$. By Lemma~\ref{perm}, all permutation errors have rank at most $r=O_p(1+\log_p(1/\eta))$. For $p>3$ average over $S_4$ to finish. At $p=3$ let $\sigma=(123)$ and set $D=(1-\sigma)M$. Kill singleton factors of a partition decomposition on a common subspace of codimension at most $r$. On that space write
+\[
+ D=A+\sigma B+\sigma^2 C
+\]
+where $A,B,C$ are supported on the matching $12|34$, each with flattening rank at most $r$. The identity $(1+\sigma+\sigma^2)D=0$ gives a matching relation for $H=A+B+C$ and its two translates. Lemma~\ref{match} makes $H$ zero after a further restriction of codimension $O(r)$. On the final space,
+\[
+ X=A+\sigma(A+B),\qquad (1-\sigma)X=D.
+\]
+Thus $M-X$ is fixed by $\langle\sigma\rangle$. Average its eight translates indexed by left cosets in $S_4$. Eight is invertible, and the result differs from the restricted $M$ by partition rank $O(r)$ by the full permutation estimates. Lift by projection to obtain a symmetric $S$ on $V$ with $\pr(M-S)=O(r)$. Lemma~\ref{strip} gives $\test_4(f,S)\ge 3^{-O(r)}$. The next section proves the additional identity needed after a restriction of codimension $O(r)$, which can again be lifted by projection.
+
+
+\section{The repeated-direction obstruction in characteristic three}
+
+Let $V$ be a finite-dimensional vector space over $\mathbb F_3$. Write $e(t)=\exp(2\pi i t)$, $e_3(c)=e(c/3)$, $\Delta_h f(z)=f(z+h)\overline{f(z)}$, and $D_h P(z)=P(z+h)-P(z)$. All averages are uniform. We identify $\mathbb F_3$ with the subgroup $\frac13\mathbb Z/\mathbb Z$ by $c\mapsto c/3$ when taking additive differences of phases.
+
+\textbf{Lemma.} Let $S:V^4\to\mathbb F_3$ be symmetric and multilinear. Suppose $|f|\le1$ and
+\[
+\left|\mathbb E_{z,h_1,h_2,h_3,h_4}
+\Delta_{h_1}\Delta_{h_2}\Delta_{h_3}\Delta_{h_4}f(z)
+e_3(-S(h_1,h_2,h_3,h_4))\right|\ge\eta>0 .
+\]
+Then $B(x,y)=S(x,x,x,y)$ is bilinear and
+\[
+\operatorname{rank}(B-B^{\mathsf T})\ll 1+\log_3(1/\eta).
+\]
+In particular, on a subspace of that codimension at most, $S(x,x,x,y)=S(y,y,y,x)$. The same bound holds if the sixteen cube vertices use sixteen different $1$-bounded functions.
+
+\textbf{Proof.} The two mixed terms in the expansion at $x+x'$ have multiplicity three, so $B$ is additive in its first argument. It is linear in its second argument by definition.
+
+\textbf{A change of variables.} Put
+\[
+(h_1,h_2,h_3,h_4)=(x,x+a,x+b,y).
+\]
+This is a bijective change of the four independent directions. Fix $z,a,b$ so that the absolute value of the inner average over $x,y$ is at least $\eta$. Each vertex now has argument $z+c+jx+\epsilon y$, where $c$ is fixed, $j\in\{0,1,2,3\}$ and $\epsilon\in\{0,1\}$. Each nonconstant argument therefore depends on exactly one of
+\[
+L_1=x,\qquad L_2=y,\qquad L_3=x+y,\qquad L_4=x-y.
+\]
+Negations, translations and conjugations can be included in a function of that form. The tensor phase expands using
+\[
+ S(x,x+a,x+b,y)=B(x,y)+T(x,x,y)+R(x,y),
+ \qquad T=S(\cdot,\cdot,\cdot,a+b),\quad R=S(\cdot,\cdot,a,b).
+\]
+Both $T$ and $R$ are symmetric.
+
+Choose a circle-valued cubic $C$ with $D_uD_vD_w C=T(u,v,w)/3$ and put $Q(u)=(R(u,u)/2)/3$, with the inner division by two in $\mathbb F_3$. Here is an explicit construction of $C$. In a basis, for each index multiset of size three with no triple repeat, take the corresponding monomial times its entry of $T$ divided by the product of the multiplicity factorials in $\mathbb F_3$, and embed the result by $c\mapsto c/3$. Its third difference has exactly those entries, by expanding the three differences. For a triple repeat $i,i,i$, use $-|T(e_i,e_i,e_i)|\,|u_i|/9$ modulo one, where $|\cdot|$ denotes the representative in $\{0,1,2\}$. Indeed, on a single coordinate the operator identity $D_1^3=-3\tau_1D_1$, with $\tau_1$ translation by one, gives $D_1^3(-|u_i|/9)=1/3$ modulo one. Thus the fourth difference in direction one is zero. All other differences in that coordinate are multiples of $D_1$ in the translation algebra, so every fourth difference vanishes. The third differences are consequently constant and additive in each increment, as required.
+
+Now $R(x,y)/3=D_xD_yQ(0)$ and
+\[
+T(x,x,y)/3=D_x^2D_y C(0)
+=C(2x+y)-2C(x+y)+C(y)-C(2x)+2C(x)-C(0).
+\]
+Since $2x+y=-(x-y)$, both phase corrections are products of functions of the displayed four forms after exponentiation. Absorb them, along with any constant, into $1$-bounded functions $g_i$. We have
+\[
+ |\Lambda(g_1,g_2,g_3,g_4)|\ge\eta,\qquad
+ \Lambda=\mathbb E_{x,y}e_3(-B(x,y))\prod_{i=1}^4 g_i(L_i(x,y)).
+\]
+
+\textbf{Replacing one factor at a time.} For any $i$ and any $1$-bounded arguments,
+\[
+ |\Lambda|\le \|g_i\|_{U^3(V)}.
+\]
+Indeed, for each $j\ne i$ choose $d_j\in\mathbb F_3^2$ satisfying $L_j(d_j)=0$ and $L_i(d_j)=1$. The two forms are linearly independent. At the step for $j$, the product of all remaining copies of the $j$th factor is invariant under $(x,y)\mapsto(x,y)+d_j h$ for $h\in V$. Apply Cauchy--Schwarz over the earlier increments and the cosets of $d_j V$ to remove that product. Expanding the square replaces every other factor by its multiplicative difference in direction $d_j h$, with $h$ uniform and independent. After three steps the quadratic phase has third difference one, and the right side bounding $|\Lambda|^8$ is exactly $\|g_i\|_{U^3}^8$.
+
+With all other arguments fixed, let $F_i(u)$ be the conditional average of the phase and the other three factors given $L_i=u$. It is $1$-bounded. If $|\Lambda|\ge\rho$, Cauchy--Schwarz and the preceding estimate with $g_i$ replaced by $\overline{F_i}$ give
+\[
+ \rho^2\le \mathbb E_u |F_i(u)|^2
+ =\Lambda(g_1,\ldots,\overline{F_i},\ldots,g_4)
+ \le \|\overline{F_i}\|_{U^3}.
+\]
+The polynomial $U^3$ inverse theorem of Gowers, Green, Manners and Tao, in the form of \cite[Theorem 2.1]{GP}, gives a quadratic $q_i:V\to\mathbb F_3$ with
+\[
+ \left|\mathbb E_u F_i(u)e_3(q_i(u))\right|\gg \rho^{O(1)}.
+\]
+A change of sign of the quadratic accounts for conjugation. This replaces $g_i$ by a quadratic phase in the original average. Apply this procedure successively to all four factors, recomputing the conditional average at each step. It follows that
+\[
+ \left|\mathbb E_{x,y}e_3\bigl(q_1(x)+q_2(y)+q_3(x+y)+q_4(x-y)-B(x,y)\bigr)\right|
+ \gg\eta^{O(1)} .
+\]
+
+\textbf{Extracting the rank.} Write $H_j(x,y)=q_j(x+y)-q_j(x)-q_j(y)+q_j(0)$, a symmetric bilinear form. The mixed part of this last phase is $M(x,y)=H_3(x,y)-H_4(x,y)-B(x,y)$. The other factors separate as $u(x)v(y)$ with modulus one. Cauchy--Schwarz in $x$ followed by orthogonality gives
+\[
+ \left|\mathbb E_{x,y}u(x)v(y)e_3(M(x,y))\right|^2
+ \le \mathbb P_{y,y'}\big[M(\cdot,y-y')=0\big]
+ =3^{-\operatorname{rank}M}.
+\]
+Hence $\operatorname{rank}M\ll 1+\log_3(1/\eta)$ and $B-B^{\mathsf T}=M^{\mathsf T}-M$ has rank at most twice as large. Restriction to the radical of this skew form establishes the final claim. $\square$
+
+
+\section{Quartic symmetry in characteristic two}
+
+\textbf{Proposition.} Let $V$ be a finite-dimensional binary vector space and $f$ a complex-valued function on $V$ bounded in modulus by one. Assume that a four-linear form $M$ satisfies
+\[
+\operatorname{pr}(M-gM)\le r \quad(g\in S_4),\qquad
+\left|\mathbb E_{x,h_1,\ldots,h_4}
+\Delta_{h_1}\cdots\Delta_{h_4} f(x) e_2(-M(h_1,\ldots,h_4))\right|\ge\eta>0.
+\]
+Here $\Delta$ denotes multiplicative difference. There is a nonclassical symmetric multilinear form $S$ of order four with
+\[
+\operatorname{pr}(M-S)\ll r+1+\log_2(1/\eta).
+\]
+Consequently $S/2$ is the fourth additive derivative of a degree-at-most-four polynomial $V\to\mathbb R/\mathbb Z$.
+
+The proof first puts all permutation errors into a common form involving one alternating bilinear form. The correlation hypothesis enters when eliminating this last error. This distinction matters in view of Mili\'cevi\'c's example of approximately symmetric four-linear forms far from every symmetric form \cite{M}.
+
+\textbf{Putting the errors in separate summands.} Use the left action by relabeling slots, so $g$ takes a factor on slots $i,j$ to one on $g(i),g(j)$ in that order. Decompose each $M+gM$ into at most $r$ partition products. Restrict all four arguments to the common kernel of all singleton factors, of codimension at most $24r$. Each error is now a sum of products of bilinear forms. Group these into three tensors $z(g)_P$, indexed by the three unordered matchings $P$ of four slots into two pairs. Each tensor has matrix rank at most $r$ across its indicated pair partition.
+
+The sum over $P$ of
+\[
+z(gh)_P+z(g)_P+g z(h)_{g^{-1}P}
+\]
+vanishes, by the identity for $M+ghM$. Each summand has matrix rank at most $3r$ in its matching. Apply the matching separation lemma to each of the $24^2$ identities, then intersect the resulting subspaces. This costs $O(r)$ in codimension and makes each displayed tensor zero separately.
+
+On this last space $W$, let $B$ be the span of all restricted bilinear factors and their transposes. Its dimension is $O(r)$. Order the two pairs of each matching by putting the pair containing slot $4$ second. Order slots within each pair increasingly. A copy of $B\otimes B$ for one matching embeds into the four-linear forms, since the pairs use disjoint slots. Thus the preceding identities hold in the direct sum of the three formal copies, regardless of possible relations among their images. The action permutes the matching summands, swaps the factors when the pair order changes, and transposes individual factors when their slot order changes. In this module we have
+\[
+z(gh)=z(g)+g z(h).
+\]
+
+\textbf{Enlarging the bilinear space.} Let $\tau$ be transpose and $J=1+\tau$. Since $J^2=0$, take a basis of $\operatorname{im}J$, lift it through $J$, and complete the image basis to a basis of $\ker J$ by vectors $s_i$. Each lift together with its transpose spans a two-dimensional block with a basis exchanged by $\tau$. Each $s_i$ spans a trivial block. Embed $B$ in an abstract space $L$ by adjoining one $h_i$ per trivial block with $\tau h_i=h_i+s_i$. Then $L$ has a basis in freely exchanged pairs and $\dim L\le 2\dim B$.
+
+There is a transpose-equivariant realization of $L$ as bilinear forms on a subspace $W'\le W$ of further codimension $O(r)$, extending restriction on $B$. Indeed each $s_i(x,x)$ is linear, so take their common kernel. On it each $s_i$ is alternating and is the sum of a strictly upper triangular matrix and its transpose in a chosen basis. Realize $h_i$ by that upper triangular part. This realization may have a kernel. All the next calculations take place in the abstract module
+\[
+\mathcal L=\bigoplus_P (L\otimes L)_P.
+\]
+The map from $\mathcal L$ to four-linear forms on $W'$ is equivariant, and every image has partition rank at most $3\dim L$, by expanding in a basis of the first factor in each matching.
+
+\textbf{Solving the permutation identities.} Adding a function $g\mapsto u+gu$, for fixed $u\in\mathcal L$, preserves the identity for $z$. On realized forms it corresponds to adding the image of $u$ to $M|_{W'}$. We now describe successive additions of this type.
+
+Write $P_0=12\mid34$, $H=\operatorname{Stab}(P_0)$, $N=\langle(12),(34)\rangle$, and $c=(13)(24)$. Thus $H=N\rtimes\langle c\rangle$. On the $P_0$ summand, $N$ transposes the two factors independently, and $c$ interchanges them. The function $a(g)=z(g)_{P_0}$ for $g\in H$ obeys the same identity on this summand.
+
+The action of $N$ on the chosen tensor product basis is free, so each orbit gives a copy of the space of functions on $N$ with left translation. On each copy set $u(j)=a(j^{-1})(1)$, using the component of $a$ in this copy. For $n,j\in N$ the identity for $a(j^{-1}n)$ gives
+\[
+u(n^{-1}j)=u(j)+a(n)(j).
+\]
+Thus by a correction supported on $P_0$ we may take $a(n)=0$ for all $n\in N$. Now $a(c)$ is fixed by $c$ since $c^2=1$, and by $N$ since $nc=c(c^{-1}nc)$. The $N$-fixed subspace is $L^\tau\otimes L^\tau$, as seen by taking fixed vectors in one factor at a time.
+
+In a common basis of $L^\tau$ the tensor $a(c)$ is a symmetric matrix. Let $b\in L^\tau$ have coordinates the diagonal entries of this matrix. Over $\mathbb F_2$ the difference $a(c)+b\otimes b$ is symmetric with zero diagonal, hence equals $(1+c)v$ for $v\in L^\tau\otimes L^\tau$ by taking the strictly upper triangular part. Make the correction supported at $P_0$ with value $v$. It preserves vanishing on $N$ and gives $a(c)=b\otimes b$.
+
+Define $w(g)_P$ to be $b\otimes b$ if $g$ reverses the chosen order of the two pairs from $g^{-1}P$ to $P$, and zero otherwise. Reversal parities add under composition, and $b$ is fixed by transpose, so $w(gh)=w(g)+g w(h)$. It agrees with the corrected $z$ on the $P_0$ component for $H$. Let $q=z+w$. For each $P$ choose any $g_P$ carrying $P_0$ to $P$ and put $u_P=q(g_P)_P$. This is independent of the choice, since changing $g_P$ on the right by an element of $H$ adds zero in that component. Using $g g_{g^{-1}P}$ as the choice for $P$ gives
+\[
+u_P=q(g)_P+g u_{g^{-1}P}.
+\]
+The correction by $u$ therefore leaves exactly $w$.
+
+\textbf{The remaining error.} Realize all corrections on $W'$ and extend the corrected four-linear form and the image of $b$ back to $V$ by a single linear projection onto $W'$. Denote them by $T$ and $A$ respectively. The form $A$ is alternating. Indeed each invariant basis sum in a freely exchanged pair realizes as a matrix plus its transpose. All corrections together are one element of $\mathcal L$. Also a four-linear form vanishing on $(W')^4$ has partition rank at most $4\operatorname{codim}_V W'$, by telescoping the projection in the four arguments. Hence $\operatorname{pr}(M-T)=O(r)$.
+
+Every permutation fixing $4$ preserves the pair orders. The transposition $(34)$ reverses them precisely in the two matchings in which $3$ and $4$ are separated. It follows that $T$ is symmetric in its first three slots and
+\[
+T(x,y,z,t)+T(x,y,t,z)=A(x,z)A(y,t)+A(x,t)A(y,z). \tag{B}
+\]
+The weighted-test stripping lemma gives the original fourfold correlation with $T$ in place of $M$ at least $\rho$ in absolute value, where $\log_2(1/\rho)\ll r+1+\log_2(1/\eta)$.
+
+\textbf{Using the derivative test.} Define $D(u,v,t)=T(u,u,v,t)$. This is trilinear since the two cross terms in expanding the repeated slot cancel. Equation (B) gives $D(u,v,t)=D(u,t,v)$. Consider the trilinear form
+\[
+R(u,v,t)=D(u,v,t)+D(v,u,t).
+\]
+For a proportion at least $\rho/2$ of $t$, the absolute correlation of the triple derivative of $\Delta_t f$ against $T(\cdot,\cdot,\cdot,t)$ is at least $\rho/2$, by averaging. For each such $t$ fix a base point of the triple derivative achieving this bound. Dropping the constant vertex factor leaves a test by seven one-bounded functions of the seven nonempty subset sums of the three directions. The form tested is symmetric in those directions. By \cite[Proposition 4.6]{T}, on a subspace of codimension at most $8\log_2(2/\rho)$ it is nonclassical symmetric. In particular $R(\cdot,\cdot,t)$ vanishes there in both arguments, so its matrix rank is at most $16\log_2(2/\rho)$. Thus
+\[
+\mathbb E_{u,v,t}(-1)^{R(u,v,t)}
+=\mathbb E_t 2^{-\operatorname{rank} R(\cdot,\cdot,t)}
+\ge (\rho/2)^{17}.
+\]
+The linear analytic-rank to partition-rank bound in order three now gives a common subspace $U\le V$ of codimension $O(\log_2(2/\rho))$ on which $R$ vanishes in all three slots, by killing the singleton factor of each partition product. Consequently $D$ is fully symmetric on $U$.
+
+\textbf{A second use of the derivative test.} Symmetry of $D$ alone does not imply $D(u,v,v)=D(v,u,u)$. To obtain this additional identity with linear cost, project $V$ onto $U$ and precompose $T,D,A$ with this projection in all their arguments. Keep the same letters. All identities above persist, $D$ is now symmetric everywhere, and the additional change in $T$ has partition rank at most $4\operatorname{codim}_V U$. The stripping lemma therefore gives a fourfold correlation at least $\rho'$ in absolute value with $\log_2(1/\rho')\ll r+1+\log_2(1/\eta)$.
+
+Make the invertible substitution
+\[
+(h_1,h_2,h_3,h_4)=(u,u+b,v,w)
+\]
+and freeze the base point and $b$ with absolute inner average at least $\rho'$. Each vertex is now a function of a subset sum of $u,v,w$, since the field is binary. By symmetry in the first three positions and (B) the phase tensor is
+\[
+\begin{aligned}
+T(u,u+b,v,w)
+&=D(u,v,w)+T(u,v,b,w)\\
+&=D(u,v,w)+T(u,v,w,b)+A(u,b)A(v,w)+A(u,w)A(v,b).
+\end{aligned}
+\]
+The symmetric trilinear form $T(\cdot,\cdot,\cdot,b)$ is nonclassical symmetric because its repeated argument form is $D(\cdot,\cdot,b)$, which is symmetric. By \cite[Proposition 3.5]{T} it integrates, so its phase is a product of functions of the subset sums and can be absorbed into the vertex functions. For each of the last two products use
+\[
+(-1)^{ab}=\tfrac12\big(1+(-1)^a+(-1)^b-(-1)^{a+b}\big).
+\]
+The sum of absolute coefficients for both expansions together is at most four. In a term of absolute average at least $\rho'/4$ the additional weights all miss at least one variable. Apply the weighted-test stripping argument in three variables. Explicitly, the integrand is $(-1)^{D(u,v,w)}G(u+v+w)$ times one-bounded factors missing a variable. Three Cauchy--Schwarz steps, duplicating one variable at a time, remove these factors. Writing the duplicates as the original variables plus independent increments $a_1,a_2,a_3$, the resulting box product of the phase is $(-1)^{D(a_1,a_2,a_3)}$, and that of $G$ is a triple derivative at the uniform independent base $u+v+w$, up to conjugation. Thus we have the triple derivative test against $D$ with bound $(\rho'/4)^8$. Fixing its base point and applying Tidor's Proposition 4.6 again gives a subspace $U'\le V$ of codimension $O(1+\log_2(1/\rho'))$ where $D(u,v,v)=D(v,u,u)$.
+
+Set $(x,y,z,t)=(u,v,u,v)$ in (B) for $u,v\in U'$. By symmetry in the first three slots the left side is $D(u,v,v)+D(v,u,u)=0$. The right side is $A(u,v)^2$ since $A$ is alternating. Thus $A$ vanishes on $(U')^2$. This makes $T$ fully symmetric on $(U')^4$, and $D$ is already symmetric. Project onto $U'$ and pull back the restricted $T$ to obtain $S$. This final change costs at most $4\operatorname{codim}_V U'$ in partition rank. Summing the costs gives the claimed bound, and Tidor's Proposition 3.5 gives the asserted integral. $\square$
+
+
+Together with the reduction preceding the characteristic-three argument, this completes Theorem~\ref{sym}.
+
+\section{Affine approximation for trilinear tables}
+The main issue in passing from derivatives to a four-linear test is maintaining linear rank cost. We give the details at the arity needed here, using a single fixed first-slot anchor to correct the bilinear equations. This avoids polarization of a quadratic in characteristic two.
+
+\begin{prop}\label{fit}
+Let $G,X,Y,Z$ be finite-dimensional $\F$-spaces and let $T_h$ be trilinear on $X,Y,Z$ for $h\in H\subseteq G$. Write $DT(e)=T_a+T_b-T_c-T_d$ for $e=(a,b,c,d)$ with $a+b=c+d$. Suppose at least $\theta|G|^3$ such quadruples in $H$ have $\pr(DT(e))\le r$. Put $B=1+r+\log_p(1/\theta)$. Then there is an affine map $P$ from $G$ to the trilinear forms on $X,Y,Z$ with
+\[
+ \Pr_{h\in G}[h\in H,\ \pr(T_h-P(h))\le C_p B]\ge p^{-C_p B}.
+\]
+\end{prop}
+
+\subsection{A common restriction for random matrix spaces}
+Suppose $\lambda\mapsto L_\lambda$ is a fixed linear matrix pencil on a $b$-dimensional label space. Let $K$ be a random subspace of labels, under any law, such that the maximum matrix rank on $K$ is always at most $R$. There are fixed row and column quotients of total dimension lost $O(R)$ which make all matrices on $K$ zero with probability at least $p^{-O(1+b)}$.
+
+To see this, at stage $j$ let $v_j=R2^{-j}$ be the current rank bound after conditioning on all earlier successes. Draw $m_j=\lceil2^{j/2}\rceil$ independent copies of $K$ from that conditional law. On their sum the residual rank bound is $m_jv_j$ by subadditivity. Apply Lemma~\ref{pencil} successively $\lceil\log_2(2m_j)\rceil$ times, with a fixed rule for all choices. The new cost in dimension is $O(m_jv_j)$ and the residual bound on the sum is at most $v_j/2$. All added quotients are specified by $O(1+j)$ original ambient labels, with zero padding if needed. The most probable record has probability at least $p^{-O((1+j)(1+b))}$. For its fixed quotients the event that every copy separately has residual rank at most $v_j/2$ contains this record. Independence means its probability is the $m_j$th power of the single-copy success probability. Fix these quotients and condition a single copy on success. The total negative log probability is $O((1+b)\sum_j(1+j)/m_j)$ and the dimension cost is $O(\sum_j m_j v_j)$. Stop at $v_j<1$. Both estimates follow.
+
+\subsection{A bilinear correction with a common sampling law}
+Let $\mathcal E$ consist of the good quadruples and give it the uniform law. For each $e$ take from each product in a decomposition of $DT(e)$ the factor missing $Z$. The resulting at most $r$ equations are unary on $X$ or $Y$ or bilinear on $X\times Y$. Let $X_0,Y_0$ be the kernels of the unary equations and write $L:X_0\times Y_0\to\F^b$ for the bilinear equations, $b\le r$. We suppress $e$ in this notation. Write $U=X\otimes Y$.
+
+We construct a random linear map $\psi:U\to U$, depending on $e$, with
+\[
+ DT(e)(\psi(u),\cdot)=0,\qquad
+ \pr(T\circ(\psi,1)-T)\ll 1+r
+\]
+for all $u$ and all trilinear $T$. Moreover, for any prescribed joint distribution of at most three pure inputs independent of the quadruple and the map, the law of the corrected tuple conditional on $e$ is dominated by $p^{O(1+r)}$ times a probability law independent of $e$. Here domination holds on every event and the same $\psi$ is used at all tuple positions.
+
+Choose $a$ uniform in $X_0$ and put
+$K_a=\{\lambda\in(\F^b)^*:\lambda L(a,\cdot)=0\}$.
+The probability a particular $\lambda$ belongs to $K_a$ equals $p^{-\rk(\lambda L)}$. Thus, outside an event of probability at most $p^{-2}$, every $\lambda\in K_a$ has rank at most $b+2$, by a union bound. Condition on this good event. Apply the preceding matrix-space assertion to $K_a$ and the pencil $\lambda L$ on $X_0,Y_0$. For an event of original probability $p^{-O(1+r)}$ or greater there are fixed $X_1\le X_0,Y_1\le Y_0$ of total ambient codimension $O(1+r)$ such that
+\[
+ L(X_1,Y_1)\subseteq \operatorname{im}L(a,\cdot).
+\]
+Indeed every functional annihilating that image vanishes on $L(X_1,Y_1)$. Choose the anchor $a$ conditionally on this event.
+
+Take projections $P:X\to X_1,Q:Y\to Y_1$ and a linear right inverse $J:\operatorname{im}L(a,\cdot)\to Y_0$ of the indicated map. Use
+\begin{equation}\label{probemap}
+ \psi(x\otimes y)=Px\otimes Qy-a\otimes J L(Px,Qy).
+\end{equation}
+The unary equations vanish in both terms and the bilinear equations cancel. This proves the first property. In testing $T$, telescoping the projections costs at most $\cod X_1+\cod Y_1$ singleton terms. The correction costs at most $b$ products by expanding the image of $J$ in a basis, giving the second.
+
+For domination, realize $1-P,1-Q,J$ with images in spans of three separate lists of $N=O(1+r)$ independent uniform vectors in $X,Y,Y$, respectively. For the projections, condition the lists to span the corresponding quotient and choose sections inside their spans. For $J$ draw in the full $Y$, mapping the list by a surjection $Y\to(Y/Y_0)\oplus\operatorname{im}L(a,\cdot)$ given by the quotient and $L(a,\pi_0\cdot)$ for a projection $\pi_0$ onto $Y_0$. A section at $(0,w)$ gives $Jw\in Y_0$. Each spanning event has probability at least $1-p^{-3}$ if $N$ exceeds the target dimension by at least three, by a union bound over nonzero functionals. Use a uniform list length and deterministic choices of sections, independent of the raw inputs.
+
+A reference law samples the same raw tuple, an unrestricted $a\in X$, and three unrestricted lists. At each position it replaces the corrections $x-Px,y-Qy,J L(Px,Qy)$ in \eqref{probemap} by independent uniform linear combinations of the corresponding lists. This rule uses no information about $e$. Conditioning the anchor and lists costs at most $p^{O(1+r)}$, including the restriction $a\in X_0$. Given all that data and the raw inputs, the reference coefficients reproduce the prescribed corrections with probability at least $p^{-9N}$. This proves joint domination even when queries share coordinates.
+
+\subsection{From exact evaluations to a bilinear table}
+We give the selection argument of \cite{H} in the present two-slot setting. For $v\in U$ put $M_h(v)=T_h(v,\cdot)\in Z^*$. Partition the $e\in\mathcal E$ with $DT(e)(v,\cdot)=0$ into cells as follows. At each step choose an affine map $G\to Z^*$ agreeing with $M_a(v)$ on the first labels of as many remaining quadruples as possible. Remove all those quadruples as one cell, breaking ties by a fixed ordering.
+
+Write $\alpha=|\mathcal E|/|G|^3$. If a fraction $s$ of $\mathcal E$ remains at this step, put $\beta=\alpha s$. Let $A$ be the first labels incident to at least $(\beta/2)|G|^2$ remaining quadruples. At least $(\beta/2)|G|^3$ remaining quadruples have first label in $A$. There are at least $(\beta/2)^4|G|^3$ exact quadruples for the graph restricted to $A$. Indeed, for $\chi$ uniform on the dual of $Z^*$ let $g_{D,\chi}(h)=\one_D(h)\chi(M_h(v))$, extended by zero, for $D=A,H$. Averaging the additive quadruple form with arguments $g_A,g_H,g_H,g_H$ over $\chi$ counts the mixed exact quadruples by orthogonality. Fourier expansion on $G$ and H\"older bound it above by
+$(\E_\chi\|g_{A,\chi}\|_{U^2}^4)^{1/4}$ since $\|g_{H,\chi}\|_{U^2}\le1$. The fourth moment counts exactly the asserted density.
+
+The graph form of polynomial Freiman--Ruzsa \cite[Proposition 7.3]{GP} gives an affine agreement on a fraction $\gg_p\beta^{O_p(1)}$ of $G$ inside $A$. By incidence the selected cell has mass at least $p^{-C B}s^C$ relative to $\mathcal E$, with $C=C_p\ge1$. Considering the first cell with mass below $p^{-t}$ shows that all such cells together have relative mass at most $p^{B-t/C}$.
+
+Draw $e$ uniform in $\mathcal E$ and its map $\psi$. For $u=(x,y)$ use the cell containing $e$ at $v=\psi(x\otimes y)$. Let $C(u):G\oplus\F\to Z^*$ be the linearization of its affine map, and $\hat h=(h,1)$. Write $F_h(u)=T_h(\psi(x\otimes y),\cdot)$. The choice is a single table determined by $e,\psi$. Consider a uniform query, and the two triples of queries testing additivity in one variable, for example $(x,y),(x',y),(x+x',y)$ with $x,x',y$ independent uniform.
+
+In each experiment with $\ell=1$ or $3$ queries let $b_*$ be the mass relative to $\mathcal E$ of the intersection of the selected cells. For the independent reference tuple and uniform $e$, the probability of admission at every position with $b_*<p^{-z}$ is at most
+\[
+ \ell p^{B-t/C}+p^{\ell t-z}.
+\]
+In fact, first exclude all small marginal cells. At most $p^{\ell t}$ choices remain for the intersection at a fixed tuple. With $t=z/(2\ell)$, joint domination and certain admission for the actual tuple give
+$\E[-\log_p b_*]=O_p(B)$ by integrating the resulting exponential tail capped at one. The first labels in the intersection occupy at least $\alpha b_*$ of $G$ and satisfy $F_h(u)=C(u)\hat h$ at all query positions.
+
+Put $g(u)=\Pr_h[h\in H,\ F_h(u)=C(u)\hat h]$. The one-point test gives $g(u)\ge\alpha b_*$. In each triple test the matrix of the additive defect of $C$ kills all the indicated $\hat h$ by bilinearity of $F_h$. Its rank is at most $1-\log_p(\alpha b_*)$ by counting elements of its kernel. All experiments have the same marginal law of $e,\psi$. Fix one choice for which the sum of $\E[-\log_p g]$ and the two expected defect ranks is $O_p(B)$.
+
+Apply Appendix~\ref{app} first to $x\mapsto C(x,y)$ for each $y$. This gives a table linear in $x$ at mean rank cost $O_p(B)$. The mean defect rank in $y$ increases by at most three times that cost by uniformity of each marginal. Apply the linear pencil version of the same result in $y$ with $x$ as the linear side variable. We obtain a bilinear table $A$ with
+\[
+ \E_u[\rk(C(u)-A(u))-\log_p g(u)]\ll_p B.
+\]
+At a fixed $u$ group the labels counted by $g(u)$ by the value of $(C(u)-A(u))\hat h$. Two independent uniform labels $h,h_0$ lie in the same group with probability at least $g(u)^2p^{-\rk(C(u)-A(u))}$, by Cauchy--Schwarz. On this event
+$F_h(u)-F_{h_0}(u)=A(u)(h-h_0,0)$.
+Average in $u$ and apply Jensen. Fixing a suitable $h_0\in H$ gives an affine trilinear table $P(h)$, defined by its contraction $F_{h_0}(u)+A(u)(h-h_0,0)$, with
+\[
+ \E_h\one_H(h)b(T_h\circ(\psi,1)-P(h))\ge p^{-O_p(B)}.
+\]
+Here the bias counts equality of contractions after averaging the $Z$ slot. Threshold at half the lower bound and use \cite{CY}, then restore the uncorrected $T_h$ by \eqref{probemap}. This proves Proposition~\ref{fit}.
+
+\section{Proof of Theorem~\ref{main}}
+Whenever applying an inverse theorem stated for parameters below $1/2$, we cap its input lower bound at $1/4$. Put $k=1+\log_p(1/\delta)$. By the recursion for $U^5$ there is a set $H$ of density at least $\delta^{32}/2$ on which $\|\Delta_h f\|_{U^4}^{16}\ge\delta^{32}/2$. By \cite[Theorem 1.1]{GP} each such derivative correlates with $e(Q_h)$ for a circle-valued cubic $Q_h$ by at least $p^{-O_p(k)}$. For $T_h=\mathrm d^3 Q_h$ this yields
+\[
+ \test_3(\Delta_h f,T_h)=\|\Delta_h f\, e(-Q_h)\|_{U^3}^8\ge p^{-O_p(k)}
+\]
+since $U^3$ dominates the absolute mean. Write $g_z=\Delta_{z_1}\Delta_{z_2}\Delta_{z_3}f$. For fixed $z$, the Fourier series of $h\mapsto\E_x\Delta_h g_z(x)$ has nonnegative coefficients $|\widehat g_z(\xi)|^2$ of total mass at most one. Its pairing with $u_z(h)=\one_H(h)e_p(-T_h(z))$, extended by zero, is bounded by $\|u_z\|_{U^2}$ using the largest Fourier coefficient. Averaging and taking fourth powers shows
+\[
+ \E_{a+b=c+d}\one_{H^4}(a,b,c,d)b(DT(a,b,c,d))
+ =\E_z\|u_z\|_{U^2}^4\ge p^{-O_p(k)} .
+\]
+Threshold and use \cite{CY}. Proposition~\ref{fit} supplies $P(h)=P_0+M(h,\cdot)$ with $M$ four-linear and $\pr(T_h-P(h))=O_p(k)$ on a subset of $H$ of ambient density $p^{-O_p(k)}$ or greater.
+
+There is no need to symmetrize the three physical slots of $P(h)$. Lemma~\ref{strip} transfers the row estimate directly to $P(h)$. All other rows have nonnegative tests. Average over $h$, then remove the constant term using
+\[
+ \E_{x,h}\Delta_h g_z(x)e_p(-M(h,z))
+ =\left|\E_x g_z(x)e_p(-M(x,z))\right|^2 .
+\]
+The triangle inequality now gives $\test_4(f,M)\ge p^{-O_p(k)}$. Freeze the base point and apply Theorem~\ref{sym}. We obtain a form $S=\mathrm d^4P_4$ with $\pr(M-S)=O_p(k)$. A final application of Lemma~\ref{strip} yields
+\[
+ \|f e(-P_4)\|_{U^4}^{16}=\test_4(f,S)\ge p^{-O_p(k)} .
+\]
+Applying \cite[Theorem 1.1]{GP} once more and adding the resulting cubic to $P_4$ proves the theorem. For $p\ge5$ all phases here are classical up to constants by successive integration of the diagonal divided by the relevant factorial. \hfill$\square$
+
+\bigskip
+\noindent\textbf{Transition to the sixth norm.} Sections~\ref{capture} and~\ref{fit4} supply the stronger fitting assertion. Sections~\ref{sec:regular} and~\ref{sec:binary5} address the new symmetry problem. Section~\ref{sec:six} combines them.
+
+
+\section{The trilinear pencil estimate}\label{capture}
+We now pursue the sixth norm. This section supplies the extra estimate for fitting a table of four-linear forms. It specializes the common-factor method in \cite{H} to three slots. In this arity every error product has a unary side. We give the rank accounting explicitly since even a logarithmic factor lost here would affect the final conclusion.
+
+Let $W_i$ be the duals of the three physical spaces and put $W=W_1\otimes W_2\otimes W_3$. A list of proper factors consists of vectors on one slot or tensors on two slots. Its ideal in $W$ consists of sums of these factors multiplied by arbitrary complementary tensors. For a fixed list $\mathcal I$, the relative rank of $T$ is the least partition rank of $T-E$ with $E$ in that ideal.
+\begin{prop}\label{ran3}
+Let $h\mapsto T_h$ be a fixed linear map from a $b$-dimensional space into $W$. Suppose $K$ is any random linear subspace of labels such that $\pr(T_h)\le r$ for all $h\in K$ almost surely. There exists a fixed list of $O_p(r)$ proper factors whose ideal contains every $T_h$, $h\in K$, with probability at least $p^{-O_p(1+b)}$.
+\end{prop}
+
+\subsection{Normalizing a fixed list}
+Quotient the $W_i$ by all fixed unary spaces, and let $Q_i\le W_j\otimes W_k$ be the fixed matrix space opposite $i$. Require that each nonzero $t$-dimensional subspace of $Q_i$ contain a matrix of rank greater than $Lt$, where $L$ is a sufficiently large fixed constant. To achieve this, whenever a $t$-space fails, kill it by adding row and column restrictions of cost $O(Lt)$, using Lemma~\ref{pencil} repeatedly. This eliminates at least $t$ independent pair directions and never increases the number remaining. Repeat on all pairs. The effective ideal only grows, since an eliminated direction now lies in the unary ideal and the surviving directions can be lifted. Over any sequence of additions the total extra unary cost is $O(L)$ times the total number of added pair directions. Use deterministic choices throughout.
+
+Here is the needed estimate on a relation. Fix $\varnothing\ne S\subseteq[3]$. Suppose $F$ is supported on a space of dimension at most $3R$ in each slot $i\in S$ (that is, it belongs to their tensor product with the unrestricted other factors). Suppose
+\[
+ F\in \sum_i W_i Q_i+\text{unary terms in slots outside }S
+                 +\text{an error of partition rank }w,
+\]
+where the outside unary terms have total support dimension at most $C R$, for an absolute constant $C$. If $w\le R$, then $F$ admits the same type of expression using only the fixed $Q_i$ whose two slots are disjoint from $S$, with error rank $O_C(w+R/L)$. The outside unary terms may remain.
+
+To prove this, first quotient by the outside unary supports and all singleton sides of the error. In the resulting spaces the image of $F$ is a sum of three fixed-space terms. Write each as
+$\sum_{\nu\le t_i}\ell_{i\nu}q_{i\nu}$ with the $\ell_{i\nu}$ independent in the projected slot $i$ and the $q_{i\nu}$ independent in the projected $Q_i$. Lift the latter independently to the original normalized $Q_i$. Put $t=\sum_i t_i$. To test the term opposite $i$, quotient the other two slots by the spans of their multipliers. Further quotient one slot of $S$ by the support of $F$ there, killing $F$. If possible choose that slot distinct from $i$. At most $3R$ independent multipliers in slot $i$ are lost, and none are lost if the pair opposite $i$ meets $S$. The remaining independent multipliers force a subspace of the original $Q_i$ of dimension at least $t_i-3R$ (or $t_i$ in the latter case) to vanish after restrictions on the pair of total codimension at most $(C+4)R+t$. Every matrix in that subspace therefore has rank at most $(C+4)R+t$. The slope bound gives
+\[
+ t_i\le 3R+((C+4)R+t)/L,
+ \qquad t_i\le ((C+4)R+t)/L\quad\text{if }[3]\setminus\{i\}\text{ meets }S .
+\]
+Summing first gives $t=O_C(R)$ for $L\ge6$, then each term of the second kind costs $O_C(R/L)$ slices. Lift back using the original fixed matrices. The kernels of the initial quotients contribute only the outside terms and at most $w$ further slices. This proves the estimate with constants independent of $L$.
+
+\subsection{Halving the relative rank}
+Fix for now a deterministic subspace $K$ with maximum relative rank $\le v$, where $v\ge1$, in a normalized fixed ideal. We show how to cut this bound in half. Each halving uses $O(v)$ new factors before normalization and can be specified by $O(1)$ labels in the original ambient space. Constants do not depend on $b,v$ or the previous list. All averages in this step are over $K$.
+
+At level $k=1,2,3$ keep a decomposition, modulo the current fixed ideal,
+\[
+ T_h=\sum_{|S|=k}F_{h,S}+\mathcal R_h .
+\]
+For each $i\in S$ the component $F_{h,S}$ has support $U_{h,S,i}$ of dimension at most $R$ in $W_i$. Write $e=\E_h\pr(\mathcal R_h)$. Initially $k=1$, $R=v$, $e=0$ by a slice decomposition. At each level choose presentations minimizing the error rank subject to the uniform cap $R$, breaking ties deterministically on every ambient label. Thus these support tables are specified by the public data alone, even though useful labels will be chosen using $K$.
+
+For a fixed $S$ take the relation between the three components at $h,a,h+a$:
+\[
+ F_{h,S}+F_{a,S}-F_{h+a,S}.
+\]
+For every other $k$-set there is a supported slot outside $S$. Linearity of $T$ therefore gives precisely the preceding relation estimate with outside support $O(R)$ and $w=\pr(\mathcal R_h)+\pr(\mathcal R_a)+\pr(\mathcal R_{h+a})$. Its conclusion has three kinds of terms: fixed pairs disjoint from $S$, terms with $O(R)$ unary support outside $S$, and a partition error $O(w+R/L)$. When $w>R$ the whole left side costs at most $3R$ slices, so the same conclusion holds.
+
+Choose $i\in S$. For independent uniform $h,h'$ use the subspace estimate at the start of Appendix~\ref{app} on $U_{h,S,i},U_{h',S,i}$ at accuracy $\beta\in(0,1)$. This gives a fixed sum $Z_i$ of $O(1/\beta)$ sampled supports, dimension $O(R/\beta)$, with mean intersection dimension $O(\beta R)$ after quotienting by $Z_i$. Add $Z_i$ as fixed unary support. Because $h,h+a$ are independent for independent $h,a$, one can fix a single $a$ so the expected intersection for $h,h+a$ remains $O(\beta R)$ and $\E_h w=O(e)$ simultaneously, by normalized averaging. If $k\ge2$ add the support of $F_{a,S}$ on one slot of $S$ different from $i$ as fixed unary support. If $k=1$, expand $F_{a,S}$ in a basis of its $i$-support and add its at most $R$ complementary matrices as fixed pairs.
+
+In the quotient by the indicated new unaries, the anchor $F_{a,S}$ has disappeared or is a fixed disjoint-pair term. In slot $i$ apply a linear map killing the image of $U_{h+a,S,i}$ and fixing a complement of its intersection inside the image of $U_{h,S,i}$, with range in that complement. This is possible by extending a basis. In the other slots of $S$ project onto the current images of $U_{h,S,j}$. Do nothing outside $S$. These operations kill the shifted component and change $F_{h,S}$ by at most the intersection dimension in slice rank. They preserve fixed terms disjoint from $S$ and cannot increase the rank of the error. Each outside unary term now also has the specified supports on $S$, hence has supports in at least $k+1$ slots. Group by one such set, using the slot of the outside unary. Lift the slots of $S$ by sections of the new unary quotients. All restoration kernels are in the enlarged fixed ideal. This yields the desired expression of $F_{h,S}$ modulo that ideal. At $k=3$ there is no outside term.
+
+Do this separately for each $S$ on the same initial quotient, then add all fixed factors and normalize. All obtained expressions survive passage to the combined quotient. Taking a canonical presentation for the next level only improves the error. For some absolute $C$ independent of $\beta,L$ the resulting bounds are
+\[
+ R_{\rm next}\le C R,\qquad
+ e_{\rm next}\le C(e+\beta R+R/L).
+\]
+Use the deterministic cap $CR$ at the next level. Indeed the new moving supports use only the old current supports and the boundedly many outside supports of the relation estimate. The larger training spaces are fixed and are quotiented out. All sampled supports and anchor factors are determined by a bounded number of ambient labels for fixed $\beta$, by the canonical rule. Choose $\beta$ small and $L$ large in terms of $C$ so that after the three levels the error mean is at most $v/4$. With no remaining support types this bounds the mean relative rank. For any $h\in K$, averaging $T_h=T_a+T_{h-a}$ bounds the maximum relative rank by twice that mean, proving the halving.
+
+\subsection{Random subspaces}
+Use the independent-copy argument of Section~7.1 with these halvings and the current normalized list. At scale $v_j=r2^{-j}$ the sum of $m_j=\lceil2^{j/2}\rceil$ copies has maximum relative rank at most $m_j v_j$ in the common ideal. Its reduction to $v_j/2$ uses $O(1+j)$ ambient labels and $O(m_j v_j)$ additions before normalization. Fixed choices of the recorded labels determine the resulting ideal, also for labels outside the sampled sum, since the presentations were canonical. Taking the $m_j$th root of the joint probability for the most frequent record and conditioning as before costs $O((1+b)(1+j)/m_j)$ in negative log probability. Summing over $j$ and using the normalization accounting proves Proposition~\ref{ran3}.
+
+
+\section{Affine approximation for four-linear tables}\label{fit4}
+We prove Proposition~\ref{fit} with four-linear forms in place of trilinear forms, with exactly the same dependence on $B$. There are now three raw slots and a final output slot. Two changes are required in Section~7. We supply both. The method of square-free jets is adapted from \cite{H}. We retain distinct input blocks throughout to avoid any division by a factorial.
+
+\subsection{Correcting equations on three slots}
+Write $X=X_1\oplus X_2\oplus X_3$, $U=X_1\otimes X_2\otimes X_3$. For any good quadruple take the factors missing the output slot, as before. This gives at most $r$ equations on nonempty subsets of the raw slots. Regard each as a polynomial on $X$. Write $\mathcal S_0$ for their linear span. A uniform anchor $a\in X$ is a common zero with probability at least $p^{-r}$, by adding one equation at a time and conditioning on all but one slot occurring in that equation. Each nonempty fiber of previous solutions is a linear space in that slot and the new equation retains at least a $1/p$ fraction.
+
+We construct $\mathcal S_0\subseteq\mathcal S_1\subseteq\mathcal S_2$ of dimension $O_p(1+r)$ consisting of polynomials of degree at most one in each block. We simultaneously retain a set of anchors of ambient density at least $p^{-O_p(1+r)}$. The following construction is performed twice, for $i=0,1$. Begin with $\mathcal B_3=\mathcal S_i$. For $q=3,2$ let $\mathcal B_q$ be the current space of total degree at most $q$, and $\rho$ the current anchor density. For $Q\in\mathcal B_q$ let $\mu_Q=\Pr_a[dQ_a=0]$ on the unrestricted anchor space, with $dQ_a$ the formal differential. Then
+\[
+ \mu_Q^{2^{q-1}}\le b(D^q Q).
+\]
+Indeed $\mu_Q=\E_{v,a} e_p(dQ_a(v))$. Apply the $(q-1)$-fold difference bound for the mean in $a$ at fixed $v$ and Jensen. Only the degree-$q$ component of $Q$ contributes, and the final difference equals $D^q Q(v,\cdot)$ by expanding multilinear monomials.
+
+
+Remove all anchors at which $dQ_a=0$ for any $Q$ with $\mu_Q<\rho/(2p^{\dim\mathcal B_q})$. The loss is at most half. By \cite{CY}, for every remaining $a$ the image of
+$K_a=\{Q\in\mathcal B_q:dQ_a=0\}$ under the fixed linear map $Q\mapsto D^q Q$ has maximum partition rank $O_p(1+r)$. Apply Proposition~\ref{ran3} for $q=3$, or Section~7.1 for $q=2$, to the current conditional law. On a further event of conditional probability at least $p^{-O_p(1+r)}$ the image of $K_a$ lies in the ideal of $O_p(1+r)$ fixed proper factors.
+
+For each subset of $q$ distinct blocks restrict the $q$ argument slots of the difference to those blocks in increasing order. This gives the corresponding component of $Q$ exactly, including in characteristics two and three. Restrict the fixed factors accordingly and collect the resulting polynomials $D_j$, of degrees between one and $q-1$. Let $K_*$ be the fixed subspace of $\mathcal B_q$ whose degree-$q$ components lie in the resulting ideal using disjoint supports for products. Thus $K_a\subseteq K_*$ on the retained event. Choose linear sections of the multiplication maps on each support. They give, linearly in $Q\in K_*$,
+\[
+ Q=Q_{<q}+\sum_j D_j M_{Qj},
+\]
+where $M_{Qj}$ is a sum of complementary multilinear forms of degree $q-\deg D_j$. Fix the most frequent vector of values $d_j=D_j(a)$ among retained anchors at cost at most $p^{O_p(1+r)}$ in reciprocal density. Put
+\[
+ R_Q=Q_{<q}+\sum_j d_j M_{Qj},\qquad
+ \mathcal B_{q-1}=\operatorname{span}\{D_j\}+\{R_Q:Q\in K_*\}.
+\]
+This space retains the dimension bound and the degree bound per block. For $Q\in K_a$ we have
+\[
+ \begin{split}
+ Q(y)-Q(a)&=\sum_j (D_j(y)-d_j)(M_{Qj}(y)-M_{Qj}(a))
+                  +A_Q(y)-A_Q(a),\\
+ A_Q&=R_Q+\sum_j M_{Qj}(a)D_j\ \in\mathcal B_{q-1},
+ \qquad dA_{Q,a}=0 .
+ \end{split}
+\]
+After both $q$ steps set $\mathcal S_{i+1}=\mathcal B_3+\mathcal B_2+\mathcal B_1$. All spaces are fixed for the equation system, and all the assertions hold for each final retained anchor.
+
+
+Work in the ring with $t_j^2=0$ for $j=1,2,3$. Put $t_J=\prod_{j\in J}t_j$ and
+\[
+ y=a+\sum_{\varnothing\ne J\subseteq[3]}t_J v_J .
+\]
+Choose the $v_J\in X$ in increasing order of $k=|J|$, requiring the coefficient of $t_J$ in $Q(y)$ to vanish for all $Q\in\mathcal S_{3-k}$. At $k=1$ take the raw $x_j\in X_j\subseteq X$ and project to the common kernel of the differentials of $\mathcal S_2$ at $a$. At $k\ge2$ compute the coefficient from earlier choices, with $v_J=0$. As a functional of $Q$ this discrepancy vanishes on the kernel of the differential on $\mathcal S_{3-k}$. Indeed, in the displayed identity at $i=3-k$ the first factor in every product vanishes through order $k-1$ since $D_j\in\mathcal S_{i+1}$, and the second has zero constant term. Replace $Q$ by the critical $A_Q$ and repeat until reaching a linear or constant polynomial with zero differential. Thus the discrepancy vanishes as asserted. By linear duality the negative discrepancy is in the image of the map $v\mapsto(Q\mapsto dQ_a(v))$. Choose $v_J$ by a fixed linear section of this map. Inductively it depends multilinearly on the raw variables indexed by $J$, since only disjoint parameter sets contribute to any square-free coefficient.
+
+Use the linear map on $U$ defined on pure inputs by
+\[
+ \psi(x_1\otimes x_2\otimes x_3)=[t_1t_2t_3]\,
+      y^{(1)}\otimes y^{(2)}\otimes y^{(3)}
+\]
+where the superscripts denote projections to the blocks. For any original equation $E$ on slots $I$, the entire jet $E(y)$ vanishes, including its constant term. The partial contraction of $\psi$ is therefore zero, by extracting the same coefficient after multiplying $E(y)$ by the remaining tensor factors.
+
+As in Section~7.2, choose the anchor uniformly on the retained event. For each $J$ use an independent list of $O_p(1+r)$ uniform vectors in $X$, conditioned to span the relevant differential image after evaluation, to realize the linear section for $v_J$ (or the correction $v_{\{j\}}-x_j$). Take the sections directly into the coefficient spaces of the sampled lists, so each scalar coefficient depends multilinearly on its raw inputs even for dependent lists. The same spanning estimate applies. For distortion, expand the coefficient defining $\psi$ and subtract the raw tensor. Each remaining summand involves a correction with some nonempty index set $J$. Expand that correction in its list. The scalar coefficient uses the raw slots in $J$ and the other factor includes the output slot, so the difference on testing any four-linear form costs $O_p(1+r)$ partition products. For joint domination use the unrestricted anchor and lists and at most three raw queries, replacing all seven corrections at each query by fresh uniform coefficient vectors in the indicated lists. The probability of matching all prescribed corrections conditional on the retained data is at least $p^{-O_p(1+r)}$. Conditioning the anchor and lists incurs only another factor of the same order. This proves both required estimates.
+
+\subsection{Two linear side variables}
+The assertion in Appendix~\ref{app} holds with pencils replaced by matrices separately linear in two blocks. Here are all the changes. A polynomial matrix of degree at most two has graph height at most twice its rational rank by the minors formula. In the estimate for $PN$ or $NP$ the exterior power on a rank-$b$ space has degree at most $2b$, so the corresponding bound is $2h(N)+2b$. The contraction and height bookkeeping are otherwise identical. For the return operation take one directional derivative in each block in independent new directions. Each derivative doubles rank and height at most. Evaluate all old variables together along the random arc in the appendix. The new variables remain separately linear, and the rank bound after return is now $4m(\rk M+h(M)/(p^m-1))$. This operation fixes the input bilinear matrices after renaming. The same choice of $m=O(1+\log(1/\lambda))$ and sufficiently small $\lambda$ gives contraction. For numerical ranks specialize the two blocks successively, keeping the other block formal at the first step. The expected numerical rank is at least $(1-1/p)^2$ times the rational rank.
+
+\subsection{Conclusion of the fit}
+Use the cells of Section~7.3 with $U$ as above. There are now three additivity tests, each still using three pure inputs. The same tail estimate and averaging give a table with all three defect ranks bounded in mean by $O_p(B)$ and with the same logarithmic agreement estimate. Correct the three variables successively using zero, one and two linear side variables. Each correction increases the later defect means by at most three times its mean rank cost. The final collision argument in Section~7.3 with the trilinear table of matrices gives the asserted affine approximation for four-linear forms after restoring the original inputs. This proves the four-linear version of Proposition~\ref{fit} over every prime field.
+
+
+\section{Bilinear regularization and five-linear symmetry at odd primes}
+\label{sec:regular}
+
+We give a linear codimension bound for imposing free coordinates on a
+list of bilinear forms and all its copies on five slots. The argument
+works over every prime field. For a linear family of matrices
+$M\colon E\to\operatorname{Mat}_{a\times b}(k)$ over a field $k$, say
+that the family has \emph{slope greater than $L$} if
+\[
+ \max_{v\in D}\rk M(v)> L\dim D
+ \qquad (0\ne D\le E).
+\]
+All subspaces and ranks in this definition are over the indicated field.
+The zero label space satisfies the condition vacuously.
+
+\begin{lem}[Change of field for the slope]\label{lem:slope-descent}
+If the slope over $\F$ is greater than $8C$, where $C>0$, then the
+slope over $K=\overline{\F}$ is greater than $C$.
+\end{lem}
+\begin{proof}
+Write $m=\dim E$. Suppose there is a $t$-dimensional subspace
+$D\le E_K$ with $t>0$ and maximum rank $s\le Ct$. Choose a member of
+rank $s$ and put it in the form $\operatorname{diag}(I_s,0)$ by
+separate row and column operations. For each other member $N$, the
+lower right block of $N$ vanishes. Indeed, border the pivot block by
+any one of the remaining rows and columns in
+$\operatorname{diag}(I_s,0)+zN$. The determinant vanishes identically
+since $K$ is infinite, and its coefficient of $z$ is the corresponding
+entry of $N$. Thus the entire family on $D$ is supported on $s$ rows
+and $s$ columns in the sense that every possibly nonzero entry belongs
+to one of those rows or columns.
+
+View the family as a tensor in
+$E^*\otimes\F^a\otimes\F^b$. We use the weighted $G$-stable rank of
+Derksen \cite[Theorems 2.4, 2.5, 4.4 and Corollary 4.2]{D}. For positive weights
+$\alpha_1,\alpha_2,\alpha_3$, this is the infimum over choices of a
+basis in each factor of the minimum
+\[
+ \alpha_1\sum_i x_i+\alpha_2\sum_j y_j+\alpha_3\sum_k z_k,
+ \qquad x_i,y_j,z_k\ge0,\qquad x_i+y_j+z_k\ge1
+\]
+where the last inequality is imposed for each nonzero coefficient
+$(i,j,k)$ in these bases. Here the variables are real. The basis
+description follows by diagonalizing the one-parameter subgroups
+in Theorem 2.4 and using the support program in Theorem 4.4.
+Theorem 2.5 gives invariance under extension of our perfect base field.
+
+Set $\alpha=(1,1/(4C),1/(4C))$. Over $K$ choose a label basis
+adapted to $D$ and the row and column bases above. Cover all
+coefficients by the $m-t$ label coordinates outside $D$ and the $2s$
+row and column coordinates. Assigning weight one there and zero
+elsewhere gives cost
+\[
+ m-t+2s/(4C)\le m-t/2<m.
+\]
+Consequently there are bases and feasible variables over the base
+field, in the sense that the bases are defined over $\F$, with cost
+strictly less than $m$. Choose $u$ uniformly in $[0,1]$. Select labels
+with $x_i\ge u$, rows with $y_j\ge(1-u)/2$ and columns with
+$z_k\ge(1-u)/2$. These selections cover every nonzero coefficient
+since the three thresholds sum to one. Their respective probabilities
+are at most $x_i,2y_j,2z_k$. Hence some outcome selects $\ell$ labels
+and a total of $b'$ rows and columns with
+$\ell+b'/(8C)<m$. The span in $E$ of the dual basis vectors for the
+unselected labels has dimension $m-\ell>0$, and every member is
+supported on the selected rows and columns. Its rank is at most
+$b'<8C(m-\ell)$, contradicting the base-field slope.
+\end{proof}
+
+For a homogeneous quadric $Q$ on a vector space $X$, let $M_Q$ be
+the linear map $X\to X^*$ given by $x\mapsto dQ_x$. Equivalently,
+$(M_Qx)(y)=Q(x+y)-Q(x)-Q(y)$. This convention includes characteristic
+two, where square terms contribute zero. All polynomial rings here
+are rings of formal polynomials.
+
+\begin{lem}[Regularity from the polar matrices]\label{lem:quad-regular}
+Let $K$ be algebraically closed, let $X$ be a finite-dimensional
+$K$-space, and let $v\mapsto Q_v$ be a linear family of homogeneous
+quadrics on $X$ with label space $E$ of dimension $m$. If
+$v\mapsto M_{Q_v}$ has slope greater than $L$ for some $L>8$, then
+the quadrics for any ordered basis of $E$ form a regular sequence
+in $K[X]$.
+\end{lem}
+\begin{proof}
+We show that the zero locus has codimension at least $m$.
+Two estimates will control a sequence of linear restrictions.
+
+\paragraph{Dimension of rank strata.}
+For any current family with slope greater than $L/2$, the projective
+locus of labels of rank exactly $j$ has dimension at most $4j/L$,
+and every such rank is positive. Indeed, work in the affine label
+space at a nonzero point of rank $j$. In bases adapted to its matrix,
+the differentials of the bordered $(j+1)$-minors force every tangent
+matrix to the rank-at-most-$j$ locus to vanish outside the first $j$
+rows and columns. Each therefore has rank at most $2j$. As the matrix
+map is linear, the whole tangent space in the label space is a linear
+subspace with this rank bound. Its dimension is at most $4j/L$ by
+the slope. Local dimension is at most tangent dimension. This bounds
+each component meeting the exact rank stratum, and projectivizing
+only decreases the dimension.
+
+\paragraph{Restoring the slope.}
+After any further linear restriction of the variables, take a subspace
+of the current labels of largest dimension $t$ all of whose restricted
+polar ranks are at most $(L/2)t$. The zero subspace is allowed.
+Discard this subspace and retain a linear complement within the
+current labels. The retained family has slope greater than $L/2$,
+since any violating subspace of the complement could be added to
+the discarded one by rank subadditivity, contradicting maximality.
+
+At every stage the variable space is a subspace of $X$, and the
+retained label space a subspace of $E$. Let $J$ be the cumulative
+codimension of the variable restrictions, and $T$ the sum of the
+discarded dimensions so far. The discarded label spaces are in
+direct sum, as each new one lies in the previous retained complement.
+On the latest variable space every combination of these discarded
+labels has rank at most $(L/2)T$, by restriction and addition.
+Returning to $X$ restores at most $J$ rows and $J$ columns
+\emph{in total} for any such combination. The initial slope, applied
+to their direct sum when $T>0$, thus gives
+\[
+ LT < (L/2)T+2J,\qquad\text{and in all cases}\qquad T\le 4J/L.
+\]
+
+\paragraph{Restriction to radicals.}
+Start from an irreducible component $Y$ of the common zero locus
+of codimension $c_0$ in $X$. At each stage retain a nonempty
+irreducible closed set $Y'$ in the current variable space $X'$,
+of codimension $c$, on which all current quadrics vanish. Begin
+with $Y'=Y$. Write $E'$ for the current labels, of dimension $m'$.
+Stop if $c\ge m'$. Otherwise at every $x\in Y'$ the differentials
+of our quadrics lie in the annihilator of the tangent space of
+$Y'$ at $x$, which has annihilator dimension at most $c$. Hence
+some nonzero $v\in E'$ satisfies $M'_v x=0$, where $M'_v$ denotes
+the current polar matrix. The finitely many locally closed sets
+\[
+ \{(x,[v])\in Y'\times\mathbb P(E') :
+      M'_v x=0,\ \rk M'_v=j\},\qquad j\ge 1,
+\]
+therefore have projections covering $Y'$. For some $j$ one of
+these sets has dimension at least $\dim Y'$. Its projection to
+the labels has dimension at most $4j/L$ by the first estimate.
+The fiber dimension theorem gives a fixed $[v]$ of this rank
+with $\dim(Y'\cap\ker M'_v)\ge\dim Y'-4j/L$.
+Replace $X'$ by $\ker M'_v$, increasing $J$ by $j$, and take
+a component of largest dimension of that intersection as the new
+closed set. Its codimension in the new variable space is at most
+$c-j+4j/L$. Restore the slope by discarding labels as above.
+The new closed set still satisfies every retained equation.
+
+This process terminates because $c$ strictly decreases at each
+restriction. At the end
+\[
+ m-4J/L\le m-T\le c\le c_0-J+4J/L .
+\]
+It follows that $c_0\ge m+(1-8/L)J\ge m$. The reverse bound on the
+height of the ideal follows from the height theorem. A homogeneous
+list of $m$ positive-degree forms generating an ideal of height $m$
+in a polynomial ring is a regular sequence. Indeed, localize at
+the homogeneous maximal ideal, where the list is part of a system
+of parameters in a Cohen--Macaulay local ring. Regularity there
+implies graded regularity before localization, since any nonzero
+homogeneous element of a graded kernel remains nonzero there.
+This applies in every ordering of every basis, since the ideal is
+unchanged.
+\end{proof}
+
+\begin{prop}[Common bilinear coordinates on five slots]\label{prop:five-regular}
+Given a list of $r$ bilinear forms on an $\F$-space $V$, there
+is a subspace $W\le V$ of codimension $O(r)$ such that the span
+$B$ of the restricted list and its transposes on $W$ has the
+following property. On each pair $i<j$ among five copies of $W$
+place a basis of $B$ in the variables $(x_i,x_j)$. These
+$10\dim B$ quadrics form a regular sequence over $\F$, and their
+products give free coordinates in every square-free multidegree.
+The bases may be chosen independently on different pairs.
+\end{prop}
+\begin{proof}
+Take $L=16$ and $C=10L$. Begin with the span of the given
+forms and their transposes, of dimension at most $2r$. If the
+slope for ordinary matrix rank is not greater than $8C$, choose
+a $t$-dimensional subspace, $t>0$, whose maximum rank $v$ is at
+most $8Ct$. Repeated use of Lemma~\ref{pencil} makes that subspace
+zero on a product of two subspaces of total codimension at most
+$\sum_{i\ge0}6v/2^i=12v$. Indeed, quotienting the two dual factors
+amounts to restricting the original variables to the corresponding
+annihilators, and we stop when the rank is below one. Intersect
+the two subspaces and impose this common restriction on the whole
+list. Its span with the transposes is the image of the old span,
+of dimension reduced by at least $t$. Its transpose invariance
+persists. Thus each step costs at most $96Ct$ in codimension,
+and the sum of the $t$'s is at most $2r$. The process ends on
+the required common space $W$ with a transpose-stable $B$ of
+slope greater than $8C$ or with $B=0$.
+
+Over $K=\overline{\F}$ the matrix slope of $B_K$ is greater
+than $C$ by Lemma~\ref{lem:slope-descent}. In the direct sum of
+the ten label spaces $B_K$, a subspace of dimension $t>0$
+projects to dimension at least $t/10$ on some pair. Choose a
+member whose projection has rank greater than $Ct/10$. The
+polar matrix of the corresponding sum of quadrics on $W_K^5$
+has that matrix as an off-diagonal block. Its rank is therefore
+greater than $Lt$. Lemma~\ref{lem:quad-regular} gives regularity
+over $K$. Regularity descends to $\F$ since scalar extension is
+faithfully flat, or directly by extending each multiplication
+kernel to $K$.
+
+\paragraph{Free coordinates.}
+Let $R$ be the polynomial ring on $W^5$, graded separately in
+each slot, and $\mathfrak a$ the ideal of the displayed quadrics.
+For each multidegree $\nu$ choose any linear representatives
+$H_\nu\subset R_\nu$ for $(R/\mathfrak a)_\nu$, and put
+$H=\bigoplus_\nu H_\nu$. Introduce a formal variable $z_b$ per
+listed basis quadric $b$ with the same multidegree. The map
+\[
+ \F[z_b]\otimes_{\F} H\longrightarrow R,\qquad
+ F(z)\otimes h\longmapsto F((b)_b)h
+\]
+is onto by induction on total degree. Subtract a representative
+in $H$ and express the difference as a sum of quadrics times
+terms of smaller degree. If $\mathbf s$ denotes the five series
+variables, regularity yields the multigraded Hilbert series identity
+\[
+ \operatorname{Hilb}_{R/\mathfrak a}(\mathbf s)
+ =\operatorname{Hilb}_R(\mathbf s)
+   \prod_b(1-\mathbf s^{\deg b})
+\]
+by applying the exact sequence of multiplication by each
+successive quadric. Thus the source and target have the same
+finite dimension in each multidegree, giving injectivity too.
+
+In particular, for $I\subseteq\{1,\ldots,5\}$ put
+$H_I=H_{\epsilon_I}$ and let $B_J$ be the copy of $B$ on
+a pair $J$. Here $\epsilon_I$ is the indicator multidegree of $I$. The corresponding component reads
+\[
+ \bigoplus_{\mathcal P}
+ \left(\bigotimes_{J\in\mathcal P}B_J\right)
+ \otimes H_{I\setminus\bigcup_{J\in\mathcal P}J}
+ \ \xrightarrow{\ \sim\ }\ \bigotimes_{i\in I}W^*,
+\]
+where $\mathcal P$ runs over unordered collections of disjoint
+pairs in $I$, including the empty collection. A term in the
+list ideal is characterized by zero coefficient in the empty
+collection. This description holds for every choice of the
+representatives. The common restriction and transpose invariance
+make the family of ideals stable under all permutations of the
+five slots.
+\end{proof}
+
+
+\subsection{Five-linear forms over odd prime fields}\label{odd5}
+\begin{prop}\label{prop:odd5}
+For $p$ odd and $|f|\le1$, if $\test_5(f,M)\ge\eta>0$, there is a nonclassical symmetric five-linear $S$ with $\pr(M-S)\ll_p 1+\log_p(1/\eta)$.
+\end{prop}
+\begin{proof}
+Put $r=1+\log_p(1/\eta)$. By Lemma~\ref{perm} every permutation error costs $O_p(r)$ in partition rank. For $p>5$ ordinary averaging suffices. For $p=3,5$ choose $g=(1\,\dots\,p)$, acting by relabeling slots, and write $N=1+g+\cdots+g^{p-1}$. Decompose $Z=M-gM$ into partition products and kill the singleton sides by restriction of codimension $O_p(r)$. The surviving products have a bilinear and a trilinear side. Apply Proposition~\ref{prop:five-regular} to their bilinear factors. Work on the resulting common subspace $W$, using the space $B$ of that proposition on each pair. Write $I$ for the five-slot component of the ideal generated by the copies of $B$.
+
+If $p=3$, set $J=(W^*)^{\otimes3}\otimes B_{45}$, with $B_{45}$ in the last two slots. If $p=5$, set $J=0$. The free coordinate decomposition of Proposition~\ref{prop:five-regular} identifies $I/J$ with the direct sum indexed by nonempty matchings excluding the pair $45$ when $p=3$. Indeed the summands with $45$ present span exactly $J$ in that case, by expanding their complementary multiplier. Each indexing matching has size one or two. It cannot be fixed by $g$, since on a set of fewer than $p$ pairs a permutation of order dividing $p$ fixes each pair, whereas an individually fixed pair would have to consist entirely of fixed slots. Such a pair has been excluded.
+
+The residual representatives on complementary supports of these matchings can be chosen equivariantly. A support with a free orbit allows transport of one choice by $g$. An invariant complementary support here contains none of the cycled slots, since at least one of them belongs to the matching. On such a support the action is trivial. Therefore $I/J$ is a direct sum of groups of $p$ summands freely permuted by $g$. On each group identify the summands by transport. The kernel of $N$ is the subspace of tuples summing to zero, exactly the image of $1-g$ by taking cyclic partial sums.
+
+Since $NZ=0$, there is $U\in I$ with $Z=(1-g)U$ modulo $J$. Hence $M-U$ is invariant modulo $J$. For $p=3$ lift its class by a linear section on the last two slots of the quotient by $B_{45}$, tensored with the identity in the other slots. This commutes with $g$. For $p=5$ no lift is needed. The resulting invariant tensor differs from the restricted $M$ by an element of $I$, of rank at most $10\dim B$ by grouping multipliers. Pull back by a common projection, then average over the $5!/p$ cosets of $\langle g\rangle$ in $S_5$. This number is invertible in both fields. The permutation bounds now give a symmetric $T$ with $\pr(M-T)=O_p(r)$.
+
+At $p=5$ no extra identity is needed. At $p=3$ we have $\test_5(f,T)\ge3^{-O(r)}$ by Lemma~\ref{strip}. For a proportion at least $3^{-O(r)}$ of last increments $z$, the four-linear test for $T(\cdot,\cdot,\cdot,\cdot,z)$ with $\Delta_z f$ has size at least $3^{-O(r)}$. By the characteristic-three argument in Section~5,
+\[
+ K(x,y,z)=T(x,x,x,y,z)-T(y,y,y,x,z)
+\]
+has matrix rank $O(r)$ in $x,y$ for each such $z$. It is trilinear, so $b(K)=\E_z3^{-\rk K(\cdot,\cdot,z)}\ge3^{-O(r)}$. By \cite{CY} it has slice rank $O(r)$. Restrict to the common kernel of the singleton factors and pull back by projection. The resulting tensor satisfies \eqref{ncs} at the claimed cost.
+\end{proof}
+
+
+\section{Five-linear symmetry in characteristic two}\label{sec:binary5}
+
+We use Proposition~\ref{prop:five-regular}. For clarity,
+the exact input here is that a transpose-stable list of $O(r)$ bilinear
+forms can be restricted to a common subspace of codimension $O(r)$
+where all its restrictions lie in a transpose-stable space $B$ of
+dimension $O(r)$, with copies of a basis on all ten pairs forming a
+regular sequence in the polynomial ring on five distinct slots.
+Only the first two relations of the corresponding Koszul complex
+will be used.
+
+\begin{prop}[Ordinary five-linear symmetry]\label{prop:binary5ord}
+Let $V$ be a binary vector space and $M$ a five-linear form on $V$.
+If $\pr(M+gM)\le r$ for every $g\in S_5$, there is a symmetric
+five-linear form $T$ with $\pr(M+T)\ll r$.
+\end{prop}
+\begin{proof}
+Put $G=S_5$ with its left action by relabeling. Choose partition
+decompositions for all $M+gM$, taking the empty decomposition at the
+identity. Kill all singleton factors at total codimension $O(r)$.
+Apply the stated regularization to the remaining bilinear factors and
+their transposes, obtaining $W\le V$ of total codimension $O(r)$ and
+a space $B$ on $W$. All subsequent restrictions are common to the five
+slots. Write $X=W^*$ and $X_J=\bigotimes_{i\in J}X_i$ for the tensor
+product of copies of $X$ indexed by slots in $J$. A subscript on $B$
+specifies its pair of slots, in increasing order, with reversal acting
+by transpose.
+
+\paragraph{The relations between pair decompositions.}
+Define the two spaces
+\[
+ E_B=\bigoplus_{|I|=2} B_I\otimes X_{I^c},\qquad
+ R_B=\bigoplus_{\{I,J\}} B_I\otimes B_J\otimes X_{(I\cup J)^c},
+\]
+where the second sum is over unordered sets of two disjoint pairs.
+There are equivariant maps
+\[
+ 0\longrightarrow R_B\xrightarrow{\partial}E_B
+ \xrightarrow{m}X_{[5]}.
+\]
+Here $m$ multiplies and sums. The map $\partial$ sends a product
+$b_I c_J\ell_k$ to the sum of $b_I\otimes(c_J\ell_k)$ in the $I$
+component and $c_J\otimes(b_I\ell_k)$ in the $J$ component, where
+$k$ is the unused slot. The sequence is exact at $R_B,E_B$. Indeed,
+this is multidegree $(1,1,1,1,1)$ of the Koszul complex of the given
+regular sequence. Exactness in positive homological degrees follows
+inductively by adjoining one generator at a time, taking the mapping
+cone of multiplication by that generator on the previous complex.
+The induced multiplication is injective on the previous degree-zero
+homology by regularity. Three generators cannot occur in this
+multidegree, and two can occur only on disjoint pairs. Signs agree in
+characteristic two.
+
+Choose $z(g)\in E_B$ representing $(M+gM)|_{W^5}$, with $z(1)=0$.
+By exactness there are unique $a(g,h)\in R_B$ with
+\[
+ \partial a(g,h)=z(g)+g z(h)+z(gh).
+\]
+Applying $\partial$ to the following expression, expanding and using
+injectivity gives
+\begin{equation}\label{eq:binary5two}
+ g a(h,k)+a(gh,k)+a(g,hk)+a(g,h)=0.
+\end{equation}
+
+\paragraph{Making these identities exact in the pair components.}
+As in the quartic argument, embed $B$ in an abstract space $L$ of
+dimension at most $2\dim B$ with a basis in pairs exchanged by
+transpose. For each trivial block of $B$ kill the diagonal linear
+functional of its symmetric generator and realize its added half by
+a strictly upper triangular matrix. This gives a transpose-equivariant
+map from $L$ to the actual bilinear forms on a further subspace
+$W_1$ of codimension $O(r)$ in $W$, extending restriction on $B$.
+The map need not be injective.
+
+Form $R_L,E_L$ by replacing $B$ by $L$ and $X$ by $W_1^*$, treating
+the copies of $L$ as formal labels. Define $\partial_L$ as before,
+realizing the label inside the cubic factor as an actual bilinear
+form and leaving the other label formal. Define $m_L$ by realization
+and multiplication. These maps commute with relabeling and with the
+maps from $R_B,E_B$ given by inclusion of labels and restriction of
+the other slots. We have $m_L\partial_L=0$. We will only use
+\eqref{eq:binary5two} and the displayed identity preceding it after
+this change of spaces, so no exactness on the new spaces is required.
+
+View $R_L$ as a permutation of copies of $W_1^*$. Each copy is indexed
+by two disjoint pairs bearing basis labels of $L$, the remaining slot
+being determined. Equivalently, each pair bears a color (a two-element
+transpose orbit of labels) and an orientation (the choice of label
+within that orbit). A permutation fixing a configuration of two
+different colors fixes each oriented pair pointwise and hence is the
+identity. Configurations with the same color on both pairs number
+$O(\dim L)$, since the number of slots is fixed. For each such
+configuration and each $g,h\in G$ kill its linear functional in
+$a(g,h)$, restricting to a common $W_2\le W_1$ at cost $O(r)$.
+Restrict the raw slots and all realizations accordingly, retaining $L$
+as an abstract space.
+
+The remaining components of $a$ lie on free $G$-orbits. On one such
+orbit identify coordinates with functions $G\to W_2^*$, with left
+translation. Put $b(g)(j)=a(j^{-1},g)(1)$ on that orbit. Applying
+\eqref{eq:binary5two} at $(j^{-1},g,h)$ in coordinate $1$ yields
+\[
+ a(g,h)(j)=b(h)(g^{-1}j)+b(gh)(j)+b(g)(j).
+\]
+Set $b$ to zero on the discarded orbits. Replacing $z(g)$ by
+$z(g)+\partial_L b(g)$ thus preserves its image under $m_L$ and gives
+\begin{equation}\label{eq:binary5one}
+ z(gh)=z(g)+g z(h)
+\end{equation}
+in the direct sum of the ten pair components.
+
+\paragraph{Diagonals of the cubic factors.}
+For each pair $I$ let $s_I$ exchange its two slots.
+The component $z(s_I)_I$ is fixed by $s_I$, by
+\eqref{eq:binary5one}. This involution acts on that component by
+transpose on $L$ alone. Since its basis consists of exchanged pairs,
+every fixed vector is in the image of $1+s_I$. Choose $u_I$ with
+$(1+s_I)u_I=z(s_I)_I$ for each $I$. Replacing $z(g)$ by
+$z(g)+u+gu$ for $u=(u_I)_I$ makes $z(s_I)_I=0$ simultaneously.
+On actual tensors this adds $m_L(u)$ to $M|_{W_2^5}$, at cost at
+most $10\dim L$ in partition rank. Call the resulting tensor $M_1$.
+
+Take $s=(34)$ and evaluate $M_1+sM_1=m_L z(s)$ at $x_3=x_4=y$.
+The left side is zero. Pair components interchanged by $s$ cancel
+because $s z(s)=z(s)$, and the $34$ component is zero. The three
+remaining pairs are $12,15,25$. In each such component every cubic
+coefficient in the formal label basis is symmetric in slots $3,4$.
+On repeating $y$ it becomes bilinear in $y$ and the unused argument,
+since the two cross terms cancel. We therefore have an identity
+\[
+ F_{12\mid y5}+F_{15\mid y2}+F_{25\mid y1}=0
+\]
+on four slots, with each summand of matrix rank at most $\dim L$
+across the indicated matching. Lemma~\ref{match} makes each summand
+zero on a common $W_3\le W_2$ at further codimension $O(r)$.
+
+Now replace $L$ by its actual image $B'$ on $W_3$ and restrict
+the remaining slots. This equivariant operation preserves
+\eqref{eq:binary5one} and $z(s_I)_I=0$. In the $12$ component,
+vanishing of $F_{12\mid y5}$ implies that every cubic coefficient
+in a basis of $B'$ vanishes when slots $3,4$ coincide. This follows
+from linear independence of the actual bilinear forms on slots
+$1,2$. Passing to the image here avoids any assumption on the
+kernel of the earlier realization.
+
+\paragraph{Removing the remaining error.}
+Let $H=\operatorname{Stab}(12)=\langle(12)\rangle\times S_{345}$
+and $q(g)=z(g)_{12}$ for $g\in H$. Then $q((12))=0$, and the
+commutation relations show that $q(g)$ for $g\in S_{345}$ takes
+values in
+\[
+ Y=(B')^{\mathsf{transpose}}\otimes (W_3^*)^{\otimes 3},
+\]
+where the superscript denotes the fixed space. The cubic coefficients
+of $q(s)$ are symmetric in slots $3,4$ with zero diagonal. They
+are therefore sums of a form and its swap in these slots, by taking
+strictly upper triangular parts in a common basis for each value of
+the third basis index. Thus $q(s)=(1+s)v$ for some $v\in Y$.
+
+On $Y$ let $g\in S_{345}$ act affinely by $w\mapsto q(g)+gw$.
+This is an action by \eqref{eq:binary5one}, and $v$ is fixed by $s$.
+The sum of the three images of $v$ over the left cosets of
+$\langle s\rangle$ is fixed by the whole group, since an affine map
+preserves sums of three points in characteristic two. This sum $v_0$
+is also fixed by $(12)$ under the affine action. Consequently
+$q(g)=v_0+gv_0$ throughout $H$.
+
+Correct $z$ by $u+gu$ with $u$ supported on $12$ and equal there
+to $v_0$. For the resulting cocycle $z'$ we have $z'(h)_{12}=0$
+for $h\in H$. For each $I$ put $v_I=z'(g_I)_I$ for any $g_I$
+carrying $12$ to $I$. Right multiplication of $g_I$ by an element
+of $H$ does not change this value. Using $g g_{g^{-1}I}$ as the
+choice for $I$ gives $z'(g)=v+gv$. Hence one last correction gives
+a symmetric tensor. These last two corrections together have rank
+at most $10\dim B'$ after multiplication. Pull back by a projection
+$V\to W_3$, paying at most $5\cod_V W_3$ more in partition rank by
+telescoping. All costs are $O(r)$.
+\end{proof}
+
+\begin{thm}[Binary five-linear symmetry under a cube test]\label{thm:binary5}
+Suppose $|f|\le1$ and $\test_5(f,M)\ge\eta>0$ on a binary vector
+space. There is a nonclassical symmetric five-linear form $S$ with
+$\pr(M-S)\ll 1+\log_2(1/\eta)$. The same conclusion holds under
+the five-variable subset-sum test of Theorem~\ref{sym}, with five
+directions in place of four.
+\end{thm}
+\begin{proof}
+For the subset-sum version first apply Lemma~\ref{strip} with the
+full vertex, replacing $\eta$ by $\eta^{32}$. Write
+$R=1+\log_2(1/\eta)$. Lemma~\ref{perm} and
+Proposition~\ref{prop:binary5ord} give a symmetric $T$ with
+$\pr(M-T)\ll R$. By Lemma~\ref{strip},
+$\test_5(f,T)\ge 2^{-O(R)}$.
+
+Put $D(u,v,w,t)=T(u,u,v,w,t)$. It is four-linear by symmetry and
+characteristic two, symmetric in its last three slots, and satisfies
+\begin{equation}\label{eq:binary5double}
+ D(u,v,v,w)=D(v,u,u,w).
+\end{equation}
+Use the invertible substitution
+$(h_1,\ldots,h_5)=(u,u+b,v,w,t)$ and freeze the base point and $b$
+with absolute inner average at least $2^{-O(R)}$. The phase is
+$D(u,v,w,t)+T(u,b,v,w,t)$, and every vertex is a function of a
+subset sum of the four remaining variables, since $2u=0$. By
+Lemmas~\ref{strip} and~\ref{perm} all permutation errors of this
+phase have rank $O(R)$. Its second term is symmetric, so this bound
+holds for the permutation errors of $D$.
+
+Use the formal part of the binary quartic argument in Section~6,
+with the distinguished slot now $1$. For the subgroup fixing $1$
+take the empty decompositions of the zero errors of $D$. The
+resulting formal cocycle vanishes on that subgroup. Its final
+representative, given by reversal of the order of the two pairs
+when the pair containing $1$ is placed second, also vanishes there.
+The total correcting element of the formal matching module is
+therefore invariant under the subgroup. On a subspace $U$ of
+codimension $O(R)$ this gives a correction $Q$ such that $D'=D+Q$
+is symmetric in its last three slots and
+\begin{equation}\label{eq:binary5swap}
+ D'(u,v,w,t)+D'(v,u,w,t)
+ =A(u,w)A(v,t)+A(u,t)A(v,w)
+\end{equation}
+for an alternating bilinear form $A$. All forms in this identity
+are taken on $U$.
+
+We spell out the structure forced by the subgroup invariance,
+since an arbitrary low-rank correction of $D$ need not lift in the
+required manner. The subgroup permutes the three matchings
+transitively. In the matching $12\mid34$ its stabilizer swaps
+$3,4$ and fixes $1,2$. Thus in an expansion in a basis on pair $12$
+the label on pair $34$ is invariant under transpose. Every such
+invariant in the enlarged formal space realizes as an alternating
+form, since the basis consists of freely exchanged pairs. Relabeling
+gives the other two components. Hence $Q$ is a sum of $O(R)$ terms
+\[
+ P(u,v)B(w,t)+P(u,w)B(v,t)+P(u,t)B(v,w),
+\]
+where $P$ is bilinear and $B$ is alternating.
+
+For each term take a symmetric trilinear form $C$ on $U$ satisfying
+$C(u,u,v)=P(u,v)$. Prescribe $C(e_i,e_i,e_j)=P(e_i,e_j)$ in a
+basis, extend by symmetry and set entries with three distinct
+indices to zero. Each prescribed multiset has a unique repeated
+index, and the repeated contraction is bilinear, which proves the
+identity. Form the symmetric tensor
+\[
+ \sum_{\substack{I\subset [5]\\ |I|=3}} C(x_I)B(x_{I^c}).
+\]
+Its rank is at most ten. At $x_1=x_2=u$ the terms separating the
+repeated slots cancel in pairs and the term with both slots in $B$
+vanishes. The remaining terms give exactly the indicated summand
+of $Q$. Adding all such tensors to $T|_{U^5}$ gives a symmetric
+$T'$ with repeated contraction $D'$ at cost $O(R)$.
+
+In particular \eqref{eq:binary5double} holds for $D'$ as well.
+Pull back $T',D',A$ to $V$ by a single projection onto $U$.
+The total change from $T$ to the pulled-back $T'$ has partition rank
+$O(R)$, so $\test_5(f,T')\ge 2^{-O(R)}$ by Lemma~\ref{strip}.
+
+\paragraph{The double repetition.}
+Define $J(u,v,w)=D'(u,v,v,w)=T'(u,u,v,v,w)$. This is trilinear
+and symmetric in $u,v$. Equation~\eqref{eq:binary5swap} with its
+last two arguments equal gives
+$D'(u,w,v,v)=D'(w,u,v,v)$, so $J$ is fully symmetric.
+We need the further identity $J(u,v,u)=J(v,u,v)$.
+For this use the invertible double substitution
+\[
+ (h_1,h_2,h_3,h_4,h_5)=(u,u+a,v,v+b,w).
+\]
+Fix the base point and $a,b$ with absolute inner average at least
+$2^{-O(R)}$. The phase is
+\[
+ J(u,v,w)+D'(u,v,b,w)+D'(v,u,a,w)+T'(u,a,v,b,w).
+\]
+All four terms are trilinear. Put
+$Z=\ker A(\cdot,a)\cap\ker A(\cdot,b)$, of codimension at most two.
+On $Z^3$ the last three terms are nonclassical symmetric.
+Indeed, $D'(u,v,b,w)$ is symmetric in $v,w$ and the swap of $u,v$
+has zero error by \eqref{eq:binary5swap}. Repeating $v=w$ gives
+$J(u,v,b)$, symmetric in $u,v$. The same argument applies to
+$D'(v,u,a,w)$. The last term is symmetric and its repeated form
+$D'(u,v,a,b)$ is symmetric in $u,v$ by \eqref{eq:binary5swap}.
+
+Choose a coset of $Z$ for each of $u,v,w$ retaining the absolute
+average bound. Translate to $Z^3$. The leading trilinear terms
+are the restrictions of the displayed terms, and each other term
+in the expansion misses a variable. The vertices are still functions
+of subset sums, with translations included in the functions.
+Apply Lemma~\ref{strip} on $Z$ to the full trilinear phase, so
+the missing-variable factors disappear. The resulting test has
+size at least $2^{-O(R)}$. Its phase is symmetric. By fixing the
+base point and applying \cite[Proposition 4.6]{T} there is
+$Z'\le Z$ of codimension $O(R)$ on which the phase is nonclassical
+symmetric. Subtracting the last three terms shows that $J$ has
+this property on $Z'$.
+
+Finally set $(u,v,w,t)=(u,v,u,v)$ in
+\eqref{eq:binary5swap} for $u,v\in Z'$. The left side equals
+$J(u,v,u)+J(v,u,v)=0$ and the right side is $A(u,v)^2$. Hence $A$
+vanishes on $(Z')^2$ and $D'$ is fully symmetric on $(Z')^4$.
+Pull back $T'|_{(Z')^5}$ to $V$ by projection, at further cost
+$O(R)$. The resulting symmetric form has symmetric repeated
+contraction, proving the assertion. It integrates by
+\cite[Proposition 3.5]{T}.
+\end{proof}
+
+
+\section{Proof at the sixth norm}\label{sec:six}
+\begin{thm}\label{six}
+For every fixed prime $p$ there are positive $c_{p,6},C_{p,6}$ such that if $|f|\le1$ on $\F^n$ and $\|f\|_{U^6}\ge\delta>0$, then some polynomial $P:V\to\T$ of degree at most five satisfies
+\[
+ \left|\E_x f(x)e(-P(x))\right|\ge c_{p,6}\delta^{C_{p,6}} .
+\]
+\end{thm}
+\begin{proof}
+Write $k=1+\log_p(1/\delta)$. Choose a set $H$ of density at least $\delta^{64}/2$ on which $\|\Delta_h f\|_{U^5}^{32}\ge\delta^{64}/2$. Apply Theorem~\ref{main} to find circle-valued quartics $Q_h$ with $|\E_x\Delta_h f(x)e(-Q_h(x))|\ge p^{-O_p(k)}$. Their fourth differences $T_h=\mathrm d^4 Q_h$ satisfy
+\[
+ \test_4(\Delta_h f,T_h)
+ =\|\Delta_h f\, e(-Q_h)\|_{U^4}^{16}\ge p^{-O_p(k)} .
+\]
+For $z=(z_1,z_2,z_3,z_4)$ put $g_z=\Delta_{z_1}\cdots\Delta_{z_4}f$. The Fourier estimate in Section~8 applied to $h\mapsto \E_x\Delta_hg_z(x)$ again gives
+\[
+ \E_{a+b=c+d}\one_{H^4}(a,b,c,d)b(DT(a,b,c,d))\ge p^{-O_p(k)} .
+\]
+Thresholding and \cite{CY} produce an ambient proportion at least $p^{-O_p(k)}$ of quadruples with error rank $O_p(k)$. Section~\ref{fit4} now gives an affine table $P_0+M(h,\cdot)$ with $M$ five-linear, approximating $T_h$ to rank $O_p(k)$ on at least $p^{-O_p(k)}|V|$ labels of $H$.
+
+Apply Lemma~\ref{strip} to the four-linear row tests. Average over all labels using nonnegativity, then discard $P_0$ by the squared Fourier coefficient identity in Section~8. Thus $\test_5(f,M)\ge p^{-O_p(k)}$. Proposition~\ref{prop:odd5} or Theorem~\ref{thm:binary5} supplies a nonclassical symmetric $S$ at partition distance $O_p(k)$. Integrate it to $P_5$ by \cite[Proposition 3.5]{T}. Lemma~\ref{strip} gives
+\[
+ \|f e(-P_5)\|_{U^5}^{32}=\test_5(f,S)\ge p^{-O_p(k)} .
+\]
+One last application of Theorem~\ref{main} supplies a quartic, which we add to $P_5$. As $p^{-O_p(k)}$ is a constant times a fixed power of $\delta$, this proves the claim.
+\end{proof}
+
+The same arguments give the order-five version of Theorem~\ref{sym}, by applying Lemma~\ref{strip} to the full vertex of a subset-sum test and then Proposition~\ref{prop:odd5} or Theorem~\ref{thm:binary5}. This is the next case of \cite[Conjecture 6.2]{T}.
+
+\medskip
+\noindent\textbf{Boundary of the argument.} The preceding proofs use the matrix estimates proved in Appendix~\ref{app}. The following higher-order statements are separate. Each additional inverse or regularization hypothesis is stated explicitly.
+
+
+\section{Repeated directions in arbitrary order}\label{sec:higher}
+
+Here we assume ordinary symmetry has already been obtained. For a symmetric
+$d$-linear form $S$ over $\F$ with $d\ge p+1$, put $m=d-p+1$ and write
+\[
+ B(x;y_1,\ldots,y_{m-1})=S(\underbrace{x,\ldots,x}_{p},y_1,\ldots,y_{m-1}),
+ \qquad
+ K(x,y,\vec z)=B(x;y,\vec z)-B(y;x,\vec z).
+\]
+The intermediate binomial coefficients $\binom pi$ vanish in $\F$, so $B$
+is multilinear. It is symmetric in its last $m-1$ arguments. Thus $K=0$
+is exactly the further symmetry required for integration \cite{T}.
+
+\begin{thm}\label{thm:repeated}
+Assume the polynomial inverse theorem for $U^p$ over $\F$, with
+correlation $\gg_p\delta^{O_p(1)}$ against a polynomial phase of degree
+at most $p-1$ for every $1$-bounded function of norm at least $\delta$.
+Suppose a $1$-bounded $f$ on $V$ satisfies
+\[
+ \left|\E_{u,h_1,\ldots,h_d}\Delta_{h_1}\cdots\Delta_{h_d}f(u)
+                 e_p(-S(h_1,\ldots,h_d))\right|\ge\eta>0 .
+\]
+Then $\pr(K)\ll_{p,d} L$, where $L=1+\log_p(1/\eta)$.
+If $d\le p+2$ or $d\le 2p-2$, there is a degree-at-most-$d$ polynomial
+$P\colon V\to\mathbb R/\mathbb Z$ such that its $d$th additive difference
+is $S'/p$ with $\pr(S-S')\ll_{p,d} L$.
+\end{thm}
+
+The only inverse input in this statement is in high characteristic
+(cf.\ \cite{H}). At $p=2$ it is Fourier inversion. We use the linear
+analytic-rank to partition-rank estimate \cite{CY}.
+
+\begin{proof}
+\emph{The case $d=p+1$.}
+Write $h_i=x+a_i$ for $1\le i\le p$, with $a_1=0$, and $h_{p+1}=y$.
+This is an invertible substitution. Fix the base point and the offsets
+so that the absolute inner average is at least $\eta$. Every cube vertex
+now depends on at most one of the $p+1$ forms
+\[
+ \mathcal L=\{x+t y:t\in\F\}\cup\{y\}.
+\]
+Besides $B(x;y)$, the expansion of the tensor yields terms
+$T(x,\ldots,x,y)$ of order $j+1\le p$, with $T$ symmetric and $j$
+copies of $x$. Each $T/p$ is the top difference of a polynomial of
+degree at most $j+1$ by \cite{T}, since in these orders the additional
+symmetry condition is vacuous. Expanding that difference at zero expresses
+its exponential as a product of functions of the displayed forms.
+Absorption therefore gives
+\[
+ \left|\Lambda((g_\ell)_\ell)\right|\ge\eta,\qquad
+ \Lambda((g_\ell)_\ell)=
+ \E_{x,y} e_p(-B(x;y))\prod_{\ell\in\mathcal L}g_\ell(\ell(x,y)),
+ \qquad |g_\ell|\le 1 .
+\]
+
+Suppose $p>2$. For each distinguished $\ell$, we have
+$|\Lambda|\le\|g_\ell\|_{U^p}$. Remove each other factor $g_k$ by Cauchy--Schwarz on
+cosets of $v_k V$ in $V^2$, where $k(v_k)=0$ and $\ell(v_k)=1$.
+At each step all copies of that factor are invariant under the new
+translation, and the other factors are differenced with an independent
+increment. After $p$ steps the bilinear phase has disappeared and the
+remaining average is $\|g_\ell\|_{U^p}^{2^p}$. We treat $p=2$ separately below.
+
+If $|\Lambda|\ge\rho$, let $F$ be the conditional average
+of the other factors including the phase given $\ell(x,y)$. Replacing
+$g_\ell$ by $\overline F$ gives an average $\E|F|^2\ge\rho^2$, so
+$\|F\|_{U^p}\ge\rho^2$. The inverse hypothesis replaces $g_\ell$
+by $e_p(q_\ell)$ while keeping $|\Lambda|\gg_p\rho^{O_p(1)}$.
+Here $q_\ell$ is classical, since its degree is below $p$.
+Repeating for all $p+1$ factors gives
+\[
+ \left|\E_{x,y}e_p(Q(x,y))\right|\gg_p\eta^{O_p(1)},\qquad
+ Q=\sum_\ell q_\ell(\ell(x,y))-B(x;y).
+\]
+
+\emph{Lowering the degree while preserving the forms.}
+Suppose $3\le j\le p-1$ is the largest degree of the $q_\ell$.
+Choose distinct $t_0,\ldots,t_j\in\F$. The total homogeneous degree-$j$
+part can be written
+\[
+ \sum_{i=0}^j R_i(x+t_i y)
+\]
+with homogeneous $R_i$ of degree $j$. Indeed, for any degree-$j$
+homogeneous $R$, the polynomial $R(x+t y)$ in $t$ has degree at most
+$j$ and leading coefficient $R(y)$. Both evaluation at any $t$ and
+extraction of that coefficient are linear combinations of the $j+1$
+chosen evaluations by interpolation.
+
+Let $D^j$ denote the full $j$th additive difference. The estimate
+$|\E e_p(Q)|^{2^j}\le \E e_p(D^jQ)$ and \cite{CY} imply
+$\pr(D^jQ)\ll_p L$. For $0\le k\le j$, restrict $k$ argument slots
+of $D^jQ$ to $(0,v)$ and the others to $(v,0)$, using an independent
+$v$ in each slot. The result is $\sum_i t_i^k D^j R_i$. The Vandermonde
+matrix is invertible, so each $D^j R_i$ has partition rank $O_p(L)$.
+Taking the diagonal and dividing by $j!$ writes $R_i$ as a sum of
+$O_p(L)$ products of positive degrees below $j$. For each product use
+\[
+ e_p(ab)=p^{-1}\sum_{\alpha,\beta\in\F}
+     e_p(\alpha a+\beta b-\alpha\beta).
+\]
+The total absolute coefficient sum is $p^{O_p(L)}$, so one choice of
+terms retains bias at least $p^{-O_p(L)}$. All the new polynomials still
+depend separately on the original forms and have degrees below $j$.
+Iterate to reach degree at most two.
+
+The resulting mixed bilinear part is $M=H-B$ with $H$ symmetric, since
+each quadratic in $x+t y$ contributes $t$ times its symmetric polar
+form. The other terms separate into functions of $x$ and of $y$.
+Cauchy--Schwarz and character orthogonality bound this final bias by
+$p^{-\rk(M)/2}$. Therefore $\rk(B-B^{\mathsf T})\le2\rk(M)\ll_p L$.
+
+\emph{The binary base case.}
+Here $d=3$ and after the substitution the average has the form
+$\E_{x,y}g(x)h(y)k(x+y)(-1)^{B(x;y)}$.
+Cauchy--Schwarz in $x$ removes $g$ and introduces a shift $t$ in $y$.
+Changing variables to $z=x+y$ gives
+\[
+ \eta^2\le\E_t
+ \left|\E_y\Delta_t h(y)(-1)^{B(y;t)}\right|
+ \left|\E_z\Delta_t k(z)(-1)^{B(z;t)}\right|.
+\]
+In particular the first factor has mean square at least $\eta^4$.
+Write $U_t h(y)=(-1)^{B(y;t)}h(y+t)$ on $L^2(V)$ with uniform measure
+and put $R=B-B^{\mathsf T}$. The operators
+satisfy $U_sU_t=(-1)^{B(s;t)}U_{s+t}$ and
+$U_sU_t=(-1)^{R(s,t)}U_tU_s$. If $v$ is a unit vector, then
+\[
+ \E_t|\langle U_t v,v\rangle|^2
+ =\langle Pv,v\rangle,\qquad
+ P=\E_t U_t vv^* U_t^* .
+\]
+Here $P$ commutes with every $U_s$, is positive and has trace one.
+Every nonzero common invariant subspace of the $U_s$ has dimension
+at least $2^{\rk(R)/2}$. Indeed, take a symplectic basis
+$a_i,b_i$ modulo the radical of $R$. On such a subspace choose a
+common eigenvector for the commuting unitaries $U_{a_i}$. Applying
+the products of the $U_{b_i}$ indexed by all subsets gives orthogonal
+vectors with distinct tuples of eigenvalues. Applying the dimension
+bound to the top eigenspace of $P$ gives
+$\|P\|\le 2^{-\rk(R)/2}$. Taking $v=h/\|h\|_2$ shows
+$\eta^4\le 2^{-\rk(R)/2}$ as required.
+
+\emph{Freezing the remaining slots.}
+For arbitrary $d$, a proportion at least $\eta/2$ of tuples
+$\vec z$ of the last $d-p-1$ directions give the order-$(p+1)$
+hypothesis with bound $\eta/2$ and function $\Delta_{\vec z}f$
+(the successive differences in those directions). For each such tuple
+$\rk K(\cdot,\cdot,\vec z)\ll_p L$. Hence
+\[
+ \E e_p(K)=\E_{\vec z}p^{-\rk K(\cdot,\cdot,\vec z)}
+ \ge p^{-O_p(L)} .
+\]
+By \cite{CY} this proves the partition-rank assertion.
+
+\emph{Correcting the full tensor.}
+If $m\le3$, each partition product in $K$ has a singleton side.
+On the common kernel of these linear factors $K$ vanishes, at cost
+$O_{p,d}(L)$ in codimension. Projecting $S$ onto this subspace in all
+slots changes it by partition rank at most $d$ times the codimension
+by telescoping, and the projected tensor integrates by \cite{T}.
+
+Suppose now $4\le m\le p-1$. Average $B$ over its $m$ slots to form
+a symmetric tensor $B_0$. This is allowed since $m!$ is invertible.
+As $B$ is already symmetric in the last $m-1$ slots, $E=B-B_0$ has
+partition rank $O_{p,d}(L)$ by the bound for $K$. Average a partition
+decomposition of $E$ over the last $m-1$ slots, preserving $E$.
+It becomes a sum of $O_{p,d}(L)$ terms of the form
+\[
+ \binom{m-1}{k}^{-1}
+ \sum_{\substack{J\subseteq\{1,\ldots,m-1\}\\|J|=k}}
+ C(x;y_J) A(y_{J^c}),\qquad 0\le k\le m-2 ,
+\]
+where $C$ is symmetric in its last $k$ slots and $A$ is symmetric.
+For each term choose a symmetric $(p+k)$-linear tensor $D$ with
+$D(x,\ldots,x,y_1,\ldots,y_k)=C(x;y_1,\ldots,y_k)$, with $p$
+copies of $x$. Prescribe these values on basis vectors and assign zero
+to unspecified multisets. Since $p+k<2p$, at most one basis label
+can occur at least $p$ times, so the prescription is consistent.
+Multilinearity of the repeated contraction gives the identity for
+all vectors.
+
+Sum $D(v_I)A(v_{I^c})$ over all $(p+k)$-subsets $I$ of the $d$ slots,
+with the same scalar $\binom{m-1}{k}^{-1}$. This symmetric tensor has
+partition rank at most $\binom d{p+k}$. Upon repeating $x$ in the first
+$p$ slots, any split of these slots between $D$ and $A$ vanishes by
+the coefficient $\binom pi$ for $0<i<p$. They cannot all lie in $A$,
+whose order is below $p$. The contraction is therefore exactly the
+indicated term of $E$. Subtracting all these tensors from $S$ gives a
+symmetric $S'$ with repeated contraction $B_0$ at the claimed rank cost.
+Apply \cite{T} to integrate $S'$.
+\end{proof}
+
+
+\subsection{Ordinary symmetry below twice the characteristic}
+\label{sec:cyclic}
+
+Write $W_I=\bigotimes_{i\in I}V_i^*$ for forms on distinct slots and
+$W_{\varnothing}=\F$. Products in this section always have disjoint
+supports. A list of forms on proper nonempty supports generates, in
+$W_I$, the sum of the spaces $bW_{I\setminus J}$ over listed forms
+$b$ on $J\subseteq I$. We call this the list ideal on $I$.
+
+\paragraph{The precise regularization hypothesis.}
+Here is the input needed from a square-free coordinate argument of
+the kind in \cite{H}. We state it separately since the arity in that
+manuscript is restricted. Fix $p\le d<2p$, a set $A$ of $p$ slots,
+its complement $B$, and a $p$-cycle $g$ on $A$ fixing $B$ pointwise.
+All slots start as copies of $V$. Given a $g$-stable list of $m$ forms,
+each of arity at most $p-1$, assume the following conclusion.
+One may restrict each $V_i$ to $X_i$ at total codimension $O_{p,d}(m)$,
+with the same restriction on all slots of $A$, and choose a list
+of $O_{p,d}(m)$ generators of degrees $2$ through $p-1$ on the
+restricted spaces. Its ideal contains the original restricted list,
+is $g$-stable on the family of supports, and admits free coordinates
+in every square-free degree through $[d]$. More explicitly, take a
+basis of the generator space on each support modulo the ideal on
+strictly smaller supports, and take linear representatives of each
+$W_I$ modulo its list ideal, now using $X_i$ in $W_I$. Multiplication
+must give a vector space isomorphism
+\[
+ \bigoplus_{\mathcal P}
+ \left(\bigotimes_{J\in\mathcal P} E_J\right)
+ \otimes R_{I\setminus\bigcup_{J\in\mathcal P}J}
+ \longrightarrow W_I .
+\]
+Here $\mathcal P$ runs over unordered collections of pairwise disjoint
+generator supports inside $I$, including the empty collection,
+$E_J$ denotes the chosen generator representatives, and $R_K$ the
+residual representatives. The condition concerns arbitrary such
+choices. Changing representatives only replaces a generator by
+terms on smaller supports or a residual by terms with additional
+generators, giving a triangular change of coordinates.
+
+One sufficient input for this hypothesis is free coordinates for
+strong lists through arity $d$ together with the following relative
+cleanup rule at degrees $2,\dots,p-1$. Whenever a $t$-dimensional
+space of labels fails the required slope test on a support whose
+proper subgrades have already passed, its span modulo the lower
+ideal can be put in the ideal of $O_{p,d}(t)$ new generators on
+strictly smaller supports. Here a failed test means that every
+member has relative partition rank at most the fixed slope times
+$t$. The slope thresholds on lower supports must suffice for this
+rule at every larger support. Indeed, always treat a failing support
+of smallest size, include all $g$-translates of the new generators,
+and retain only independent labels modulo the enlarged lower ideals.
+This costs at most $p$ times the stated number of new labels.
+At least $t$ labels disappear at the processed degree, and no new
+ones appear there or above. Unary generators are imposed by
+restriction. Weighting a label of degree $i$ by $M^i$, for a fixed
+$M$ larger than twice the maximal addition factor, bounds the total
+number of added and deleted labels by $O_{p,d}(m)$. This explains
+the equivariance and linear cost required here. The free-coordinate
+and relative cleanup assertions themselves are inputs to this argument.
+
+\paragraph{Cyclic correction.}
+Assume the regularization hypothesis above. If a $d$-linear form $T$
+on $V$ satisfies
+\[
+              \pr(T-\sigma T)\le r\qquad (\sigma\in S_d),
+\]
+then some fully symmetric $S$ satisfies $\pr(T-S)=O_{p,d}(r)$.
+
+\begin{proof}
+Set $Z=T-gT$ and $N=1+g+\cdots+g^{p-1}$, so $NZ=0$.
+Decompose $Z$ into at most $r$ partition products. For each cut
+splitting $A$, take the smaller factor, of arity at most
+$\lfloor d/2\rfloor\le p-1$. For a cut leaving $A$ intact, take
+the factor supported in $B$, of arity at most $d-p\le p-1$.
+Adjoin all cyclic translates and apply the hypothesis.
+In the restricted tensor space $W_{[d]}$ the defect belongs to the
+resulting ideal $I$. Write $J_B\subseteq W_B$ for the ideal of the
+generators supported entirely in $B$, and
+$J=W_A\otimes J_B$. If $B$ is empty, put $J_B=0$.
+
+Choose the generator spaces $E_K$ and the residual representatives needed for $I/J$ equivariantly. Indeed any support meeting $A$
+in a nonempty proper subset has a free orbit, so choices on one
+representative can be transported. On supports contained in $B$ the
+action is trivial. There are no generators containing all of $A$.
+For residual spaces on supports containing $A$ we need no equivariant
+choice in the following argument, since a term containing a generator
+meeting $A$ cannot have such a residual support.
+
+In the free expansion, $J$ consists precisely of summands containing
+at least one generator supported in $B$. This follows also by
+expanding the complementary multiplier of such a generator.
+Consequently $I/J$ is a direct sum indexed by nonempty collections
+of generators all meeting $A$. Each such collection has a free cyclic
+orbit. Otherwise a block in it would have $p$ disjoint translates.
+They would each meet $A$ once and could use no fixed slot of $B$.
+This would be a unary generator, which was removed by restriction.
+
+On the direct sum over a free orbit one has
+$\ker N=\operatorname{im}(1-g)$. To see this, transport all summands
+to one space, where $g$ just shifts the $p$ entries. Having zero sum
+is exactly the condition for solving the cyclic first-difference
+equations by partial sums. Apply this to $Z$ modulo $J$ and lift
+a solution to $U\in I$. The form $T-U$ is invariant modulo $J$.
+Take any linear section of $W_B\to W_B/J_B$ and tensor it with the
+identity on $W_A$. The resulting lift of the invariant class is
+$g$-invariant, since $g$ fixes $B$. Its difference from the restricted
+$T$ lies in $I$ and thus has partition rank $O_{p,d}(r)$, by grouping
+one complementary multiplier per generator.
+
+Pull back along projections $V\to X_i$ identical on $A$.
+The rank cost of replacing $T$ by its projected form is at most the
+sum of the codimensions, by telescoping in the slots. This gives a
+$g$-invariant form $T_0$ on all of $V$ at the same order of cost.
+Finally average $\sigma T_0$ over representatives of the left cosets
+$\sigma\langle g\rangle$ in $S_d$. The number of cosets is $d!/p$,
+a unit in $\F$ because $p\le d<2p$. Each translate differs from $T$
+by partition rank at most $r+\pr(T_0-T)$. Their average has the
+claimed bound and is fully symmetric.
+\end{proof}
+
+\subsection{Lifting the compression correction at degree \texorpdfstring{$2p-1$}{2p-1}}
+\label{sec:compression-lift}
+
+Let $d=2p-1$ and $j=p-1$, let $S$ be a symmetric $d$-linear
+form and set
+\[
+ C(x,y_1,\ldots,y_j)=(\Phi S)(x,y_1,\ldots,y_j)
+   =S(\underbrace{x,\ldots,x}_{p},y_1,\ldots,y_j).
+\]
+This is multilinear, since the mixed terms in the first argument have
+multiplicities divisible by $p$. Suppose exchanging $x$ with $y_1$
+changes $C$ by partition rank at most $r$. Then $S$ can be changed
+by partition rank $O_{p,d}(r)$ to a symmetric form whose compression
+is fully symmetric. This assertion uses the preceding
+regularization hypothesis in arity $p$ only.
+
+\begin{proof}
+By symmetry in the last $j$ slots, all permutations change $C$ by
+rank $O_j(r)$. Apply cyclic correction in arity $p$ to obtain a
+symmetric $C'$ with $\pr(C-C')=O_p(r)$. This step avoids averaging
+over the $p!$ permutations of the compressed tensor.
+The difference $D=C-C'$ is invariant under permutations of the $j$
+ordinary slots. Since $j!$ is a unit, average a partition decomposition
+of $D$ over those slots. Orient each cut with $x$ on the first side.
+After averaging the two factors internally and absorbing a scalar,
+each product gives a sum
+\[
+ \sum_{\substack{I\subseteq[j]\\ |I|=a}}
+      A(x,y_I) B(y_{[j]\setminus I}),\qquad 0\le a<j ,
+\]
+where $A$ is symmetric in its last $a$ arguments and $B$ is symmetric.
+The scalar before absorption is $\binom{j}{a}^{-1}$. There are
+$O_{p,d}(r)$ such sums.
+
+Choose a symmetric $(p+a)$-linear form $U$ with $\Phi U=A$. In a
+basis prescribe its entry on a multiset containing $p$ copies of
+$e_i$ by evaluating $A$ at $e_i$ and the remaining $a$ entries.
+There is at most one such repeated index since $p+a<2p$. Set all
+unprescribed entries to zero. Multilinearity of the compression
+proves the assertion on arbitrary vectors. Now define the symmetric
+shuffle product
+\[
+ (U*B)(h_1,\ldots,h_d)=
+ \sum_{\substack{K\subseteq[d]\\|K|=j-a}}
+ B(h_K) U(h_{[d]\setminus K}).
+\]
+It has partition rank at most $\binom{d}{j-a}$. On compression,
+a summand using $t>0$ of the $p$ repeated slots in $B$ occurs with
+multiplicity $\binom pt$ and vanishes after grouping, since
+$t\le j-a<p$. The surviving terms are exactly the indicated sum
+of products of $A$ and $B$. Subtracting all these lifts from $S$
+therefore produces a symmetric form $S'$ with $\Phi S'=C'$ and the
+claimed rank cost. By Definition~3.1 and Proposition~3.5 of
+\cite{T}, $S'$ is the total derivative of a circle-valued polynomial
+of degree at most $d$, with $\F$ identified with
+$\frac1p\mathbb Z/\mathbb Z$.
+\end{proof}
+
+
+\subsection{What would give higher inverse theorems}
+For odd $p$, suppose that polynomial inversion at $U^p$, the cyclic regularization hypothesis for each $p\le d<2p$, and the analogue of Proposition~\ref{fit} for tables of $(d-1)$-linear forms throughout this range are all available. The argument of Theorem~\ref{main}, starting from $U^p$, then proves polynomial inversion through $U^{2p}$. Indeed at the step $U^{d+1}$ the affine fit gives a $d$-linear test. Lemmas~\ref{perm} and~\ref{strip} and cyclic correction yield a symmetric test. At $d=p$ it integrates directly. At $p<d<2p$ Theorem~\ref{thm:repeated} and the endpoint argument above give the extra symmetry at linear rank cost. Lemma~\ref{strip} and the preceding inverse theorem complete the induction.
+
+This conditional implication leaves two separate issues. The square-free regularization and fitting hypotheses in the new arities have not been established here. Moreover, at $d\ge2p$ the final coset average in the cyclic argument can involve division by $p$. Controlling a single cycle does not suffice there. The bound on the partition rank of the repeated-direction error alone also does not give a lift of that error in arbitrary orders. We make no claim of a full all-orders proof.
+
+\appendix
+
+
+\section{Mean rank stability over every prime field}\label{app}
+
+The argument here adapts Appendices A and B of the anonymous manuscript \cite{H}. That manuscript in turn credits Appendices A and B of \emph{A candidate polynomial inverse theorem for the fifth Gowers norm} (25 November 2026), listed as [D5] in its source. The change for characteristic two is to use symmetric matrices only at the entrance to each contraction. We keep an arbitrary rectangular block at the exit and embed it afresh for the next contraction.
+
+\textbf{Lemma.} Let $G$ be a finite $\mathbb F_p$-space, $p$ any prime, and $P_h$ a table of same-sized rectangular matrices over a field containing $\mathbb F_p$. Write $\delta P(a,b)=P_a+P_b-P_{a+b}$. There is an additive table $T$ with
+\[
+\mathbb E_h \operatorname{rk}(P_h-T_h)
+\le C\mathbb E_{a,b}\operatorname{rk}\delta P(a,b)
+\]
+for an absolute $C$. If $P_h$ are homogeneous linear matrix pencils in $X=(X_1,\ldots,X_n)$ over $\mathbb F_p$, one may take $T_h$ to be such pencils as well. In this version one may measure rank either over $k=\mathbb F_p(X)$ or in expectation at uniform $X\in\mathbb F_p^n$. Group variables in averages are independent and uniform unless specified otherwise.
+
+\subsection{A contraction over a field}
+
+First record a subspace estimate. Given independent random subspaces $A,B$ with finite support, put $s=\mathbb E(\dim A+\dim B)$. For $0<\eta<1$ one can select a sum $D$ of $O(1/\eta)$ sampled spaces of the two types such that
+\[
+\dim D\ll s/\eta,\qquad
+\mathbb E\dim(\pi_D A\cap\pi_D B)\ll\eta s,
+\]
+where $\pi_D$ denotes quotient by $D$. In fact, let $D_i$ sum $i$ independent copies of each type, and $m_i=\mathbb E\dim\pi_{D_i}A$ for a fresh $A$. Adding a fresh $B$ lowers the marginal dimension of $A$ by exactly the intersection dimension in this quotient. Adding another independent space can only decrease it further. Thus the expected intersection is at most $m_i-m_{i+1}$. Average over $0\le i<\lceil1/\eta\rceil$ and select an outcome by summing the quantities normalized by their bounds. A quantity with zero expectation vanishes almost surely. The same proof permits an additional nonnegative cost subadditive under sums, bounding it by a constant times its mean input cost divided by $\eta$. It also works conditional on a finite parameter, choosing $D$ separately for each value.
+
+For odd $p$ first replace $P_h$ by $(P_h-P_{-h})/2$. The identity
+\[
+P_h+P_{-h}=\delta P(h,z)+\delta P(-h,h+z)
+\]
+bounds the mean change by twice the original mean defect rank, and subtracting defects bounds the new mean defect rank by the same quantity. In characteristic two every table already satisfies $P_{-h}=-P_h$. For one contraction embed the odd input as the symmetric matrix with diagonal blocks zero and off-diagonal blocks $P_h,P_h^\top$. This doubles ranks. Denote the embedded table again by $P$, its ambient tensor space by $V\otimes V$, and write
+\[
+K(a,b)=P_a+P_b+P_{-a-b},\qquad r=\mathbb E\operatorname{rk}K(a,b).
+\]
+Assume $r>0$ and fix $0<\lambda<1$. All implicit constants below are absolute.
+
+For independent $a,b,u,a_0$ put
+\[
+F(a)=P_{a+u}-P_a,\quad L(b)=P_b-P_{b-u},\quad Z=F(a_0).
+\]
+Since $F(a)-L(b)=K(a+u,b-u)-K(a,b)$, the mean ranks of $L(b)-Z,F(a)-Z$ are at most $2r,4r$, respectively. On the common annihilator of their row spaces, the two defects agree. Conditional on $c=-a-b$, before fixing $u$, the images of $K(a,b)$ and $K(a+u,b-u)$ are independent, because $a,a+u$ are then independent uniform labels. Use the subspace estimate with $\eta=\lambda$ to choose $Y_c$ of mean dimension $O(r/\lambda)$ such that the image of their intersection modulo $Y_c$ has mean dimension $O(\lambda r)$. Thus the rank of $K(a,b)$ on the common annihilator modulo $Y_c$ obeys this last bound. Fix $u,a_0$ by normalized averaging to preserve this and the two row dimension bounds up to absolute factors.
+
+Let $U_h$ sum $Y_h$, the two row spaces defined at $h$, and all three spaces at $-h$. Its mean dimension is $O(r/\lambda)$. For a uniform triple $(h_1,h_2,h_3)$ summing to zero put $A_i=U_{h_i}$ and $K=\sum_iP_{h_i}$. We have
+\[
+\mathbb E\operatorname{rk}
+ (\pi_{\sum_{i\in I} A_i}\otimes\pi_{\sum_{i\notin I} A_i})K
+ \ll \lambda r
+ \quad (\varnothing\ne I\subsetneq\{1,2,3\}).
+\]
+Indeed, the preceding estimate supplies the cut with $Y_c$ on the image side and the two row spaces on the other. Permutations of the triple and transposition give all cuts.
+
+For $(a,b,-a-b)$ write $A=U_a,B=U_b,C=U_{a+b}$. In $(\pi_B\otimes\pi_C)K(a,b)$ project further onto $\pi_B A$ and $\pi_C A$ using any linear retractions. The difference has mean rank $O(\lambda r)$ by telescoping the two projections and using the cuts $(A+B,C)$ and $(B,A+C)$. Lift the resulting tensor by linear sections to $J(a,b)\in A\otimes A$. Thus
+\[
+\mathbb E\operatorname{rk}(\pi_B\otimes\pi_C)(K(a,b)-J(a,b))\ll\lambda r.
+\]
+
+Take independent $t$, write $H(b,t)=U_b+U_t+U_{t-b}$, and set $L_1=H(b,t),L_2=H(a+b,a+t)$. Apply $\pi_{L_1}\otimes\pi_{L_2}$ to
+\[
+K(a,b)-K(a,t)=K(b,t-b)-K(a+b,t-b).
+\]
+On the right use the two cuts $(U_b+U_t,U_{t-b})$ and $(U_{t-b},U_{a+b}+U_{a+t})$. Both argument pairs are uniform. On the left the two lift estimates apply, so the projected difference $J(a,b)-J(a,t)$ has mean rank $O(\lambda r)$. Each $(A,L_i)$ has the same product law. The subspace estimate at accuracy $\lambda^2$ gives a fixed $D$ of dimension $O(\lambda^{-3}r)$ such that, writing bars for quotient images,
+\[
+\mathbb E\dim(\bar A\cap\bar L_i)\ll\lambda r,\qquad
+\mathbb E\dim(\bar A\cap\bar B)\ll\lambda r.
+\]
+For the second bound use $B\subseteq L_1$. On the two factors of $\bar A\otimes\bar A$ the projections by $\bar L_i$ lose at most the stated intersection dimensions in rank. The resulting rank is bounded by the earlier rank modulo $L_1,L_2$ since the new maps factor through those quotients. Consequently
+\[
+\mathbb E\operatorname{rk}(\overline{J(a,b)}-\overline{J(a,t)})\ll\lambda r.
+\]
+
+Set $B_t(h)=\overline{J(h,t)}$ and $E=\bar K-\sum_i B_t(h_i)$. For any distinct $j,k$,
+\[
+\mathbb E\operatorname{rk}(\pi_{\bar A_j}\otimes\pi_{\bar A_k})E\ll\lambda r.
+\]
+The terms for $j,k$ vanish there, and for the remaining label use the lift and comparison estimates, permuting the uniform triangle independently of $t$. For any linear map $N$ and target subspaces $S,T$,
+\[
+\operatorname{rk}N\le\operatorname{rk}\pi_SN+\operatorname{rk}\pi_TN+\dim(S\cap T)
+\]
+by the injection of the quotient by $S\cap T$ into the two quotients together. Keep $j$ fixed and apply this inequality on the second factor with the other two spaces. Apply it again on the first factor with spaces $1,2$. Every pair of labels is independent, so the pair intersection bound gives $\mathbb E\operatorname{rk}E\ll\lambda r$.
+
+Select $t$ by averaging and lift $\bar P_h-B_t(h)$ by the same section on both factors. The resulting table has mean triangle-sum rank $O(\lambda r)$ and mean distance from $P$ at most $2\dim D+\mathbb E\dim U_h$. Keep the original rectangular block. At odd primes take its odd part, so the additive defect is half the difference of two opposite triangle sums. At two the triangle sum is already the additive defect. Undoing the notation for the embedding, we have constructed $Q$ satisfying
+\[
+\mathbb E\operatorname{rk}\delta Q\le C_0\lambda r_0,\qquad
+\mathbb E\operatorname{rk}(P-Q)\ll\lambda^{-3}r_0,
+\qquad r_0=\mathbb E\operatorname{rk}\delta P.
+\]
+For ordinary matrices choose $C_0\lambda<1/2$ and iterate. Once the mean defect is less than $|G|^{-2}$ it vanishes by integrality. The geometric sum proves the first assertion.
+
+\subsection{Controlling rational functions}
+
+Run one contraction for an odd table of linear pencils over $k$. Its output may be rational. For a subspace over $k$ write $h(S)$ for the largest total degree of its primitive Plücker coordinates. These are the maximal minors of a basis matrix with denominators cleared and common polynomial factors removed. A basis change scales them before normalization, hence their degrees are well defined. Put $h(M)=h(\operatorname{graph}M)$, whose coordinates before normalization are all minors of $M$, including $1$, up to zeros and signs. Thus $h(P)\le\operatorname{rk}P$ for pencils.
+
+Orthogonal complementation preserves height by complementary coordinates. Intersection with a constant hyperplane cannot increase height, by contracting the exterior basis vector with its defining functional when the intersection is proper. For direct sums of disjoint spaces the exterior product proves subadditivity. For an arbitrary sum $S+T$ take a complement $J$ to $S\cap T$ spanned by coordinate vectors, and write $S+T=S\oplus (T\cap J)$. Duality gives subadditivity for intersections too. A constant linear image cannot increase height, by first intersecting with a coordinate complement to the kernel on the given space, then applying the exterior power of the map. These facts bound the heights of the row and column spaces of $M$ by $h(M)$. Graphs of matrix sums and compositions arise by imposing constant linear equations on direct sums of graphs and then taking constant linear images. Hence
+\[
+h(M+N),h(MN)\le h(M)+h(N),\qquad h(M^\top)=h(M).
+\]
+For a pencil $P$ and rational $N$ of rank $b$, 
+\[
+h(PN),h(NP)\le 2h(N)+b.
+\]
+Indeed, split the graph of $N$ over its kernel and a coordinate complement in its domain. The first piece has height at most $h(N)$ by intersection with a constant space, as does the second. On the latter apply $(v,w)\mapsto(v,Pw)$, whose $b$th exterior power has degree at most $b$, and restore the kernel. Transposition handles the other product.
+
+We verify that the contraction allows
+\[
+\mathbb E h(P-Q)+\mathbb E h(\delta Q)\ll\lambda^{-3}r_0.
+\]
+The starting differences and defects are pencils of mean rank $O(r_0)$, hence of that mean height. Include height among the costs in selecting spaces and shifts. We obtain $\mathbb E h(U_a)\ll\lambda^{-1}r_0$ and $h(D)\ll\lambda^{-3}r_0$.
+
+For each quotient by $B$ use a coordinate complement $C_B$. The projection along $B$ has graph $(B,0)+\{(c,c):c\in C_B\}$, of height at most $h(B)$. The image of $A$ is $I=(A+B)\cap C_B$. For a coordinate complement $J_0$ to $A\cap B$ the section from $I$ into $A\cap J_0$ has graph
+\[
+\{(c,a): c\in C_B,\ a\in A\cap J_0,\ a-c\in B\}.
+\]
+This has height at most $h(A)+h(B)$ by starting from $(A\cap J_0)\oplus B$ and forming $c=a-b$ with the constant restriction $c\in C_B$. Extend the section by zero on a coordinate complement of $I$ inside $C_B$. This combines the retraction and section defining the lift. Applying this on both factors bounds the height of $J(a,b)$ by $O(h(K)+h(A)+h(B)+h(C))$. Projecting both factors along $D$ adds at most $2h(D)$. Choose $t$ preserving both mean rank and mean height estimates.
+
+For the portion involving the possibly high-rank $P_h$, write the projection along $D$ as $E_0=1-\Pi$. The difference $P_h-E_0P_hE_0^\top=\Pi P_h+E_0 P_h\Pi^\top$ has height $O(h(D)+\dim D)$ by the sharper product bound since $\operatorname{rk}\Pi=\dim D$. Taking a block costs no height, and taking the odd part at odd primes just combines corrections at two labels. This gives the claim for $P-Q$. The identity $\delta Q=\delta P-\delta(P-Q)$ gives it for the defects.
+
+\subsection{Returning to linear pencils}
+
+Fix $q=p^m$. On any finite list of rational matrices we construct a common random $\mathbb F_p$-linear operation $\Phi$ fixing pencils up to renaming $X$ to $Y$, with
+\[
+\mathbb E\operatorname{rk}\Phi M\le 2m\left(\operatorname{rk}M+\frac{h(M)}{q-1}\right).
+\]
+Ranks here are rational ranks. First take $S=\partial_Y M(X)$, the directional derivative. Its rank and height in $(X,Y)$ are bounded by twice those of $M$, by specializing $(M(X+uY)-M(X))/u$ at $u=0$. Indeed over $\mathbb F_p(u)$ the bounds follow from subadditivity and linear substitution. To specialize the graph coordinates, scale the primitive vector by a power of $u$ so all coefficients are regular at zero and some coefficient survives. The resulting vector still represents the limiting graph since the entries and all minors have finite limits, and the empty minor is $1$ before common scaling. Rank cannot increase since vanishing minors stay zero.
+
+For clarity, a nonzero polynomial of total degree $D$ over any field containing $\mathbb F_q$ has mean multiplicity at most $D/q$ on a uniform grid point over $\mathbb F_q$. If its last-variable degree is $j$, take a nonzero Taylor coefficient of the leading coefficient at its first nonvanishing order in the other variables. The corresponding polynomial in the last variable has degree $j$. The original multiplicity is bounded by the sum of that first order and the univariate multiplicity. Induct using the leading coefficient's degree at most $D-j$ and the univariate root count.
+
+Take $A(t)=\sum_{i\ge0}a_it^i$ with independent uniform $a_i\in\mathbb F_q^n$. For every nonzero $g(X)$ of degree $D$, allowing coefficients in $\mathbb F_q(Y)$,
+\[
+\mathbb E\operatorname{ord}_t g(A(t))\le D/(q-1).
+\]
+After substituting the first $i$ digits and leaving a tail $t^iZ$, divide out the maximal common power of $t$ from the coefficients in $Z$. Let the reduction at zero have degree $D_i$, with $D_0=D$. Substitution $Z=a_i+tZ'$ introduces common order $j_i$ at most the multiplicity of this reduction at $a_i$, since a lowest nonzero Taylor monomial survives at its own order. Each power of $Z'$ carries at least as many powers of $t$, giving $D_{i+1}\le j_i$. Thus $\mathbb E j_i\le D/q^{i+1}$. The total order equals $\sum_i j_i$ because the first $N$ digits determine the evaluation modulo $t^N$, including if it vanishes to that precision. Summation proves the estimate and almost sure nonvanishing. This holds simultaneously for the finitely many denominators in use.
+
+For any Laurent series matrix of rank $s$, the rank of its constant coefficient is at most $s+L$, where $L$ is the maximum pole order of all minors including $1$. To see this, pivot on an entry of greatest positive pole order $j$ while such entries exist. Subtract the rank-one pivot term, the pivot column times the pivot row divided by the pivot. This term is $t^{-j}vw^\top$ with regular vectors, and its constant coefficient has rank at most $j+1$. The successive pivot orders sum to at most $L$ since the minor on the chosen rows and columns has determinant equal up to sign to the product of pivots by elimination. The remaining regular block contributes at most its rank, proving the claim.
+
+Apply this to $S(A(t),Y)$ over $\mathbb F_q(Y)((t))$. Its rank is at most $\operatorname{rk} S$. The empty-minor coordinate of its original primitive graph vector clears all minors before evaluation, so after evaluation its order bounds $L$ and has expectation at most $h(S)/(q-1)$. The constant coefficient is linear in $Y$ over $\mathbb F_q$ since the denominators of the directional derivative's individual coefficients depend only on $X$. Apply a fixed $\mathbb F_p$-linear functional $\mathbb F_q\to\mathbb F_p$ fixing $1$ to these coefficients. For the rank estimate extend this functional by $\mathbb F_p(Y)$-linearity to $\mathbb F_q(Y)$. Rank rises by at most $m$, as a multiplicative factor, by expanding the first vector of each outer product in a basis over $\mathbb F_p(Y)$. All operations are linear on the span of the list and the derivative of a pencil is the renamed pencil. This proves the bound for $\Phi$.
+
+Use the same $\Phi$ for $P,Q$, their differences and defects. Then $\Phi Q$ is odd and has expected mean defect rank at most
+\[
+2m\left(C_0\lambda+\frac{C_1\lambda^{-3}}{p^m-1}\right)r_0
+\]
+and expected mean distance from $P$ of $O(m\lambda^{-3}r_0)$. Choose $m=O(1+\log(1/\lambda))$ large enough that the fraction is at most $\lambda$, uniformly for $p\ge2$. Fix $\lambda$ small enough that the displayed bound is at most $r_0/8$. A common choice then gives defect at most $r_0/2$ and distance $O(r_0)$ by Markov's inequality. Iteration with fresh symmetric embeddings as above proves the pencil assertion in rational rank.
+
+Finally, if a pencil has rational rank $s$, a nonzero minor of order $s$ has degree at most $s$ and multiplicity at least $s-\operatorname{rk}P(x)$ at each $x$, by constant row and column operations at that point. The grid multiplicity estimate yields
+\[
+(1-1/p)s\le\mathbb E_x\operatorname{rk}P(x)\le s.
+\]
+Applying this to defects and errors gives the numerical version as well.
+
+
+
+\begin{samepage}
+\section*{AI Use Declaration}
+Dogukan Arisan directed the investigation by proposing that the methods of the high-characteristic preprint~\cite{H} be explored in low characteristic. OpenAI ChatGPT (Astra) generated the proposed proofs and drafted the manuscript. This includes the cube tests and symmetry arguments in Sections~2--6 and 11--12, the fitting and inverse arguments in Sections~7--10 and 13, the conditional arguments in Section~14, and the adaptation of the matrix stability argument in the appendix. ChatGPT also generated the accompanying finite checks and assisted with review and editing. The checks concern selected algebraic identities. The proofs await independent verification.
+\end{samepage}
+
+\raggedright
+\begin{thebibliography}{99}
+\bibitem{H} Anonymous, \emph{Polynomial inverse theorems for the Gowers norms over prime fields of high characteristic}, December 2026, \href{https://hexagonmath.org/2612.01742v1}{Hexagon 2612.01742v1}. Distributed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. The pencil estimates, interpolation, affine fitting and matrix stability arguments here are revised and specialized adaptations.
+\bibitem{CY} Q. Chen and K. Ye, \emph{Partition rank and analytic rank over finite field}, \href{https://arxiv.org/abs/2611.30721}{arXiv:2611.30721}.
+\bibitem{D} H. Derksen, \emph{The $G$-stable rank for tensors}, \href{https://arxiv.org/abs/2002.08435}{arXiv:2002.08435}.
+\bibitem{GGMT} W. T. Gowers, B. Green, F. Manners and T. Tao, \emph{Marton's conjecture in bounded torsion}, Corollary 1.2, \href{https://doi.org/10.5802/afst.1839}{doi:10.5802/afst.1839}.
+\bibitem{GP} B. Green and S. Peluse, \emph{A polynomial inverse theorem for the $U^4(\F^n)$-norm}, \href{https://arxiv.org/abs/2612.13906}{arXiv:2612.13906}.
+\bibitem{M} L. Mili\'cevi\'c, \emph{Approximately symmetric forms far from being exactly symmetric}, \href{https://arxiv.org/abs/2112.14755}{arXiv:2112.14755}.
+\bibitem{M2} L. Mili\'cevi\'c, \emph{Quantitative inverse theorem for Gowers uniformity norms $U^5$ and $U^6$ in $\mathbb F_2^n$}, \href{https://arxiv.org/abs/2207.01591}{arXiv:2207.01591}.
+\bibitem{T} J. Tidor, \emph{Quantitative bounds for the $U^4$-inverse theorem over low characteristic finite fields}, Discrete Analysis 2022:14, \href{https://arxiv.org/abs/2109.13108}{arXiv:2109.13108}.
+\end{thebibliography}
+\end{document}

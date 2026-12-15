@@ -42,3 +42,6 @@ e8fca063589feb3a32ccb2c0aa298cc104951a69615c1bcd6351d9afd4b631cc  05-odd-coverin
 15df8b76cf6cf86ac60713b0d37bfd1aa593eae3a61991f755150e99a32a7911  05-odd-coverings/period.py
 6ab35bbd8bb99a22cece2d40ec6161c8de4dac5b8e3670729858fa6422761b10  05-odd-coverings/verify.cpp
 175d7f7c46f8e31b6f94481fc3f4fd140ee97114bc66fc64e0ca976a7647b52b  polynomial-U5-clean-author-draft.pdf
+40c8fc36bdee01ad53a4e6bc70933209986f42646fe637fbeba38bfac091a8a0  gowers-u5-u6/Arisan-U5-U6.tex
+2cc9786cb8e8725d79a7f5bdb78e38908911d7e6f5bb8b1e1d1c1844820b8061  gowers-u5-u6/Arisan-U5-U6.pdf
+0be775c5787b1e409f076326f13c766c37085a0e17c38d3da7b3f0885b3d0322  gowers-u5-u6/verify-u5-u6.py
