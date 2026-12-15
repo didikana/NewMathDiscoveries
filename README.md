@@ -1,12 +1,22 @@
 # Mathematics research drafts
 
-**12 December 2026 · Unrefereed manuscripts**
+**12–14 December 2026 · Unrefereed manuscripts**
 
-This archive records ten proposed results in graph theory, extremal combinatorics, scheduling and number theory. The first two papers address an old question about colouring directed graphs and a range of the Erdős Matching Conjecture. Each PDF is accompanied by its LaTeX source.
+This archive records eleven research manuscripts in additive combinatorics, graph theory, extremal combinatorics, scheduling and number theory. The ten original drafts include LaTeX sources and, where applicable, computational checks. The newly added Gowers manuscript is currently available as a PDF.
 
 **Provenance.** OpenAI Codex generated the arguments and drafted these manuscripts in response to a request for original mathematics research. AI agents also checked parts of the work. Independent human verification and peer review remain outstanding. The calculations in the supplied checkers cover specific steps only. The commit history records public disclosure of these versions. Mathematical correctness and priority remain open to scrutiny.
 
 ## Main papers
+
+### New: A proposed polynomial inverse theorem for the Gowers U⁵ norm over prime fields
+
+**Dogukan Arisan · Carnegie Mellon University · 14 December 2026**
+
+[Read the paper](polynomial-U5-clean-author-draft.pdf) · [Original public upload](https://github.com/didikana/NewMathDiscoveries/blob/822f534a61f569ee3c98145fc9f53aa36a62707b/polynomial-U5-clean-author-draft.pdf)
+
+The draft proposes that for each fixed prime $p\u22655$, there are constants $c_p,C_p>0$ such that every 1-bounded function $f:\\mathbb F_p^n\\to\\mathbb C$ with $\\|f\\|_{U^5}\\ge\\delta>0$ correlates with a classical polynomial phase of degree at most four by at least $c_p\\delta^{C_p}$, independently of $n$. Its central ingredients are proposed rank-covering and projected-intersection bounds for spaces of symmetric matrices, extending the Green–Peluse cochain approach. The manuscript makes no claim for low characteristic or higher Gowers norms. The argument remains subject to independent verification.
+
+First public upload: 14 December 2026, 7:46 p.m. EST (15 December, 00:46 UTC). The linked commit records the publicly disclosed PDF version, not a certification of correctness or priority.
 
 ### 1. A sublinear bound for the list dichromatic number of oriented graphs
 
@@ -46,7 +56,7 @@ These notes supplement the original manuscripts, which are preserved as drafted.
 
 ## Checking the archive
 
-[SHA256SUMS](SHA256SUMS) records the files as originally distributed. Run `sha256sum -c SHA256SUMS` from the repository root to verify them. To rebuild a paper, run `pdflatex` twice on the principal TeX file from its own directory. Keep `compiler.tex` beside `unary-pinwheel.tex`. Recompiled PDFs may differ in metadata.
+[SHA256SUMS](SHA256SUMS) records the files as publicly distributed, including the Gowers PDF. Run `sha256sum -c SHA256SUMS` from the repository root to verify them. For papers with supplied sources, run `pdflatex` twice on the principal TeX file from its own directory. Keep `compiler.tex` beside `unary-pinwheel.tex`. Recompiled PDFs may differ in metadata.
 
 Run the following commands from the repository root with Python 3.11 or later, assertions enabled, and a compiler supporting C++17 and 128-bit integers. The accompanying text files contain example outputs.
 
