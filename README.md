@@ -1,12 +1,20 @@
 # Mathematics research drafts
 
-**12–14 December 2026 · Unrefereed manuscripts**
+**12–16 December 2026 · Unrefereed manuscripts**
 
-This archive records twelve research manuscripts in additive combinatorics, graph theory, extremal combinatorics, scheduling and number theory. The ten original drafts include LaTeX sources and, where applicable, computational checks. The earlier Gowers manuscript is available as a PDF. The all-characteristics preprint includes source and finite checks.
+This archive records thirteen research manuscripts in additive combinatorics, graph theory, extremal combinatorics, scheduling and number theory. The ten original drafts include LaTeX sources and, where applicable, computational checks. The three Gowers manuscripts are listed below in reverse order of publication here. The two most recent include source and finite checks.
 
 **Provenance.** OpenAI Codex generated the arguments and drafted these manuscripts in response to a request for original mathematics research. AI agents also checked parts of the work. Independent human verification and peer review remain outstanding. The calculations in the supplied checkers cover specific steps only. The commit history records public disclosure of these versions. Mathematical correctness and priority remain open to scrutiny.
 
 ## Main papers
+
+### Polynomial inverse theorems for the Gowers norms in every characteristic
+
+**Dogukan Arisan · Carnegie Mellon University · 16 December 2026 · v1.0**
+
+[Paper](gowers-all-characteristics/Arisan-Gowers.pdf) · [LaTeX](gowers-all-characteristics/Arisan-Gowers.tex) · [Finite checks](gowers-all-characteristics/checks/) · [Reading guide](gowers-all-characteristics/)
+
+This preprint proposes a polynomial inverse theorem for every fixed prime $p$ and every order $s\ge 2$. It uses simultaneous symmetry to address the low-characteristic case $p<s$ and allows nonclassical polynomial phases. The paper adapts parts of [Hexagon 2612.01742v1](https://hexagonmath.org/2612.01742v1). Page 68 gives the attribution and details of AI use. **The proposed proof awaits independent verification.** The finite checks cover selected identities only.
 
 ### Proposed polynomial inverse theorems for U⁵ and U⁶ in every characteristic
 
@@ -64,11 +72,12 @@ These notes supplement the original manuscripts, which are preserved as drafted.
 
 ## Checking the archive
 
-[SHA256SUMS](SHA256SUMS) records the files as publicly distributed, including both Gowers papers. Run `sha256sum -c SHA256SUMS` from the repository root to verify them. For papers with supplied sources, run `pdflatex` twice on the principal TeX file from its own directory. Keep `compiler.tex` beside `unary-pinwheel.tex`. Recompiled PDFs may differ in metadata.
+[SHA256SUMS](SHA256SUMS) records the files as publicly distributed, including all three Gowers papers. Run `sha256sum -c SHA256SUMS` from the repository root to verify them. For the all-orders Gowers manuscript, follow its [build instructions](gowers-all-characteristics/#building-the-paper). For the other papers with supplied sources, run `pdflatex` twice on the principal TeX file from its own directory. Keep `compiler.tex` beside `unary-pinwheel.tex`. Recompiled PDFs may differ in metadata.
 
 Run the following commands from the repository root with Python 3.11 or later, assertions enabled, and a compiler supporting C++17 and 128-bit integers. The accompanying text files contain example outputs.
 
 ```sh
+for file in gowers-all-characteristics/checks/*.py; do python3 -I "$file" || exit 1; done
 python3 gowers-u5-u6/verify-u5-u6.py
 python3 01-matching/three/verify.py
 python3 02-pinwheel/threshold/verify_threshold.py
